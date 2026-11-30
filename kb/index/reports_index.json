@@ -1,0 +1,924 @@
+{
+  "loaded_utc": "2026-11-30T06:58:47Z",
+  "input_hash": "c7fd48a68c31cc7a3f0416faf2ab1f6e69ad6af292b5dc4a6e5a4384ca206bc4",
+  "csv_count": 72,
+  "tables_loaded": 72,
+  "catalog_files_missing": [],
+  "scope_check": {
+    "Customer_Name": {
+      "expected": "TCS",
+      "found": [
+        "TCS"
+      ],
+      "ok": true
+    },
+    "Portfolio_Name": {
+      "expected": "CardDemo",
+      "found": [
+        "CardDemo"
+      ],
+      "ok": true
+    },
+    "App_Name": {
+      "expected": "CARDDEMO",
+      "found": [
+        "CARDDEMO"
+      ],
+      "ok": true
+    }
+  },
+  "files": [
+    {
+      "file": "BusinessR1_Job_business_context.csv",
+      "table": "BusinessR1_Job_business_context",
+      "in_catalog": true,
+      "csv_rows": 36,
+      "db_rows": 36,
+      "missing_columns": [],
+      "extra_columns": [
+        "Process Group"
+      ],
+      "sha256": "ea2270be81b9e6158aecdec99554295df1e735dd6f0386132bb768187cb8e8cd",
+      "status": "warn",
+      "issues": [
+        "1 column(s) not in catalog"
+      ]
+    },
+    {
+      "file": "BusinessR2_Program_business_context.csv",
+      "table": "BusinessR2_Program_business_context",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [
+        "Process Group"
+      ],
+      "sha256": "3134336beaae0d54151fe8dd57f98a3031d90e1362b956e287eda48880d3e6ec",
+      "status": "warn",
+      "issues": [
+        "1 column(s) not in catalog"
+      ]
+    },
+    {
+      "file": "BusinessR3_Program_business_rules.csv",
+      "table": "BusinessR3_Program_business_rules",
+      "in_catalog": true,
+      "csv_rows": 96,
+      "db_rows": 96,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "19bc559e3054d33992c11e0e98fe0434a5ee2094f5ca61695de400b4c39c1e51",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "BusinessR4_Job_business_rules.csv",
+      "table": "BusinessR4_Job_business_rules",
+      "in_catalog": false,
+      "csv_rows": 116,
+      "db_rows": 116,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "80bb2b0a9060727a929542b94e068d29eab4100c1de97763ca4a2d7e58406a8b",
+      "status": "warn",
+      "issues": [
+        "not in schema catalog"
+      ]
+    },
+    {
+      "file": "DatabaseR1_Job_program_db2.csv",
+      "table": "DatabaseR1_Job_program_db2",
+      "in_catalog": true,
+      "csv_rows": 98,
+      "db_rows": 98,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "fe3d52ffbe2b9da4d47b4b3a4b2988d0ba5dfe4fe0655b3428c6ccb69d16e9b8",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "DatabaseR2_Job_program_ims.csv",
+      "table": "DatabaseR2_Job_program_ims",
+      "in_catalog": true,
+      "csv_rows": 98,
+      "db_rows": 98,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "ab050a660b2c9616e7f55c02cfbad9e8f5393fd3a2c9559ed2a4a886120ee60b",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "DatabaseR3_Program_database_dependencies.csv",
+      "table": "DatabaseR3_Program_database_dependencies",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "2a4917b4bcaf7950d1178de74f0e730e66422f4cc7c0cbc03943ba44d2331677",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "DatabaseR4_Program_db2_operations.csv",
+      "table": "DatabaseR4_Program_db2_operations",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "101dc827663f4c7fa51fd724d4b688a4b45faf9441a49a85fd7263260ae055cd",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "DatabaseR5_Program_ims_operations.csv",
+      "table": "DatabaseR5_Program_ims_operations",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "35b028d85fc14f680f42829e65f7a36d05dcc61371e0988f19f95d28d57b38e4",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "DatabaseR6_Program_idms_operations.csv",
+      "table": "DatabaseR6_Program_idms_operations",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "58f9c3d563befe42e699524747aa8f2e595ff863172a94a00aa7599e4f56acc6",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "DatafilesR1_Job_program_dataset.csv",
+      "table": "DatafilesR1_Job_program_dataset",
+      "in_catalog": true,
+      "csv_rows": 314,
+      "db_rows": 314,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "b2ad81a035c5bacb714274d2c759a50a79afd39ce2bae763cab1b76552c5b641",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "DatafilesR2_gdg_plus1_inventory.csv",
+      "table": "DatafilesR2_gdg_plus1_inventory",
+      "in_catalog": true,
+      "csv_rows": 11,
+      "db_rows": 11,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "16b7bff65d5fac26ff5da6eb7473efc27cf6c5702346728348fdd30d4c706fd0",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "DatafilesR3_Program_data_definition_summary.csv",
+      "table": "DatafilesR3_Program_data_definition_summary",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "d2c31cfeff41cd2a023d9a94b4f7621093bd5a0db265856240fb9e6371f85047",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "DatafilesR4_Program_file_dependencies.csv",
+      "table": "DatafilesR4_Program_file_dependencies",
+      "in_catalog": true,
+      "csv_rows": 59,
+      "db_rows": 59,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "6ec9471dda03f07bd617fa5df8a3f3c87fb17d4ea11c71ec8149a69b45aa46df",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "InterfacesR1_Job_interface_inventory.csv",
+      "table": "InterfacesR1_Job_interface_inventory",
+      "in_catalog": true,
+      "csv_rows": 11,
+      "db_rows": 11,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "f0619e0decf6a4835c22ea04c08637637811d179122386f2551d3711a6009b99",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "InterfacesR2_Program_interface_inventory.csv",
+      "table": "InterfacesR2_Program_interface_inventory",
+      "in_catalog": true,
+      "csv_rows": 1,
+      "db_rows": 1,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "5692d85752b80dea9d48cf6ada59b0499ce16fdd353acde8e114b6dd4d6747c8",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "InventoryR1_Job_component_inventory.csv",
+      "table": "InventoryR1_Job_component_inventory",
+      "in_catalog": true,
+      "csv_rows": 60,
+      "db_rows": 60,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "b9c278ee15c2d29f91bf66bdcd61980bcdd04af4d46fa367f802fb676a36186c",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "InventoryR2_Job_component_not_found.csv",
+      "table": "InventoryR2_Job_component_not_found",
+      "in_catalog": true,
+      "csv_rows": 0,
+      "db_rows": 0,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "f08bad0b098be1617722aa670212d148f2d106c81046bd27b9304c68f60a4006",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "InventoryR3_Job_Step_component_references.csv",
+      "table": "InventoryR3_Job_Step_component_references",
+      "in_catalog": true,
+      "csv_rows": 205,
+      "db_rows": 205,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "a11e433a1e9d8538f3f5dc143640949171739e43ca2cc723aac5869f45385c5b",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "InventoryR4_job_unresolved_references.csv",
+      "table": "InventoryR4_job_unresolved_references",
+      "in_catalog": true,
+      "csv_rows": 0,
+      "db_rows": 0,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "cc65b9a66c42bf83cb5b9d9a4920bc3df37f440d4aabd7d8ae4857ff01ea19d2",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "InventoryR5_Program_component_inventory.csv",
+      "table": "InventoryR5_Program_component_inventory",
+      "in_catalog": true,
+      "csv_rows": 355,
+      "db_rows": 355,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "f85d40db353e79b40f234e4e19799894ceedf3bb31f0156da688cf979eb85894",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "InventoryR6_Program_unresolved_references.csv",
+      "table": "InventoryR6_Program_unresolved_references",
+      "in_catalog": true,
+      "csv_rows": 3,
+      "db_rows": 3,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "77f3d7f2e5f2d230dd344fbcd5e845688012d6d959dd1a5d61e2ab17284894df",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "InventoryR7_Program_component_not_found.csv",
+      "table": "InventoryR7_Program_component_not_found",
+      "in_catalog": true,
+      "csv_rows": 5,
+      "db_rows": 5,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "4937894234b743f20134e34c1e8abd90ea36fc7f0a4ac70314d8da4d1adca2b8",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "JobR1_job_summary.csv",
+      "table": "JobR1_job_summary",
+      "in_catalog": true,
+      "csv_rows": 36,
+      "db_rows": 36,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "07ba146494dbe1576e3d8380f739e2495838a10f08a6f0e85cfec7a5ae715b64",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "JobR2_Job_program.csv",
+      "table": "JobR2_Job_program",
+      "in_catalog": true,
+      "csv_rows": 98,
+      "db_rows": 98,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "dc65e6b19b842f195328358230a0a304bb88fd6f98cde46c3d0e66a0cce7095a",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "JobR3_Job_step_control.csv",
+      "table": "JobR3_Job_step_control",
+      "in_catalog": true,
+      "csv_rows": 103,
+      "db_rows": 103,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "4be5f7e743e7f89f35fff995fc3898667e88cc89165aa0f09c02ed45b7be064b",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "Master_KPI_Dashboard_Values.csv",
+      "table": "Master_KPI_Dashboard_Values",
+      "in_catalog": false,
+      "csv_rows": 389,
+      "db_rows": 389,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "a1b80e2578e64ced2545b248a4feb390cb906f2c0d4c99052d0c3dc19b43f843",
+      "status": "warn",
+      "issues": [
+        "not in schema catalog"
+      ]
+    },
+    {
+      "file": "Online ResourcesR1_Program_transaction_dependencies.csv",
+      "table": "Online_ResourcesR1_Program_transaction_dependencies",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "14361fed8a2d6c702cad764e4124d3b79cbbef9a7f6c2bbf44fed52da9d871c8",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "OperationsR1_Job_restart_checkpoint.csv",
+      "table": "OperationsR1_Job_restart_checkpoint",
+      "in_catalog": true,
+      "csv_rows": 98,
+      "db_rows": 98,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "b817671797943263747b2451a795fd1fc2f041e8582143b640e2cb580bc78e7c",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "OperationsR2_Job_symbolic_ref.csv",
+      "table": "OperationsR2_Job_symbolic_ref",
+      "in_catalog": true,
+      "csv_rows": 3,
+      "db_rows": 3,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "fa5ce8fc1d0ef120d83bf66a95dfc2e711cdea7d1a41c1b1aa0ea50b4afff1c4",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "OperationsR3_Program_error_handling.csv",
+      "table": "OperationsR3_Program_error_handling",
+      "in_catalog": true,
+      "csv_rows": 71,
+      "db_rows": 71,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "0406775abc7c2c36bdc7bdd85f7585ff1270ac0121fa61294f2839bc73a50eff",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "OperationsR4_Program_checkpoint_restart.csv",
+      "table": "OperationsR4_Program_checkpoint_restart",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "42d78dfb01996352a604e6d37c501642d47dbd18d6a98505f4af1b77bdbdc15b",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "ProgramR1_Job_entry_programs.csv",
+      "table": "ProgramR1_Job_entry_programs",
+      "in_catalog": true,
+      "csv_rows": 9,
+      "db_rows": 9,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "ff5841225818fab6174ffbfcde736b088ae8189d45696fbdab4d8ae1593b7184",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "ProgramR1_program_summary.csv",
+      "table": "ProgramR1_program_summary",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "1940cff23e2e2baf45bae91af987312f6beb2165f55eb47d2dcd77ca2c6bba13",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "ProgramR2_program_summary.csv",
+      "table": "ProgramR2_program_summary",
+      "in_catalog": false,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "1940cff23e2e2baf45bae91af987312f6beb2165f55eb47d2dcd77ca2c6bba13",
+      "status": "warn",
+      "issues": [
+        "not in schema catalog"
+      ]
+    },
+    {
+      "file": "ProgramR3_Program_copybook_dependencies.csv",
+      "table": "ProgramR3_Program_copybook_dependencies",
+      "in_catalog": true,
+      "csv_rows": 234,
+      "db_rows": 234,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "477dabcfb9937366cae4b7224d3aba84e6478f83e3c848b8609b45c3d2cff9dc",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "ProgramR4_Program_program_calls.csv",
+      "table": "ProgramR4_Program_program_calls",
+      "in_catalog": true,
+      "csv_rows": 105,
+      "db_rows": 105,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "108ebfe7f66271b93ff74e21bbc50d97030066b882185bd9ccfd3f5a98e5295c",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR10_MQ_Seed_Sources.csv",
+      "table": "SeedFilesR10_MQ_Seed_Sources",
+      "in_catalog": true,
+      "csv_rows": 0,
+      "db_rows": 0,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "3d49c57a20ccb4408a171a778f338c377ee51dd257546ba134f218630709142e",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR11_Dynamic_Allocation_Candidates.csv",
+      "table": "SeedFilesR11_Dynamic_Allocation_Candidates",
+      "in_catalog": true,
+      "csv_rows": 1,
+      "db_rows": 1,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "5b5a87303291520f910f2c8e28a1a9a719cba8ad5e1cbed104ccb610d7433ff6",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR12_Unresolved_Seed_Candidates.csv",
+      "table": "SeedFilesR12_Unresolved_Seed_Candidates",
+      "in_catalog": true,
+      "csv_rows": 11,
+      "db_rows": 11,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "e7207a8ee63cbb9d6d4da1b312a93266d11fe30beee6b4edd3b7c673eed6e8f2",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR13_Excluded_Files.csv",
+      "table": "SeedFilesR13_Excluded_Files",
+      "in_catalog": true,
+      "csv_rows": 14,
+      "db_rows": 14,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "43556b06f890ccedf7cc25c42c77bedccc96aa7cec4141d2f605970ec9dbf005",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR14_Seed_File_Summary.csv",
+      "table": "SeedFilesR14_Seed_File_Summary",
+      "in_catalog": true,
+      "csv_rows": 2,
+      "db_rows": 2,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "487dd9ca4461f0192df32415af1fba698727768cde9cddf69bb9f1a94d246e18",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR15_Parser_Audit_Report.csv",
+      "table": "SeedFilesR15_Parser_Audit_Report",
+      "in_catalog": true,
+      "csv_rows": 12,
+      "db_rows": 12,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "ee04938c82c48d52cb3f302935aaa7ef9bce4fd90d22f118129963b747755c4c",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR16_All_Dataset_Inventory.csv",
+      "table": "SeedFilesR16_All_Dataset_Inventory",
+      "in_catalog": true,
+      "csv_rows": 98,
+      "db_rows": 98,
+      "missing_columns": [],
+      "extra_columns": [
+        "Dataset_Name"
+      ],
+      "sha256": "0dd9c7d805ce14391720f6976c84fb9df9a75ec61001ae009dde88076ab6b3bb",
+      "status": "warn",
+      "issues": [
+        "1 column(s) not in catalog"
+      ]
+    },
+    {
+      "file": "SeedFilesR17_Producer_Consumer_Lineage.csv",
+      "table": "SeedFilesR17_Producer_Consumer_Lineage",
+      "in_catalog": true,
+      "csv_rows": 65,
+      "db_rows": 65,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "b3e1fae94af349e5cde1750e84342bd917fa02ede0810fee316731cb7ae80e8f",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR18_Scheduler_Trigger_Seeds.csv",
+      "table": "SeedFilesR18_Scheduler_Trigger_Seeds",
+      "in_catalog": true,
+      "csv_rows": 2,
+      "db_rows": 2,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "58a800d08e9875ee5c6179d1a531b07dfe9c73793d5f9519ccc226d84bdbb174",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR19_COBOL_Input_Seed_Candidates.csv",
+      "table": "SeedFilesR19_COBOL_Input_Seed_Candidates",
+      "in_catalog": true,
+      "csv_rows": 17,
+      "db_rows": 17,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "f3b0ebb5cde580f45ffbb3a740864e263783d09be8975cafdc3c013958836035",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR1_Potential_SeedFiles.csv",
+      "table": "SeedFilesR1_Potential_SeedFiles",
+      "in_catalog": true,
+      "csv_rows": 24,
+      "db_rows": 24,
+      "missing_columns": [
+        "Customer_Name",
+        "Portfolio_Name",
+        "App_Name"
+      ],
+      "extra_columns": [],
+      "sha256": "2c799b5e903c23a8aa54a636bcbda83b2bffd16b999f1699152ce1f6fa62f9d2",
+      "status": "warn",
+      "issues": [
+        "3 catalog column(s) missing"
+      ]
+    },
+    {
+      "file": "SeedFilesR20_Seed_Coverage_Assessment.csv",
+      "table": "SeedFilesR20_Seed_Coverage_Assessment",
+      "in_catalog": true,
+      "csv_rows": 12,
+      "db_rows": 12,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "ea9d94892a3d7d9ca9907bf1605f20d426c52c942be9a0ab0d24b1dada55f244",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR2_All_Seed_Instances.csv",
+      "table": "SeedFilesR2_All_Seed_Instances",
+      "in_catalog": true,
+      "csv_rows": 44,
+      "db_rows": 44,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "f4bd798ec7358686ec51321910e34b744ec097ad6bf89fc9b0b854494ec58383",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR3_GDG_SeedFiles.csv",
+      "table": "SeedFilesR3_GDG_SeedFiles",
+      "in_catalog": true,
+      "csv_rows": 17,
+      "db_rows": 17,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "a91a774ef4bcbc54f682e4ca9d5494180ff1ebc40f24dff7dd1957ea293f84b1",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR4_CICS_Online_SeedFiles.csv",
+      "table": "SeedFilesR4_CICS_Online_SeedFiles",
+      "in_catalog": true,
+      "csv_rows": 23,
+      "db_rows": 23,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "cb355719ca42e0c8498c61c40be82237aecfd6d7acb56b3c40db0e220f635d32",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR5_Application_Boundary_SeedFiles.csv",
+      "table": "SeedFilesR5_Application_Boundary_SeedFiles",
+      "in_catalog": true,
+      "csv_rows": 20,
+      "db_rows": 20,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "a759d3d6c3585784212bcb22c2652e1048ad20fadeda1b6ca6f14a90399e2cb7",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR6_Job_To_SeedFile_Map.csv",
+      "table": "SeedFilesR6_Job_To_SeedFile_Map",
+      "in_catalog": true,
+      "csv_rows": 44,
+      "db_rows": 44,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "b0991fe1ad9efdae182bd96224ab393a13c4d11efb3a990b7629badee259cf12",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR7_Reference_And_Master_Data_Seeds.csv",
+      "table": "SeedFilesR7_Reference_And_Master_Data_Seeds",
+      "in_catalog": true,
+      "csv_rows": 19,
+      "db_rows": 19,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "3e31b4a2178d9feb86add6d8aa949996dfa1a87cc1dda195d179c4012e77104b",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR8_Interface_SeedFiles.csv",
+      "table": "SeedFilesR8_Interface_SeedFiles",
+      "in_catalog": true,
+      "csv_rows": 2,
+      "db_rows": 2,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "2cd8235417d270e1716d3650a17e4ec5db907b85dc4ddcc532d1a709338aebd5",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "SeedFilesR9_DB2_Seed_Sources.csv",
+      "table": "SeedFilesR9_DB2_Seed_Sources",
+      "in_catalog": true,
+      "csv_rows": 0,
+      "db_rows": 0,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "77e2420ce2e4b2189ba0926351d8290699d19b39d9e36bc96af93fed345b5e39",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "ServicesR1_job_cics.csv",
+      "table": "ServicesR1_job_cics",
+      "in_catalog": true,
+      "csv_rows": 98,
+      "db_rows": 98,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "b94bc0c5057b8b47dde5b6b6d1d045fb053fc0be0dc1877eda16c9fafd8dad5c",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "ServicesR2_Program_runtime_dependencies.csv",
+      "table": "ServicesR2_Program_runtime_dependencies",
+      "in_catalog": true,
+      "csv_rows": 49,
+      "db_rows": 49,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "0ec77d0bb78a8defaf4efa91c5898f2712d7bd81aa14140bfb3bc2725bc44cbd",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "TechRiskR1_Job_niche_program_calls.csv",
+      "table": "TechRiskR1_Job_niche_program_calls",
+      "in_catalog": true,
+      "csv_rows": 15,
+      "db_rows": 15,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "436424568250221f9f0b6c0dadc104d6017ed79e95b93ce87a3646f771b84c6e",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "TechRiskR2_job_complexity_assessment.csv",
+      "table": "TechRiskR2_job_complexity_assessment",
+      "in_catalog": true,
+      "csv_rows": 36,
+      "db_rows": 36,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "95197ccaf974818629839e364c006e213a0ff3cb1245d83490d51831cd188bd1",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "TechRiskR3_Program_niche_dependencies.csv",
+      "table": "TechRiskR3_Program_niche_dependencies",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "2e0c5900af590a43b3fd3dbae49ba790378302c86196cc42c384180abdd13fe9",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "TechRiskR4_Program_pointer_analysis.csv",
+      "table": "TechRiskR4_Program_pointer_analysis",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "760f276a80b089e1f3b40b286303daa6480d57834859e0767f9fd990c487293c",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "TechRiskR5_Program_embedded_hex_analysis.csv",
+      "table": "TechRiskR5_Program_embedded_hex_analysis",
+      "in_catalog": true,
+      "csv_rows": 37,
+      "db_rows": 37,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "aa7d8c3b089bffbf94115a138b62245943eec93a33a5026382b6258c6da369ff",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "TechRiskR6_Program_modernization_inventory.csv",
+      "table": "TechRiskR6_Program_modernization_inventory",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "70048e8209527bccad373fd3e3f304eba61464a2921226fc22a7d71e5fbcf923",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "TechRiskR7_Program_unsupported_constructs.csv",
+      "table": "TechRiskR7_Program_unsupported_constructs",
+      "in_catalog": true,
+      "csv_rows": 41,
+      "db_rows": 41,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "6a1e0b3562f622811d3e6ce58cc5b11a2cc2daa7706fc866626b4c658bdad248",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "TechRiskR8_Program_complexity_assessment.csv",
+      "table": "TechRiskR8_Program_complexity_assessment",
+      "in_catalog": true,
+      "csv_rows": 29,
+      "db_rows": 29,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "94ee621f91997b94ab76723c82b1d33381a4df1f4f9e2ae91b6533403728f2d4",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "UtilitiesrR1_Job_program_utility.csv",
+      "table": "UtilitiesrR1_Job_program_utility",
+      "in_catalog": true,
+      "csv_rows": 98,
+      "db_rows": 98,
+      "missing_columns": [
+        "reference_location"
+      ],
+      "extra_columns": [],
+      "sha256": "556fd7a0e254021dcdba9c9c7bd2fceee60d2e4c4a3355b541eec414e6122097",
+      "status": "warn",
+      "issues": [
+        "1 catalog column(s) missing"
+      ]
+    },
+    {
+      "file": "cicsxref.csv",
+      "table": "cicsxref",
+      "in_catalog": true,
+      "csv_rows": 18,
+      "db_rows": 18,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "2d653f30ac609e55e1782efc575eb2ae3c580aef1795981a929b9d89747aeffc",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "mf_inventory_report.csv",
+      "table": "mf_inventory_report",
+      "in_catalog": true,
+      "csv_rows": 136,
+      "db_rows": 136,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "a45b7c54107dddc6258cd0dd5fe4e963e0b3b16e2cb3b3d37dbc739e0aedc19d",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "mf_inventory_summary.csv",
+      "table": "mf_inventory_summary",
+      "in_catalog": true,
+      "csv_rows": 11,
+      "db_rows": 11,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "2087317da8cc0a873e862bf80b02eacf4893e4f8143085bf5123cbc9267294a6",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "report_counts.csv",
+      "table": "report_counts",
+      "in_catalog": true,
+      "csv_rows": 70,
+      "db_rows": 70,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "be9bf957aa7ef35750afb0eb1a26834585ae7d29e8484179c427dd22686eac4e",
+      "status": "ok",
+      "issues": []
+    }
+  ]
+}

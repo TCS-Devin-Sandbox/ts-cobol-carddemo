@@ -1,0 +1,37 @@
+Customer_Name,Portfolio_Name,App_Name,Job_Name,Process Group,business_capability,business_process,business_function,classification_confidence,classification_evidence
+TCS,CardDemo,CARDDEMO,ACCTFILE,Data Infrastructure,Dataset Provisioning,Account master load,Delete/define ACCTDATA KSDS and load from flat file,HIGH,JOB card 'Delete define Account Data'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,CARDFILE,Data Infrastructure,Dataset Provisioning,Card master load,"Close CICS files, delete/define CARDDATA KSDS + AIX/path, load, reopen",HIGH,"JOB card 'Delete define card data'; programs SDSF, IDCAMS"
+TCS,CardDemo,CARDDEMO,CBADMCDJ,Operations,Batch & Online Operations,CICS resource definition,Define CardDemo CSD group via DFHCSDUP,HIGH,JOB card 'AWSCODR'; programs DFHCSDUP
+TCS,CardDemo,CARDDEMO,CLOSEFIL,Operations,Batch & Online Operations,Close CICS files,Console CEMT SET FILE CLOSED via SDSF,HIGH,JOB card 'Close files in CICS'; programs SDSF
+TCS,CardDemo,CARDDEMO,COMBTRAN,Transaction Processing,Card Transaction Processing,Transaction consolidation,Sort/merge backup + system transactions and reload TRANSACT,HIGH,"JOB card 'COMBINE TRANSACTIONS'; programs SORT, IDCAMS"
+TCS,CardDemo,CARDDEMO,CREASTMT,Statements & Reporting,Customer & Management Reporting,Account statement generation,Sort transactions and produce text/HTML statements via CBSTM03A,HIGH,"JOB card 'Create Statement'; programs IDCAMS, SORT, IEFBR14, CBSTM03A"
+TCS,CardDemo,CARDDEMO,CUSTFILE,Data Infrastructure,Dataset Provisioning,Customer master load,"Close CICS files, delete/define CUSTDATA KSDS, load, reopen",HIGH,"JOB card 'DEFINE CUSTOMER FILE'; programs SDSF, IDCAMS"
+TCS,CardDemo,CARDDEMO,DALYREJS,Data Infrastructure,Dataset Provisioning,Reject GDG definition,Define GDG base for daily rejects,HIGH,JOB card 'DEF GDG FOR REJS'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,DEFCUST,Data Infrastructure,Dataset Provisioning,Customer file definition,Delete/define customer cluster,HIGH,JOB card 'Define Customer Data File'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,DEFGDGB,Data Infrastructure,Dataset Provisioning,GDG base definition,"Define GDG bases for backups, daily files and reports",HIGH,JOB card 'DEF GDG BASES'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,DEFGDGD,Data Infrastructure,Dataset Provisioning,Reference GDG definition,Define GDG bases and load reference data generations,HIGH,"JOB card 'DEF DB2 GDG'; programs IDCAMS, IEBGENER"
+TCS,CardDemo,CARDDEMO,DISCGRP,Data Infrastructure,Dataset Provisioning,Disclosure group (rates) load,Delete/define DISCGRP KSDS and load,HIGH,JOB card 'DEFINE DISCLOSURE GROUP FILE'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,DUSRSECJ,Data Infrastructure,Dataset Provisioning,User security file load,Create and load USRSEC KSDS from in-stream data,HIGH,"JOB card 'DEF USRSEC FILE'; programs IEFBR14, IEBGENER, IDCAMS"
+TCS,CardDemo,CARDDEMO,ESDSRRDS,Data Infrastructure,Dataset Provisioning,ESDS/RRDS user file samples,Define ESDS and RRDS copies of user security data,HIGH,"JOB card 'DEF ESDS RRDS  '; programs IEFBR14, IEBGENER, IDCAMS"
+TCS,CardDemo,CARDDEMO,FTPJCLS,Operations,Batch & Online Operations,JCL transfer,FTP JCL members to/from host,HIGH,JOB card 'FTP JCL'; programs FTP
+TCS,CardDemo,CARDDEMO,INTCALC,Interest & Fees,Interest & Fee Calculation,Monthly interest calculation,Run CBACT04C to compute interest and write SYSTRAN,HIGH,JOB card 'INTEREST CALCULATOR'; programs CBACT04C
+TCS,CardDemo,CARDDEMO,INTRDRJ1,Operations,Batch & Online Operations,Internal reader demo job 1,Copy JCL to internal reader to trigger INTRDRJ2,HIGH,"JOB card 'KSSOMAS'; programs IDCAMS, IEBGENER"
+TCS,CardDemo,CARDDEMO,INTRDRJ2,Operations,Batch & Online Operations,Internal reader demo job 2,Job submitted through internal reader,HIGH,JOB card 'KSSOMAS'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,OPENFIL,Operations,Batch & Online Operations,Open CICS files,Console CEMT SET FILE OPEN via SDSF,HIGH,JOB card 'Open files in CICS'; programs SDSF
+TCS,CardDemo,CARDDEMO,POSTTRAN,Transaction Processing,Card Transaction Processing,Daily transaction posting,Run CBTRN02C to post daily transactions,HIGH,JOB card 'POSTTRAN'; programs CBTRN02C
+TCS,CardDemo,CARDDEMO,PRTCATBL,Statements & Reporting,Customer & Management Reporting,Category balance reporting,Backup and print transaction category balance file,HIGH,"JOB card 'Print Trasaction Category Balance File'; programs IEFBR14, IDCAMS, SORT"
+TCS,CardDemo,CARDDEMO,READACCT,Account Management,Credit Card Account Servicing,Account master extract,Run CBACT01C account extracts,HIGH,"JOB card 'READACCT'; programs IEFBR14, CBACT01C"
+TCS,CardDemo,CARDDEMO,READCARD,Card Management,Card Lifecycle Management,Card master audit print,Run CBACT02C,HIGH,JOB card 'READCARD'; programs CBACT02C
+TCS,CardDemo,CARDDEMO,READCUST,Customer Management,Customer Information Management,Customer master audit print,Run CBCUS01C,HIGH,JOB card 'Read Customer Data file'; programs CBCUS01C
+TCS,CardDemo,CARDDEMO,READXREF,Card Management,Card Lifecycle Management,Card xref audit print,Run CBACT03C,HIGH,JOB card 'Read Cross Ref file'; programs CBACT03C
+TCS,CardDemo,CARDDEMO,REPTFILE,Data Infrastructure,Dataset Provisioning,Report GDG definition,Define GDG base for report file,HIGH,JOB card 'DEF GDG FOR REPORT FILE'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,TCATBALF,Data Infrastructure,Dataset Provisioning,Category balance master load,Delete/define TCATBALF KSDS and load,HIGH,JOB card 'DEFINE TRANCAT BAL'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,TRANBKP,Transaction Processing,Card Transaction Processing,Transaction master backup,Backup TRANSACT to GDG and delete/define cluster,HIGH,JOB card 'REPRO and Delete Transaction Master'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,TRANCATG,Data Infrastructure,Dataset Provisioning,Transaction category reference load,Delete/define TRANCATG KSDS and load,HIGH,JOB card 'DEFINE TRAN CATEGORY'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,TRANFILE,Data Infrastructure,Dataset Provisioning,Transaction master load,"Close CICS files, delete/define TRANSACT KSDS + AIX, load, reopen",HIGH,"JOB card 'DEFINE TRANSACTION MASTER'; programs SDSF, IDCAMS"
+TCS,CardDemo,CARDDEMO,TRANIDX,Data Infrastructure,Dataset Provisioning,Transaction AIX build,Define and build alternate index on TRANSACT,HIGH,JOB card 'Define AIX on Transaction Master'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,TRANREPT,Statements & Reporting,Customer & Management Reporting,Transaction detail reporting,"Backup, filter by date range, sort and print transaction report",HIGH,"JOB card 'TRANSACTION REPORT'; programs IDCAMS, SORT, CBTRN03C"
+TCS,CardDemo,CARDDEMO,TRANTYPE,Data Infrastructure,Dataset Provisioning,Transaction type reference load,Delete/define TRANTYPE KSDS and load,HIGH,JOB card 'DEFINE TRAN TYPE'; programs IDCAMS
+TCS,CardDemo,CARDDEMO,TXT2PDF1,Statements & Reporting,Customer & Management Reporting,Statement PDF conversion,Convert text statement to PDF via REXX TXT2PDF,HIGH,JOB card 'TXT2PDF'; programs IKJEFT1B
+TCS,CardDemo,CARDDEMO,WAITSTEP,Operations,Batch & Online Operations,Batch wait,Run COBSWAIT to pause the batch stream,HIGH,JOB card 'WAIT STEP'; programs COBSWAIT
+TCS,CardDemo,CARDDEMO,XREFFILE,Data Infrastructure,Dataset Provisioning,Card xref load,Delete/define CARDXREF KSDS + AIX/path and load,HIGH,JOB card 'Delete define cross ref file'; programs IDCAMS

@@ -1,0 +1,2 @@
+Program_Name,Job_Name,Step_Name,Detected_Allocation_Method,Dataset_Pattern,Resolved_Dataset_Name,Resolution_Status,Seed_Candidate_Flag,Confidence,Rule_ID,Evidence_Source,Evidence_Text,Manual_Review_Required
+CORPT00C,,,JCL_SUBMITTED_VIA_TDQ,JCL records built in WORKING-STORAGE,see CORPT00C JOB-LINES,PARTIAL,True,MEDIUM,SEED-R11,COBOL,WRITEQ TD QUEUE('JOBS') FROM(JCL-RECORD),True

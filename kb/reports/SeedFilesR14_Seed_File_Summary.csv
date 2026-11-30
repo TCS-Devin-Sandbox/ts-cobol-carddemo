@@ -1,0 +1,3 @@
+﻿Seed_Type,Seed_Category,Total_Unique_Seeds,Total_Instances,High_Confidence_Count,Medium_Confidence_Count,Low_Confidence_Count,Manual_Review_Count
+BOUNDARY_SEED,EXTERNAL_INPUT,16,20,16,0,0,0
+ONLINE_SEED,CICS_FILE,8,24,8,0,0,0

@@ -1,0 +1,13 @@
+﻿Coverage_ID,Coverage_Area,Source_Artifact_Type,Source_Available,Source_Parsed,Confirmed_Seed_Count,Probable_Seed_Count,Unresolved_Candidate_Count,Excluded_Count,Expected_Coverage_Status,Coverage_Gap_Reason,Recommended_Action
+COV-01,JCL,JCL,True,True,24,0,0,14,COMPLETE,,
+COV-02,PROC,PROC,True,True,0,0,0,0,COMPLETE,,
+COV-03,COBOL,CBL,True,True,0,0,11,0,COMPLETE,,
+COV-04,Copybooks,CPY,True,True,0,0,0,0,COMPLETE,,
+COV-05,CICS CSD,CSD,True,True,24,0,11,0,COMPLETE,,
+COV-06,BMS,BMS,True,True,0,0,0,0,COMPLETE,,
+COV-07,Control cards,CTL,True,True,0,0,0,0,COMPLETE,,
+COV-08,Assembler,ASM,True,False,0,0,0,0,PARTIAL,"Inventoried (LOC, call targets) but not parsed for data access",Supply artifacts if used
+COV-09,Db2 DDL/DCLGEN,DDL,False,False,0,0,0,0,NOT_APPLICABLE_OR_MISSING,Artifact not present in supplied archive,Supply artifacts if used
+COV-10,IMS DBD/PSB,DBD/PSB,False,False,0,0,0,0,NOT_APPLICABLE_OR_MISSING,Artifact not present in supplied archive,Supply artifacts if used
+COV-11,MQ definitions,MQ,False,False,0,0,0,0,NOT_APPLICABLE_OR_MISSING,Artifact not present in supplied archive,Supply artifacts if used
+COV-12,Scheduler,SCHEDULER,False,False,0,0,0,0,NOT_APPLICABLE_OR_MISSING,Artifact not present in supplied archive,Supply artifacts if used
