@@ -1,0 +1,4 @@
+Customer_Name,Portfolio_Name,App_Name,Job_Name,ref_name,resolved_value,reference_count,reference_locations
+TCS,CardDemo,CARDDEMO,PRTCATBL,&CNTLLIB,AWS.M2.CARDDEMO.CNTL,1,"app/proc/REPROC.prc:27 //SYSIN   DD DISP=SHR, //        DSN=&CNTLLIB(REPROCT)"
+TCS,CardDemo,CARDDEMO,TRANBKP,&CNTLLIB,AWS.M2.CARDDEMO.CNTL,1,"app/proc/REPROC.prc:27 //SYSIN   DD DISP=SHR, //        DSN=&CNTLLIB(REPROCT)"
+TCS,CardDemo,CARDDEMO,TRANREPT,&CNTLLIB,AWS.M2.CARDDEMO.CNTL,1,"app/proc/REPROC.prc:27 //SYSIN   DD DISP=SHR, //        DSN=&CNTLLIB(REPROCT)"

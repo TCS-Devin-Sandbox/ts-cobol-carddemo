@@ -1,0 +1,6 @@
+Customer_Name,Portfolio_Name,App_Name,Program_Name,Language,component_name,component_type,component_classification,reference_type,reference_location,referenced_from_section,entry_program,component_status,impact
+TCS,CardDemo,CARDDEMO,COADM01C,COBOL,COTRTLIC,PROGRAM,NOT_FOUND,CICS_XCTL_TABLE_DRIVEN,"PROCESS-ENTER-KEY, line 145",PROCEDURE DIVISION,false,NOT_FOUND,Referenced component source not supplied; behaviour behind it is unknown
+TCS,CardDemo,CARDDEMO,COADM01C,COBOL,COTRTUPC,PROGRAM,NOT_FOUND,CICS_XCTL_TABLE_DRIVEN,"PROCESS-ENTER-KEY, line 145",PROCEDURE DIVISION,false,NOT_FOUND,Referenced component source not supplied; behaviour behind it is unknown
+TCS,CardDemo,CARDDEMO,COMEN01C,COBOL,COPAUS0C,PROGRAM,NOT_FOUND,CICS_XCTL_TABLE_DRIVEN,"PROCESS-ENTER-KEY, line 156",PROCEDURE DIVISION,false,NOT_FOUND,Referenced component source not supplied; behaviour behind it is unknown
+TCS,CardDemo,CARDDEMO,COMEN01C,COBOL,COPAUS0C,PROGRAM,NOT_FOUND,CICS_XCTL_TABLE_DRIVEN,"PROCESS-ENTER-KEY, line 184",PROCEDURE DIVISION,false,NOT_FOUND,Referenced component source not supplied; behaviour behind it is unknown
+TCS,CardDemo,CARDDEMO,COCRDSEC,UNKNOWN,COCRDSEC,PROGRAM,CICS_PROGRAM,CSD_DEFINE_TRANSACTION,app/CSD/CARDDEMO.CSD:388 DEFINE TRANSACTION(CDV1),CSD,true,NOT_FOUND,Transaction CDV1 cannot be analysed - program source missing

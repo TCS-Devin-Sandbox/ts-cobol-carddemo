@@ -1,0 +1,52 @@
+{
+  "indexed_utc": "2026-11-30T06:58:49Z",
+  "input_hash": "280d764306331b6177db74d988a540a9699d0fd8cf6d847b5c2d3e66bc85f453",
+  "roots": [
+    "app"
+  ],
+  "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
+  "commit": "282e30c9c20f0608ff4d7f6132a683afe431c233",
+  "dirty": false,
+  "file_count": 245,
+  "ref_count": 1046,
+  "files_by_type": {
+    "ASM": 2,
+    "BMS": 21,
+    "BMS_COPYBOOK": 22,
+    "COBOL": 46,
+    "CONTROL": 8,
+    "COPYBOOK": 41,
+    "CSD": 5,
+    "DATA": 24,
+    "DBD": 4,
+    "DCLGEN": 3,
+    "DDL": 6,
+    "DOC": 3,
+    "JCL": 48,
+    "MACRO": 2,
+    "OTHER": 1,
+    "PLI": 1,
+    "PROC": 2,
+    "PSB": 4,
+    "SCHEDULER": 2
+  },
+  "refs_by_kind": {
+    "CALL": 64,
+    "CALL_DYNAMIC": 8,
+    "CICS_FILE": 58,
+    "CICS_LINK_DYNAMIC": 1,
+    "CICS_MAPSET": 47,
+    "CICS_TRANSID": 24,
+    "CICS_XCTL": 2,
+    "CICS_XCTL_DYNAMIC": 27,
+    "COPY": 340,
+    "DSN": 235,
+    "EXEC_PGM": 121,
+    "EXEC_PROC": 4,
+    "FILE_ASSIGN": 57,
+    "SQL_INCLUDE": 12,
+    "SQL_TABLE": 15,
+    "TRAN_PROGRAM": 25,
+    "USES_DBD": 6
+  }
+}

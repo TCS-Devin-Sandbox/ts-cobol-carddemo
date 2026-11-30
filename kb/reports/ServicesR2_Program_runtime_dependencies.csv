@@ -1,0 +1,50 @@
+Customer_Name,Portfolio_Name,App_Name,Program_Name,Language,runtime_dependency_used,dependency_name,dependency_category,reference_type,reference_location,modernization_impact
+TCS,CardDemo,CARDDEMO,CBACT01C,COBOL,true,COBDATFT,ASSEMBLER_SUBROUTINE,CALL,"1300-POPUL-ACCT-RECORD, line 231",HLASM routine must be rewritten
+TCS,CardDemo,CARDDEMO,CBACT01C,COBOL,true,CEE3ABD,LANGUAGE_ENVIRONMENT,CALL,"9999-ABEND-PROGRAM, line 410",Forced abend via LE callable service - replace with target-platform equivalent
+TCS,CardDemo,CARDDEMO,CBACT02C,COBOL,true,CEE3ABD,LANGUAGE_ENVIRONMENT,CALL,"9999-ABEND-PROGRAM, line 158",Forced abend via LE callable service - replace with target-platform equivalent
+TCS,CardDemo,CARDDEMO,CBACT03C,COBOL,true,CEE3ABD,LANGUAGE_ENVIRONMENT,CALL,"9999-ABEND-PROGRAM, line 158",Forced abend via LE callable service - replace with target-platform equivalent
+TCS,CardDemo,CARDDEMO,CBACT04C,COBOL,true,CEE3ABD,LANGUAGE_ENVIRONMENT,CALL,"9999-ABEND-PROGRAM, line 632",Forced abend via LE callable service - replace with target-platform equivalent
+TCS,CardDemo,CARDDEMO,CBACT04C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"Z-GET-DB2-FORMAT-TIMESTAMP, line 614",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,CBCUS01C,COBOL,true,CEE3ABD,LANGUAGE_ENVIRONMENT,CALL,"Z-ABEND-PROGRAM, line 158",Forced abend via LE callable service - replace with target-platform equivalent
+TCS,CardDemo,CARDDEMO,CBSTM03A,COBOL,true,CEE3ABD,LANGUAGE_ENVIRONMENT,CALL,"9999-ABEND-PROGRAM, line 923",Forced abend via LE callable service - replace with target-platform equivalent
+TCS,CardDemo,CARDDEMO,CBSTM03B,COBOL,false,,,,,
+TCS,CardDemo,CARDDEMO,CBTRN01C,COBOL,true,CEE3ABD,LANGUAGE_ENVIRONMENT,CALL,"Z-ABEND-PROGRAM, line 473",Forced abend via LE callable service - replace with target-platform equivalent
+TCS,CardDemo,CARDDEMO,CBTRN02C,COBOL,true,CEE3ABD,LANGUAGE_ENVIRONMENT,CALL,"9999-ABEND-PROGRAM, line 711",Forced abend via LE callable service - replace with target-platform equivalent
+TCS,CardDemo,CARDDEMO,CBTRN02C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"Z-GET-DB2-FORMAT-TIMESTAMP, line 693",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,CBTRN03C,COBOL,true,CEE3ABD,LANGUAGE_ENVIRONMENT,CALL,"9999-ABEND-PROGRAM, line 630",Forced abend via LE callable service - replace with target-platform equivalent
+TCS,CardDemo,CARDDEMO,COACTUPC,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 862,17 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COACTUPC,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"3100-SCREEN-INIT, line 2671",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COACTVWC,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 264,15 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COACTVWC,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"1100-SCREEN-INIT, line 434",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COADM01C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 77,7 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COADM01C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 207",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COBIL00C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 146,13 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COBIL00C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 321",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COBSWAIT,COBOL,true,MVSWAIT,ASSEMBLER_SUBROUTINE,CALL,", line 38",HLASM routine must be rewritten
+TCS,CardDemo,CARDDEMO,COCRDLIC,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 402,18 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COCRDLIC,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"1100-SCREEN-INIT, line 645",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COCRDSLC,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 250,14 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COCRDSLC,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"1100-SCREEN-INIT, line 430",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COCRDUPC,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 370,12 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COCRDUPC,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"3100-SCREEN-INIT, line 1055",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COMEN01C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 107,7 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COMEN01C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 240",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,CORPT00C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 199,7 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,CORPT00C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"PROCESS-ENTER-KEY, line 215",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COSGN00C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 98,10 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COSGN00C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 179",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COTRN00C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 138,10 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COTRN00C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 569",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COTRN01C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 136,5 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COTRN01C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 245",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COTRN02C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 156,11 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COTRN02C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 554",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COUSR00C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 141,11 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COUSR00C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 564",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COUSR01C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 107,5 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COUSR01C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 216",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COUSR02C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 135,6 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COUSR02C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 298",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,COUSR03C,COBOL,true,CICS TS,TRANSACTION_MONITOR,EXEC CICS,line 134,6 EXEC CICS commands need online-framework equivalents
+TCS,CardDemo,CARDDEMO,COUSR03C,COBOL,true,FUNCTION CURRENT-DATE,COBOL_INTRINSIC,INTRINSIC_FUNCTION,"POPULATE-HEADER-INFO, line 245",System clock dependency; freeze clock for parity tests
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,true,CEEDAYS,LANGUAGE_ENVIRONMENT,CALL,"A000-MAIN, line 116",LE date conversion callable service - replace with target-platform equivalent

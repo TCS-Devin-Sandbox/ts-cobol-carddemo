@@ -1,0 +1,42 @@
+Customer_Name,Portfolio_Name,App_Name,Program_Name,Language,construct_type,construct_name,reference_location,modernization_impact
+TCS,CardDemo,CARDDEMO,CBACT01C,COBOL,ASSEMBLER_CALL,CALL 'COBDATFT',"1300-POPUL-ACCT-RECORD, line 231",Requires HLASM rewrite
+TCS,CardDemo,CARDDEMO,CBACT01C,COBOL,LE_FORCED_ABEND,CALL 'CEE3ABD',"9999-ABEND-PROGRAM, line 410",Platform-specific abend
+TCS,CardDemo,CARDDEMO,CBACT01C,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 108",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,CBACT02C,COBOL,LE_FORCED_ABEND,CALL 'CEE3ABD',"9999-ABEND-PROGRAM, line 158",Platform-specific abend
+TCS,CardDemo,CARDDEMO,CBACT02C,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 54",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,CBACT03C,COBOL,LE_FORCED_ABEND,CALL 'CEE3ABD',"9999-ABEND-PROGRAM, line 158",Platform-specific abend
+TCS,CardDemo,CARDDEMO,CBACT03C,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 54",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,CBACT04C,COBOL,LE_FORCED_ABEND,CALL 'CEE3ABD',"9999-ABEND-PROGRAM, line 632",Platform-specific abend
+TCS,CardDemo,CARDDEMO,CBACT04C,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 126",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,CBCUS01C,COBOL,LE_FORCED_ABEND,CALL 'CEE3ABD',"Z-ABEND-PROGRAM, line 158",Platform-specific abend
+TCS,CardDemo,CARDDEMO,CBCUS01C,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 54",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,CBSTM03A,COBOL,GO_TO,GO TO,"0000-START, line 301",Unstructured branch; refactor into structured control flow
+TCS,CardDemo,CARDDEMO,CBSTM03A,COBOL,ALTER,ALTER,"0000-START, line 300",Self-modifying flow
+TCS,CardDemo,CARDDEMO,CBSTM03A,COBOL,LE_FORCED_ABEND,CALL 'CEE3ABD',"9999-ABEND-PROGRAM, line 923",Platform-specific abend
+TCS,CardDemo,CARDDEMO,CBSTM03A,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 237",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,CBSTM03B,COBOL,GO_TO,GO TO,"0000-START, line 128",Unstructured branch; refactor into structured control flow
+TCS,CardDemo,CARDDEMO,CBTRN01C,COBOL,LE_FORCED_ABEND,CALL 'CEE3ABD',"Z-ABEND-PROGRAM, line 473",Platform-specific abend
+TCS,CardDemo,CARDDEMO,CBTRN01C,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 134",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,CBTRN02C,COBOL,LE_FORCED_ABEND,CALL 'CEE3ABD',"9999-ABEND-PROGRAM, line 711",Platform-specific abend
+TCS,CardDemo,CARDDEMO,CBTRN02C,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 135",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,CBTRN03C,COBOL,NEXT_SENTENCE,NEXT SENTENCE,"DATA DIVISION, line 177",Scope-sensitive branch
+TCS,CardDemo,CARDDEMO,CBTRN03C,COBOL,LE_FORCED_ABEND,CALL 'CEE3ABD',"9999-ABEND-PROGRAM, line 630",Platform-specific abend
+TCS,CardDemo,CARDDEMO,CBTRN03C,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 143",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,COACTUPC,COBOL,GO_TO,GO TO,"0000-MAIN, line 973",Unstructured branch; refactor into structured control flow
+TCS,CardDemo,CARDDEMO,COACTUPC,COBOL,CICS_HANDLE_ABEND,HANDLE ABEND,"0000-MAIN, line 862",Implicit exception routing
+TCS,CardDemo,CARDDEMO,COACTUPC,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 83",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,COACTVWC,COBOL,GO_TO,GO TO,"0000-MAIN, line 360",Unstructured branch; refactor into structured control flow
+TCS,CardDemo,CARDDEMO,COACTVWC,COBOL,CICS_HANDLE_ABEND,HANDLE ABEND,"0000-MAIN, line 264",Implicit exception routing
+TCS,CardDemo,CARDDEMO,COACTVWC,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 76",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,COBSWAIT,COBOL,ASSEMBLER_CALL,CALL 'MVSWAIT',"DATA DIVISION, line 38",Requires HLASM rewrite
+TCS,CardDemo,CARDDEMO,COCRDLIC,COBOL,GO_TO,GO TO,"0000-MAIN, line 438",Unstructured branch; refactor into structured control flow
+TCS,CardDemo,CARDDEMO,COCRDLIC,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 74",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,COCRDSLC,COBOL,GO_TO,GO TO,"0000-MAIN, line 348",Unstructured branch; refactor into structured control flow
+TCS,CardDemo,CARDDEMO,COCRDSLC,COBOL,CICS_HANDLE_ABEND,HANDLE ABEND,"0000-MAIN, line 250",Implicit exception routing
+TCS,CardDemo,CARDDEMO,COCRDSLC,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 74",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,COCRDUPC,COBOL,GO_TO,GO TO,"0000-MAIN, line 497",Unstructured branch; refactor into structured control flow
+TCS,CardDemo,CARDDEMO,COCRDUPC,COBOL,CICS_HANDLE_ABEND,HANDLE ABEND,"0000-MAIN, line 370",Implicit exception routing
+TCS,CardDemo,CARDDEMO,COCRDUPC,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 93",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,CORPT00C,COBOL,GO_TO,GO TO,"SEND-TRNRPT-SCREEN, line 580",Unstructured branch; refactor into structured control flow
+TCS,CardDemo,CARDDEMO,CORPT00C,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 126",Overlaid storage needs explicit mapping
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,REDEFINES,REDEFINES,"DATA DIVISION, line 44",Overlaid storage needs explicit mapping

@@ -1,0 +1,132 @@
+{
+  "_comment": "Per-app knowledge base config. Edit customer/portfolio/app, source_roots, known_gaps; dimensions and sql_hints drive guided mode and SQL generation.",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "app": "CARDDEMO",
+  "subtitle": "TCS CardDemo Inventory Explorer",
+  "repo_root": "..",
+  "source_roots": [
+    "app"
+  ],
+  "limits": {
+    "max_rows_returned": 300,
+    "max_rows_to_model": 40,
+    "table_display_threshold": 15,
+    "max_example_rows": 10,
+    "max_tables_routed": 3
+  },
+  "known_gaps": [
+    "Report CSVs cover the core app only (29 programs, 36 jobs). The source index also covers app/app-transaction-type-db2, app/app-authorization-ims-db2-mq and app/app-vsam-mq (20 programs and 14 jobs not in the reports, see index/build-report.md), so Db2/IMS/MQ facts for those come only from kb_source_files / kb_source_refs and their source, not from the report tables.",
+    "No scheduler data in the report CSVs: job order there comes only from dataset lineage. CA-7 and Control-M definitions exist in source (app/scheduler/CardDemo.ca7, CardDemo.controlm) but are not parsed.",
+    "COCRDSEC (transaction CDV1) is defined in app/csd/CARDDEMO.CSD but has no program source.",
+    "Menu XCTL targets in COMEN01C/COADM01C are table-driven (CICS_XCTL_DYNAMIC in kb_source_refs; candidates in InventoryR6_Program_unresolved_references).",
+    "Business rules in the reports and BRDs are code-extracted, not business-validated."
+  ],
+  "sql_hints": [
+    "In mf_inventory_report, the 'Component Type' column uses short codes: 'CPY' for copybooks, 'COBOL' for COBOL programs, 'ASM' for assembler programs, 'JCL' for JCL members.",
+    "In InventoryR5_Program_component_inventory, the component_type column uses full words: 'COPYBOOK', 'PROGRAM', 'FILE', 'TABLE', 'VIEW'. Prefer this table for questions about copybooks or component inventory details.",
+    "Always use ILIKE or UPPER() for string comparisons on type/category columns when the exact casing is not known.",
+    "Boolean columns (e.g. db2_used, gdg_plus1_used, vsam_used, cics_used) are BOOLEAN in DuckDB: compare with = true / = false, never ILIKE 'true'."
+  ],
+  "dimensions": [
+    {
+      "name": "Inventory",
+      "tagline": "Source code footprint & code quality baseline",
+      "questions": [
+        "How many jobs and how many programs are in this portfolio?",
+        "What is the total lines of code (LOC) by component type?",
+        "Which application(s)/portfolios are represented in this inventory?",
+        "What percentage of referenced components could not be found in the repository, overall?"
+      ]
+    },
+    {
+      "name": "Job",
+      "tagline": "Batch scheduling & JCL orchestration",
+      "questions": [
+        "Which job has the highest JCL complexity score, and what are its complexity drivers?",
+        "What programs does the most complex job execute, in step order?"
+      ]
+    },
+    {
+      "name": "Programs",
+      "tagline": "Program portfolio, calls & complexity",
+      "questions": [
+        "What is the most frequently called program across all programs, and who calls it?",
+        "Which programs use dynamic CALL (as opposed to static CALL)?",
+        "List all copybooks used by the most frequently called program, and whether each was found in the repository.",
+        "Which program has the most COMP/packed-decimal fields in its working storage?"
+      ]
+    },
+    {
+      "name": "Datafiles",
+      "tagline": "Datasets, seed files & storage dependencies",
+      "questions": [
+        "Which jobs use Generation Data Groups (GDG), and how many unique GDGs does each use?",
+        "What are the top-confidence seed datasets feeding this application, grouped by seed category, and which job first consumes each?"
+      ]
+    },
+    {
+      "name": "Database",
+      "tagline": "DB2, IMS & IDMS data-access footprint",
+      "questions": [
+        "Which programs access DB2, and how many SELECT/INSERT/UPDATE/DELETE operations does each perform?",
+        "Which DB2 tables are accessed by more than one program, and what operations does each program perform on them?",
+        "Which programs still use IMS or IDMS (legacy database technology), and what operations do they perform?",
+        "Is dynamic SQL used anywhere in this portfolio? In which programs and how many times?"
+      ]
+    },
+    {
+      "name": "Services",
+      "tagline": "Runtime interfaces & platform services",
+      "questions": []
+    },
+    {
+      "name": "Online Resources",
+      "tagline": "CICS online transaction resources",
+      "questions": [
+        "Which CICS transactions map to which programs, and what VSAM/DB2 resources does each access?",
+        "Which programs use CICS COMMAREA, and what is the COMMAREA length?"
+      ]
+    },
+    {
+      "name": "Utilities",
+      "tagline": "Utility program usage across jobs",
+      "questions": []
+    },
+    {
+      "name": "Interfaces",
+      "tagline": "External, upstream & downstream integrations",
+      "questions": []
+    },
+    {
+      "name": "Business",
+      "tagline": "Business capability, function & process mapping",
+      "questions": [
+        "What business capabilities are implemented by this application, and how many jobs map to each?",
+        "Which programs implement the most common business capability, and how many are there?",
+        "List all business rules across all programs, grouped by rule type, with their descriptions.",
+        "How many business rules are classified as validation rules vs. calculation rules?"
+      ]
+    },
+    {
+      "name": "Operations",
+      "tagline": "Restart, checkpoint & error resilience",
+      "questions": [
+        "List all jobs that are not restartable.",
+        "Which jobs have unresolved symbolic parameters, and what are they?",
+        "Which programs have checkpoint/restart logic, and which do not?",
+        "What error-handling mechanisms exist across programs, broken down by error type?"
+      ]
+    },
+    {
+      "name": "Technology Risk",
+      "tagline": "Unsupported constructs & niche technology",
+      "questions": [
+        "Which programs have the highest cyclomatic complexity, and what business capability do they belong to?",
+        "Which programs use pointers or BLL-cell addressing (a modernization blocker), and at what risk level?",
+        "Which programs contain embedded hex values or LOW-VALUES/HIGH-VALUES literals, and how many?",
+        "Give me a modernization-readiness checklist for the highest-risk program \u2014 database tech, CICS usage, niche/runtime dependencies, and restart capability in one view."
+      ]
+    }
+  ]
+}

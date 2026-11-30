@@ -1,0 +1,74 @@
+# Knowledge base build report - CARDDEMO
+
+Customer TCS / Portfolio CardDemo / App CARDDEMO  
+Built 2026-11-30T06:58:50Z (kb 1.0.0)
+
+## Reports
+
+72/72 CSVs loaded.
+
+| File | Status | Issues |
+|---|---|---|
+| BusinessR1_Job_business_context.csv | warn | 1 column(s) not in catalog |
+| BusinessR2_Program_business_context.csv | warn | 1 column(s) not in catalog |
+| BusinessR4_Job_business_rules.csv | warn | not in schema catalog |
+| Master_KPI_Dashboard_Values.csv | warn | not in schema catalog |
+| ProgramR2_program_summary.csv | warn | not in schema catalog |
+| SeedFilesR16_All_Dataset_Inventory.csv | warn | 1 column(s) not in catalog |
+| SeedFilesR1_Potential_SeedFiles.csv | warn | 3 catalog column(s) missing |
+| UtilitiesrR1_Job_program_utility.csv | warn | 1 catalog column(s) missing |
+
+- Customer_Name: expected `TCS`, found ['TCS'] - ok
+- Portfolio_Name: expected `CardDemo`, found ['CardDemo'] - ok
+- App_Name: expected `CARDDEMO`, found ['CARDDEMO'] - ok
+
+## BRDs
+
+65 BRDs ({'JOB': 36, 'PROGRAM': 29}), 687 sections.
+
+
+## Source index
+
+245 files, 1046 references, roots ['app'], commit `282e30c9c20f0608ff4d7f6132a683afe431c233`.
+
+| Type | Files |
+|---|---|
+| ASM | 2 |
+| BMS | 21 |
+| BMS_COPYBOOK | 22 |
+| COBOL | 46 |
+| CONTROL | 8 |
+| COPYBOOK | 41 |
+| CSD | 5 |
+| DATA | 24 |
+| DBD | 4 |
+| DCLGEN | 3 |
+| DDL | 6 |
+| DOC | 3 |
+| JCL | 48 |
+| MACRO | 2 |
+| OTHER | 1 |
+| PLI | 1 |
+| PROC | 2 |
+| PSB | 4 |
+| SCHEDULER | 2 |
+
+## Cross-check
+
+### Programs
+
+In reports 29, in source 49, with BRD 29.
+
+- reports without source (0): -
+- reports without brd (0): -
+- source not in reports (20): CBEXPORT, CBFEECAL, CBFEEDRV, CBIMPORT, CBPAUP0C, CBTRNDYN, COACCT01, COBDATFT, COBTUPDT, CODATE01, COPAUA0C, COPAUS0C, COPAUS1C, COPAUS2C, COTRTLIC, COTRTUPC, DBUNLDGS, MVSWAIT, PAUDBLOD, PAUDBUNL
+- brd not in reports (0): -
+
+### Jobs
+
+In reports 36, in source 50, with BRD 36.
+
+- reports without source (0): -
+- reports without brd (0): -
+- source not in reports (14): CBEXPORT, CBIMPORT, CBPAUP0J, CREADB2, CREADB21, DBPAUTP0, FEECALC, FTPJCL, LOADPADB, MNTTRDB2, MNTTRDYN, TRANEXTR, UNLDGSAM, UNLDPADB
+- brd not in reports (0): -
