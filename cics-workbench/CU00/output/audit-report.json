@@ -3,17 +3,17 @@
   "transaction": "CU00",
   "generated_at": "2026-12-01T09:50:22+00:00",
   "summary": {
-    "PASS": 13,
-    "WARN": 5,
-    "FAIL": 2
+    "PASS": 16,
+    "WARN": 4,
+    "FAIL": 0
   },
   "transaction_coverage": {
     "total": 1,
     "mapped": 1,
     "coverage_pct": 100
   },
-  "quality_gate": "FAIL",
-  "gate_effect": "Phase 5 Target Builder blocked until V08 is fixed and D01 is resolved or waived",
+  "quality_gate": "WARN",
+  "gate_effect": "No FAIL results; WARN items are documented deviations or out-of-repo inputs",
   "results": [
     {
       "id": "V01",
@@ -54,8 +54,8 @@
       "id": "V08",
       "area": "Behaviour",
       "check": "BR-CU00-06: invalid selection shows message AND still browses from USRIDIN (page 1)",
-      "status": "FAIL",
-      "evidence": "COUSR00C.cbl:212-229 falls through to PROCESS-PAGE-FORWARD; UserListPage.tsx enter() returns after setError without load(); UserAdminPages.test.tsx:83 checks only the message"
+      "status": "PASS",
+      "evidence": "COUSR00C.cbl:212-229 falls through to PROCESS-PAGE-FORWARD; UserListPage.tsx enter() calls load(startInput, 1, \u2026, message); UserAdminPages.test.tsx asserts the message and the page-1 request"
     },
     {
       "id": "V06",
@@ -131,15 +131,15 @@
       "id": "D01",
       "area": "Database quality",
       "check": "Table has SERIAL/identity PRIMARY KEY",
-      "status": "FAIL",
-      "evidence": "Existing public.user_security uses natural PK user_id CHAR(8); workbench DDL adds user_security_id identity PK + UNIQUE(user_id)"
+      "status": "PASS",
+      "evidence": "V4__user_security_surrogate_key.sql: user_security_id identity PK; user_id kept as UNIQUE business key (ON CONFLICT (user_id) still valid)"
     },
     {
       "id": "D02",
       "area": "Database quality",
       "check": "created_at / updated_at audit columns",
-      "status": "WARN",
-      "evidence": "Missing in V3__user_security.sql; present in workbench database/schema.sql"
+      "status": "PASS",
+      "evidence": "V4__user_security_surrogate_key.sql adds both, updated_at maintained by trigger"
     },
     {
       "id": "D03",

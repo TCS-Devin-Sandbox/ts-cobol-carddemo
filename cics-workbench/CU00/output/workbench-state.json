@@ -48,7 +48,7 @@
     {
       "phase": "quality",
       "agent": "validation-auditor (target-validation)",
-      "status": "FAIL",
+      "status": "WARN",
       "outputs": [
         "audit-report.json",
         "audit-report.md"

@@ -7,7 +7,7 @@
     "key": "SEC-USR-ID"
   },
   "table": "carddemo_useradmin.user_security",
-  "existing_target_table": "public.user_security (carddemo-online-api V3__user_security.sql)",
+  "existing_target_table": "public.user_security (carddemo-online-api V3__user_security.sql + V4__user_security_surrogate_key.sql)",
   "fields": [
     {
       "cobol": "SEC-USR-ID",
