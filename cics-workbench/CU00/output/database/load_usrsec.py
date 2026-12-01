@@ -22,7 +22,7 @@ else:
 rows = [(r[0:8], r[8:28].rstrip(), r[28:48].rstrip(), r[48:56].rstrip(), r[56:57]) for r in recs]
 mode = sys.argv[1] if len(sys.argv) > 1 else "copy"
 if mode == "copy":
-    w = csv.writer(sys.stdout, lineterminator="\n")  # CSV: backslashes stay literal under COPY FORMAT csv
+    w = csv.writer(sys.stdout, lineterminator="\n", quoting=csv.QUOTE_ALL)  # quoted: "" is empty, not NULL; backslashes literal
     for uid, fn, ln, pwd, ut in rows:   # password hashed in-DB with pgcrypto bcrypt
         w.writerow((uid, fn, ln, pwd, ut))
 else:
