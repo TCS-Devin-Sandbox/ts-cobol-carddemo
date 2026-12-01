@@ -1,8 +1,16 @@
-"""Transform DUSRSECJ seed (80-byte USRSEC records) to COPY rows and print validation hashes."""
+"""Transform 80-byte USRSEC records (CSUSR01Y) to COPY rows and print validation hashes.
+
+Usage: load_usrsec.py copy|hash [EXTRACT]
+EXTRACT is a REPRO'd USRSEC flat file already converted to text (one 80-byte record per line);
+without it the DUSRSECJ seed records are used.
+"""
 import hashlib, re, sys
 from pathlib import Path
-jcl = Path(__file__).resolve().parents[4] / "app/jcl/DUSRSECJ.jcl"
-recs = [l.ljust(80)[:80] for l in jcl.read_text().splitlines() if re.match(r"^(ADMIN|USER)\d", l)]
+if len(sys.argv) > 2:
+    recs = [l.ljust(80)[:80] for l in Path(sys.argv[2]).read_text().splitlines() if l.strip()]
+else:
+    jcl = Path(__file__).resolve().parents[4] / "app/jcl/DUSRSECJ.jcl"
+    recs = [l.ljust(80)[:80] for l in jcl.read_text().splitlines() if re.match(r"^(ADMIN|USER)\d", l)]
 rows = [(r[0:8], r[8:28].rstrip(), r[28:48].rstrip(), r[48:56].rstrip(), r[56:57]) for r in recs]
 mode = sys.argv[1] if len(sys.argv) > 1 else "copy"
 if mode == "copy":
