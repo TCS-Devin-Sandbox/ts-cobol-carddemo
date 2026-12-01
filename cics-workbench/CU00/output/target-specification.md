@@ -11,7 +11,7 @@ Phase 3 output (skills `target-specification`, `target-specification-agent`). In
 | PROCESS-ENTER-KEY browse | `?startId=<USRIDIN>` | Rows with `user_id COLLATE "C" >= startId`, `ORDER BY ASC LIMIT 11` (10 + look-ahead) |
 | PROCESS-PF8-KEY / PAGE-FORWARD | `?startId=&after=<lastKey>` | `> after`; `hasNext = rows > 10` (BR-CU00-07) |
 | PROCESS-PF7-KEY / PAGE-BACKWARD | `?startId=&before=<firstKey>` | `< before ORDER BY DESC LIMIT 10`, reversed to ascending |
-| Selection U/D (BR-CU00-04/05/06) | UI only | First non-blank row wins; U/u → `/admin/users/update`, D/d → `/admin/users/delete` (route state `userId`); other → `Invalid selection. Valid values are U and D` |
+| Selection U/D (BR-CU00-04/05/06) | UI only | First non-blank row wins; U/u → `/admin/users/update`, D/d → `/admin/users/delete` (route state `userId`); other → `Invalid selection. Valid values are U and D` and still browse from Search User ID (page 1); current UI skips the browse (audit V08) |
 | PF3 (BR-CU00-14) | UI `F3=Back` → `/admin` | |
 | PF7 page ≤ 1 / PF8 no next (BR-CU00-08/09) | UI messages, no request | exact legacy texts |
 | ENDFILE / NOTFND / other RESP (BR-CU00-10..13) | `UserPage.message` / `ApiException` | exact legacy texts; DB error → `Unable to lookup User...` |

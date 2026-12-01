@@ -1,11 +1,11 @@
 {
   "agent": "validation-auditor",
   "transaction": "CU00",
-  "generated_at": "2026-12-01T09:42:36+00:00",
+  "generated_at": "2026-12-01T09:50:22+00:00",
   "summary": {
     "PASS": 13,
     "WARN": 5,
-    "FAIL": 1
+    "FAIL": 2
   },
   "transaction_coverage": {
     "total": 1,
@@ -13,7 +13,7 @@
     "coverage_pct": 100
   },
   "quality_gate": "FAIL",
-  "gate_effect": "Phase 5 Target Builder blocked until D01 is resolved or waived",
+  "gate_effect": "Phase 5 Target Builder blocked until V08 is fixed and D01 is resolved or waived",
   "results": [
     {
       "id": "V01",
@@ -46,9 +46,16 @@
     {
       "id": "V05",
       "area": "Behaviour",
-      "check": "BR-CU00-01..16 covered by tests",
+      "check": "BR-CU00-01..05, 07..16 covered by tests",
       "status": "PASS",
       "evidence": "UserAdminIntegrationTest (9 tests, mvn EXIT=0), UserAdminPages.test.tsx (8 tests passed)"
+    },
+    {
+      "id": "V08",
+      "area": "Behaviour",
+      "check": "BR-CU00-06: invalid selection shows message AND still browses from USRIDIN (page 1)",
+      "status": "FAIL",
+      "evidence": "COUSR00C.cbl:212-229 falls through to PROCESS-PAGE-FORWARD; UserListPage.tsx enter() returns after setError without load(); UserAdminPages.test.tsx:83 checks only the message"
     },
     {
       "id": "V06",

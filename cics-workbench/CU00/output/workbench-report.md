@@ -10,4 +10,4 @@
 | quality | validation-auditor (target-validation) | FAIL | audit-report.json, audit-report.md |
 | target-build | target-builder | PENDING | — |
 
-Quality gate FAIL (D01: existing `user_security` table has a natural, not surrogate, primary key) stops Phase 5, which was not requested in this run. See [audit-report.md](audit-report.md).
+Quality gate FAIL — V08 (invalid selection in the UI does not re-browse as COUSR00C does) and D01 (existing `user_security` table has a natural, not surrogate, primary key) — stops Phase 5, which was not requested in this run. See [audit-report.md](audit-report.md).

@@ -13,7 +13,9 @@ results = [
    "PASS" if (bms["USRID01"],bms["FNAME01"],bms["LNAME01"],bms["UTYPE01"],bms["USRIDIN"],bms["SEL0001"])==(8,20,20,1,8,1) else "FAIL",
    "V3__user_security.sql CHAR(8)/CHAR(20)/CHAR(20)/CHAR(1); UserListPage maxLength 8 / 1"),
  R("V04","Field parity","All 6 CSUSR01Y fields mapped","PASS","schema-map.json coverage 6/6"),
- R("V05","Behaviour","BR-CU00-01..16 covered by tests","PASS","UserAdminIntegrationTest (9 tests, mvn EXIT=0), UserAdminPages.test.tsx (8 tests passed)"),
+ R("V05","Behaviour","BR-CU00-01..05, 07..16 covered by tests","PASS","UserAdminIntegrationTest (9 tests, mvn EXIT=0), UserAdminPages.test.tsx (8 tests passed)"),
+ R("V08","Behaviour","BR-CU00-06: invalid selection shows message AND still browses from USRIDIN (page 1)","FAIL",
+   "COUSR00C.cbl:212-229 falls through to PROCESS-PAGE-FORWARD; UserListPage.tsx enter() returns after setError without load(); UserAdminPages.test.tsx:83 checks only the message"),
  R("V06","Data migration","USRSEC seed count + checksum","PASS","10 = 10, md5 aaac3f2975bfbed20240e98595f5223e both sides (database/validation_plan.md)"),
  R("V07","Data migration","000_master_migration.sql runs on PostgreSQL 15","PASS","applied with ON_ERROR_STOP=1 to postgres:15-alpine"),
  R("S01","Security","API route has auth middleware","PASS","SecurityConfig.java:44 hasRole(\"ADMIN\") on /api/admin/users/**"),
@@ -33,11 +35,11 @@ summ = {s: sum(r["status"] == s for r in results) for s in ("PASS", "WARN", "FAI
 report = {"agent": "validation-auditor", "transaction": "CU00", "generated_at": a["generated_at"], "summary": summ,
           "transaction_coverage": {"total": 1, "mapped": 1, "coverage_pct": 100},
           "quality_gate": "FAIL" if summ["FAIL"] else ("WARN" if summ["WARN"] else "PASS"),
-          "gate_effect": "Phase 5 Target Builder blocked until D01 is resolved or waived", "results": results}
+          "gate_effect": "Phase 5 Target Builder blocked until V08 is fixed and D01 is resolved or waived", "results": results}
 (out / "audit-report.json").write_text(json.dumps(report, indent=2) + "\n")
 md = ["# Audit Report — CU00 / COUSR00C", "",
       f"Quality gate: **{report['quality_gate']}** — PASS {summ['PASS']}, WARN {summ['WARN']}, FAIL {summ['FAIL']}. Transaction coverage 1/1 (100 %).", "",
-      f"{report['gate_effect']}. Remediation for D01/D02: adopt `database/schema.sql` (identity PK, UNIQUE `user_id`, audit columns) as a new Flyway migration, or waive D01 because the KSDS key is the natural business key.", "",
+      f"{report['gate_effect']}. Remediation for V08: in `UserListPage.enter()` call `load(startInput, 1)` after setting the invalid-selection message (keeping the message), and extend the test to assert the refreshed page. Remediation for D01/D02: adopt `database/schema.sql` (identity PK, UNIQUE `user_id`, audit columns) as a new Flyway migration, or waive D01 because the KSDS key is the natural business key.", "",
       "| ID | Area | Check | Status | Evidence |", "|---|---|---|---|---|"]
 md += [f"| {r['id']} | {r['area']} | {r['check']} | {r['status']} | {r['evidence']} |" for r in results]
 md += ["", "## OWASP Top 10 (CU00 scope)", "", "| Risk | Status | Evidence |", "|---|---|---|",
