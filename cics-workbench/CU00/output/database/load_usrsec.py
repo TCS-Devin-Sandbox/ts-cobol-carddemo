@@ -9,10 +9,12 @@ import csv, hashlib, re, sys
 from pathlib import Path
 if len(sys.argv) > 2:
     text = Path(sys.argv[2]).read_text()
-    lines = text.splitlines()
-    if any(len(l) > 80 for l in lines):  # FB80 without record delimiters
-        flat = text.replace("\r", "").replace("\n", "")
+    lines = text.split("\n")
+    if any(len(l.rstrip("\r")) > 80 for l in lines):  # FB80 without record delimiters: slice raw bytes
+        flat = text[:-1] if text.endswith("\n") and len(text) % 80 == 1 else text
         lines = [flat[i:i + 80] for i in range(0, len(flat), 80)]
+    else:
+        lines = [l.rstrip("\r") for l in lines]
     recs = [l.ljust(80)[:80] for l in lines if l.strip()]
 else:
     jcl = Path(__file__).resolve().parents[4] / "app/jcl/DUSRSECJ.jcl"
