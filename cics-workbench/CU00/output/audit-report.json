@@ -1,0 +1,159 @@
+{
+  "agent": "validation-auditor",
+  "transaction": "CU00",
+  "generated_at": "2026-12-01T09:50:22+00:00",
+  "summary": {
+    "PASS": 16,
+    "WARN": 4,
+    "FAIL": 0
+  },
+  "transaction_coverage": {
+    "total": 1,
+    "mapped": 1,
+    "coverage_pct": 100
+  },
+  "quality_gate": "WARN",
+  "gate_effect": "No FAIL results; WARN items are documented deviations or out-of-repo inputs",
+  "results": [
+    {
+      "id": "V01",
+      "area": "Transaction coverage",
+      "check": "CU00 mapped to REST endpoint",
+      "status": "PASS",
+      "evidence": "GET /api/admin/users (UserAdminController.list)"
+    },
+    {
+      "id": "V02",
+      "area": "Transaction coverage",
+      "check": "CU00 mapped to UI route",
+      "status": "PASS",
+      "evidence": "React /admin/users (App.tsx:55, RequireAdmin)"
+    },
+    {
+      "id": "V03",
+      "area": "Field parity",
+      "check": "BMS lengths = DB/UI lengths (USRID 8, FNAME 20, LNAME 20, UTYPE 1, USRIDIN 8, SEL 1)",
+      "status": "PASS",
+      "evidence": "V3__user_security.sql CHAR(8)/CHAR(20)/CHAR(20)/CHAR(1); UserListPage maxLength 8 / 1"
+    },
+    {
+      "id": "V04",
+      "area": "Field parity",
+      "check": "All 6 CSUSR01Y fields mapped",
+      "status": "PASS",
+      "evidence": "schema-map.json coverage 6/6"
+    },
+    {
+      "id": "V05",
+      "area": "Behaviour",
+      "check": "BR-CU00-01..05, 07..16 covered by tests",
+      "status": "PASS",
+      "evidence": "UserAdminIntegrationTest (9 tests, mvn EXIT=0), UserAdminPages.test.tsx (8 tests passed)"
+    },
+    {
+      "id": "V08",
+      "area": "Behaviour",
+      "check": "BR-CU00-06: invalid selection shows message AND still browses from USRIDIN (page 1)",
+      "status": "PASS",
+      "evidence": "COUSR00C.cbl:212-229 falls through to PROCESS-PAGE-FORWARD; UserListPage.tsx enter() calls load(startInput, 1, \u2026, message); UserAdminPages.test.tsx asserts the message and the page-1 request"
+    },
+    {
+      "id": "V06",
+      "area": "Data migration",
+      "check": "USRSEC seed count + checksum",
+      "status": "PASS",
+      "evidence": "10 = 10, md5 aaac3f2975bfbed20240e98595f5223e both sides (database/validation_plan.md)"
+    },
+    {
+      "id": "V07",
+      "area": "Data migration",
+      "check": "000_master_migration.sql runs on PostgreSQL 15",
+      "status": "PASS",
+      "evidence": "applied with ON_ERROR_STOP=1 to postgres:15-alpine"
+    },
+    {
+      "id": "S01",
+      "area": "Security",
+      "check": "API route has auth middleware",
+      "status": "PASS",
+      "evidence": "SecurityConfig.java:44 hasRole(\"ADMIN\") on /api/admin/users/**"
+    },
+    {
+      "id": "S02",
+      "area": "Security",
+      "check": "Parameterized SQL only",
+      "status": "PASS",
+      "evidence": "UserAdminService uses JdbcTemplate ? binds; no user input concatenated"
+    },
+    {
+      "id": "S03",
+      "area": "Security",
+      "check": "No hardcoded secrets",
+      "status": "PASS",
+      "evidence": "JWT_SECRET/DB_PASSWORD from env; dev secrets only in application-dev.yml (dev profile)"
+    },
+    {
+      "id": "S04",
+      "area": "Security",
+      "check": "Password never returned by CU00",
+      "status": "PASS",
+      "evidence": "SELECT list excludes password_hash; test CU02_CU03_..._never_returns_password"
+    },
+    {
+      "id": "S05",
+      "area": "Security",
+      "check": "RACF role mapping",
+      "status": "WARN",
+      "evidence": "No RACF profiles in repo; mapped from SEC-USR-TYPE A\u2192ADMIN, U\u2192USER (AuthController.java:63)"
+    },
+    {
+      "id": "S06",
+      "area": "Security",
+      "check": "Legacy CU00 has no in-program admin check",
+      "status": "WARN",
+      "evidence": "CSD RESSEC(NO) CMDSEC(NO); fixed in target by server-side role check"
+    },
+    {
+      "id": "Q01",
+      "area": "UI quality",
+      "check": "Functional components, TS strict, labelled inputs, lint+typecheck",
+      "status": "PASS",
+      "evidence": "tsconfig strict; npm run lint && typecheck EXIT=0; aria-label per selection input"
+    },
+    {
+      "id": "Q02",
+      "area": "UI quality",
+      "check": "Angular track (ReactiveForms, lazy routes)",
+      "status": "WARN",
+      "evidence": "Angular not built in this repo (React-only target); specified in target-specification.md"
+    },
+    {
+      "id": "D01",
+      "area": "Database quality",
+      "check": "Table has SERIAL/identity PRIMARY KEY",
+      "status": "PASS",
+      "evidence": "V4__user_security_surrogate_key.sql: user_security_id identity PK; user_id kept as UNIQUE business key (ON CONFLICT (user_id) still valid)"
+    },
+    {
+      "id": "D02",
+      "area": "Database quality",
+      "check": "created_at / updated_at audit columns",
+      "status": "PASS",
+      "evidence": "V4__user_security_surrogate_key.sql adds both, updated_at maintained by trigger"
+    },
+    {
+      "id": "D03",
+      "area": "Database quality",
+      "check": "Explicit NOT NULL on all columns",
+      "status": "PASS",
+      "evidence": "all columns NOT NULL"
+    },
+    {
+      "id": "D04",
+      "area": "Database quality",
+      "check": "Collation parity",
+      "status": "WARN",
+      "evidence": "Target sorts with COLLATE \"C\" (ASCII); host KSDS uses EBCDIC order \u2014 differs when IDs mix letters and digits (documented in docs/online/CU00.md)"
+    }
+  ]
+}

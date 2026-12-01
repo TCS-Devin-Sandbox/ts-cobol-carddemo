@@ -1,0 +1,64 @@
+{
+  "transaction": "CU00",
+  "updated_at": "2026-12-01T09:42:36+00:00",
+  "stages": [
+    {
+      "phase": "discovery",
+      "agent": "legacy-agent (legacy-md)",
+      "status": "PASS",
+      "outputs": [
+        "analysis.json",
+        "legacy.md"
+      ]
+    },
+    {
+      "phase": "discovery",
+      "agent": "required-specification-md",
+      "status": "PASS",
+      "outputs": [
+        "required-specification.md"
+      ]
+    },
+    {
+      "phase": "transform",
+      "agent": "transaction-grouper (transaction-grouping)",
+      "status": "PASS",
+      "outputs": [
+        "transaction-groups.json"
+      ]
+    },
+    {
+      "phase": "transform",
+      "agent": "schema-provisioner (database-agent)",
+      "status": "PASS",
+      "outputs": [
+        "schema-map.json",
+        "schema/000_master_migration.sql",
+        "database/"
+      ]
+    },
+    {
+      "phase": "build",
+      "agent": "target-specification",
+      "status": "PASS",
+      "outputs": [
+        "target-specification.md"
+      ]
+    },
+    {
+      "phase": "quality",
+      "agent": "validation-auditor (target-validation)",
+      "status": "WARN",
+      "outputs": [
+        "audit-report.json",
+        "audit-report.md"
+      ]
+    },
+    {
+      "phase": "target-build",
+      "agent": "target-builder",
+      "status": "PENDING",
+      "outputs": []
+    }
+  ]
+}
