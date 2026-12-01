@@ -5,7 +5,7 @@ EXTRACT is a REPRO'd USRSEC flat file already converted to text (one 80-byte rec
 or fixed-block 80 with no line breaks);
 without it the DUSRSECJ seed records are used.
 """
-import hashlib, re, sys
+import csv, hashlib, re, sys
 from pathlib import Path
 if len(sys.argv) > 2:
     text = Path(sys.argv[2]).read_text()
@@ -20,8 +20,9 @@ else:
 rows = [(r[0:8], r[8:28].rstrip(), r[28:48].rstrip(), r[48:56].rstrip(), r[56:57]) for r in recs]
 mode = sys.argv[1] if len(sys.argv) > 1 else "copy"
 if mode == "copy":
+    w = csv.writer(sys.stdout, lineterminator="\n")  # CSV: backslashes stay literal under COPY FORMAT csv
     for uid, fn, ln, pwd, ut in rows:   # password hashed in-DB with pgcrypto bcrypt
-        print("\t".join((uid, fn, ln, pwd, ut)))
+        w.writerow((uid, fn, ln, pwd, ut))
 else:
     canon = "".join(f"{u.rstrip()}|{f}|{l}|{t}\n" for u, f, l, _, t in sorted(rows))
     print(len(rows), hashlib.md5(canon.encode()).hexdigest())
