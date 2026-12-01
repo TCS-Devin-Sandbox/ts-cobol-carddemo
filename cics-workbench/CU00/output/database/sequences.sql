@@ -1,0 +1,1 @@
+-- KSDS: no RRDS sequence required. Identity column on user_security_id owns its implicit sequence.

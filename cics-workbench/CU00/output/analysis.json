@@ -1,0 +1,1315 @@
+{
+  "workbench": "cics-modernization",
+  "phase": "discovery",
+  "agent": "legacy-agent",
+  "generated_at": "2026-12-01T09:42:36+00:00",
+  "scope": {
+    "transaction": "CU00",
+    "program": "COUSR00C",
+    "mapset": "COUSR00",
+    "map": "COUSR0A"
+  },
+  "sources": [
+    "app/cbl/COUSR00C.cbl",
+    "app/bms/COUSR00.bms",
+    "app/cpy-bms/COUSR00.CPY",
+    "app/csd/CARDDEMO.CSD",
+    "app/jcl/DUSRSECJ.jcl",
+    "app/cpy/COCOM01Y.cpy",
+    "app/cpy/COTTL01Y.cpy",
+    "app/cpy/CSDAT01Y.cpy",
+    "app/cpy/CSMSG01Y.cpy",
+    "app/cpy/CSUSR01Y.cpy"
+  ],
+  "inventory_counts": {
+    "transactions": 1,
+    "programs": 1,
+    "copybooks": 8,
+    "bmsMaps": 1,
+    "vsamFiles": 1,
+    "db2Tables": 0,
+    "mqQueues": 0,
+    "jclJobs": 1
+  },
+  "transactions": [
+    {
+      "tranid": "CU00",
+      "program": "COUSR00C",
+      "csd": {
+        "source": "app/csd/CARDDEMO.CSD",
+        "line": 449,
+        "text": "DEFINE TRANSACTION(CU00) GROUP(CARDDEMO) PROGRAM(COUSR00C) TWASIZE(0) PROFILE(DFHCICST) STATUS(ENABLED) TASKDATALOC(ANY) TASKDATAKEY(USER) STORAGECLEAR(NO) RUNAWAY(SYSTEM) SHUTDOWN(DISABLED) ISOLATE(YES) DYNAMIC(NO) ROUTABLE(NO) PRIORITY(1) TRANCLASS(DFHTCL00) DTIMOUT(NO) RESTART(NO) SPURGE(YES) TPURGE(YES) DUMP(YES) TRACE(YES) CONFDATA(NO) OTSTIMEOUT(NO) ACTION(BACKOUT) WAIT(YES) WAITTIME(0,0,0) RESSEC(NO) CMDSEC(NO) DEFINETIME(22/06/09 20:20:13) CHANGETIME(22/06/09 20:20:13) CHANGEUSRID(AWSUSER) CHANGEAGENT(CSDBATCH) CHANGEAGREL(0730)"
+      }
+    }
+  ],
+  "programs": [
+    {
+      "name": "COUSR00C",
+      "source": "app/cbl/COUSR00C.cbl",
+      "language": "COBOL",
+      "type": "CICS online, pseudo-conversational",
+      "function": "List all users from USRSEC file",
+      "csd": {
+        "source": "app/csd/CARDDEMO.CSD",
+        "line": 278,
+        "text": "DEFINE PROGRAM(COUSR00C) GROUP(CARDDEMO) LANGUAGE(COBOL) RELOAD(NO) RESIDENT(NO) USAGE(NORMAL) USELPACOPY(NO) STATUS(ENABLED) CEDF(YES) DATALOCATION(ANY) EXECKEY(USER) CONCURRENCY(QUASIRENT) API(CICSAPI) DYNAMIC(NO) EXECUTIONSET(FULLAPI) JVM(NO) DEFINETIME(22/06/09 20:20:13) CHANGETIME(22/06/09 20:20:13) CHANGEUSRID(AWSUSER) CHANGEAGENT(CSDBATCH) CHANGEAGREL(0730)"
+      },
+      "loc": 695,
+      "paragraphs": [
+        {
+          "name": "MAIN-PARA",
+          "line": 98
+        },
+        {
+          "name": "PROCESS-ENTER-KEY",
+          "line": 149
+        },
+        {
+          "name": "PROCESS-PF7-KEY",
+          "line": 237
+        },
+        {
+          "name": "PROCESS-PF8-KEY",
+          "line": 260
+        },
+        {
+          "name": "PROCESS-PAGE-FORWARD",
+          "line": 282
+        },
+        {
+          "name": "PROCESS-PAGE-BACKWARD",
+          "line": 336
+        },
+        {
+          "name": "POPULATE-USER-DATA",
+          "line": 384
+        },
+        {
+          "name": "INITIALIZE-USER-DATA",
+          "line": 446
+        },
+        {
+          "name": "RETURN-TO-PREV-SCREEN",
+          "line": 506
+        },
+        {
+          "name": "SEND-USRLST-SCREEN",
+          "line": 522
+        },
+        {
+          "name": "RECEIVE-USRLST-SCREEN",
+          "line": 549
+        },
+        {
+          "name": "POPULATE-HEADER-INFO",
+          "line": 562
+        },
+        {
+          "name": "STARTBR-USER-SEC-FILE",
+          "line": 586
+        },
+        {
+          "name": "READNEXT-USER-SEC-FILE",
+          "line": 619
+        },
+        {
+          "name": "READPREV-USER-SEC-FILE",
+          "line": 653
+        },
+        {
+          "name": "ENDBR-USER-SEC-FILE",
+          "line": 687
+        }
+      ],
+      "copybooks": [
+        {
+          "name": "COCOM01Y",
+          "line": 66,
+          "kind": "application"
+        },
+        {
+          "name": "COUSR00",
+          "line": 76,
+          "kind": "application"
+        },
+        {
+          "name": "COTTL01Y",
+          "line": 78,
+          "kind": "application"
+        },
+        {
+          "name": "CSDAT01Y",
+          "line": 79,
+          "kind": "application"
+        },
+        {
+          "name": "CSMSG01Y",
+          "line": 80,
+          "kind": "application"
+        },
+        {
+          "name": "CSUSR01Y",
+          "line": 81,
+          "kind": "application"
+        },
+        {
+          "name": "DFHAID",
+          "line": 83,
+          "kind": "IBM-supplied"
+        },
+        {
+          "name": "DFHBMSCA",
+          "line": 84,
+          "kind": "IBM-supplied"
+        }
+      ],
+      "cics_commands": [
+        {
+          "line": 141,
+          "text": "EXEC CICS RETURN"
+        },
+        {
+          "line": 196,
+          "text": "EXEC CICS"
+        },
+        {
+          "line": 206,
+          "text": "EXEC CICS"
+        },
+        {
+          "line": 514,
+          "text": "EXEC CICS"
+        },
+        {
+          "line": 529,
+          "text": "EXEC CICS SEND"
+        },
+        {
+          "line": 537,
+          "text": "EXEC CICS SEND"
+        },
+        {
+          "line": 551,
+          "text": "EXEC CICS RECEIVE"
+        },
+        {
+          "line": 588,
+          "text": "EXEC CICS STARTBR"
+        },
+        {
+          "line": 621,
+          "text": "EXEC CICS READNEXT"
+        },
+        {
+          "line": 655,
+          "text": "EXEC CICS READPREV"
+        },
+        {
+          "line": 689,
+          "text": "EXEC CICS ENDBR"
+        }
+      ],
+      "complexity": "Medium"
+    }
+  ],
+  "program_dependencies": [
+    {
+      "from": "COUSR00C",
+      "to": "COSGN00C",
+      "type": "XCTL",
+      "condition": "EIBCALEN = 0",
+      "line": 111
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COADM01C",
+      "type": "XCTL",
+      "condition": "EIBAID = DFHPF3",
+      "line": 126
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COUSR02C",
+      "type": "XCTL",
+      "condition": "selection U/u",
+      "line": 192
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COUSR03C",
+      "type": "XCTL",
+      "condition": "selection D/d",
+      "line": 202
+    },
+    {
+      "from": "COUSR00C",
+      "to": "CU00",
+      "type": "RETURN TRANSID",
+      "condition": "end of every task",
+      "line": 142
+    },
+    {
+      "from": "COADM01C",
+      "to": "COUSR00C",
+      "type": "XCTL",
+      "condition": "admin menu option 1",
+      "source": "app/cpy/COADM02Y.cpy:29"
+    }
+  ],
+  "commarea": {
+    "copybook": "app/cpy/COCOM01Y.cpy",
+    "extension": {
+      "name": "CDEMO-CU00-INFO",
+      "line": 67,
+      "fields": [
+        {
+          "name": "CDEMO-CU00-USRID-FIRST",
+          "pic": "X(08)"
+        },
+        {
+          "name": "CDEMO-CU00-USRID-LAST",
+          "pic": "X(08)"
+        },
+        {
+          "name": "CDEMO-CU00-PAGE-NUM",
+          "pic": "9(08)"
+        },
+        {
+          "name": "CDEMO-CU00-NEXT-PAGE-FLG",
+          "pic": "X(01)",
+          "values": {
+            "Y": "NEXT-PAGE-YES",
+            "N": "NEXT-PAGE-NO"
+          }
+        },
+        {
+          "name": "CDEMO-CU00-USR-SEL-FLG",
+          "pic": "X(01)"
+        },
+        {
+          "name": "CDEMO-CU00-USR-SELECTED",
+          "pic": "X(08)"
+        }
+      ]
+    },
+    "fields_used": [
+      "CDEMO-FROM-TRANID",
+      "CDEMO-FROM-PROGRAM",
+      "CDEMO-TO-PROGRAM",
+      "CDEMO-PGM-CONTEXT"
+    ],
+    "length_bytes": {
+      "CARDDEMO-COMMAREA": 160,
+      "CDEMO-CU00-INFO": 34,
+      "total": 194
+    }
+  },
+  "screens": [
+    {
+      "mapset": "COUSR00",
+      "map": "COUSR0A",
+      "source": "app/bms/COUSR00.bms",
+      "size": [
+        24,
+        80
+      ],
+      "symbolic_map": "app/cpy-bms/COUSR00.CPY",
+      "fields": [
+        {
+          "name": "TRNNAME",
+          "line": 34,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 4,
+          "pos": [
+            1,
+            7
+          ],
+          "initial": null,
+          "role": "output"
+        },
+        {
+          "name": "TITLE01",
+          "line": 38,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 40,
+          "pos": [
+            1,
+            21
+          ],
+          "initial": null,
+          "role": "output"
+        },
+        {
+          "name": "CURDATE",
+          "line": 47,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            1,
+            71
+          ],
+          "initial": "mm/dd/yy",
+          "role": "output"
+        },
+        {
+          "name": "PGMNAME",
+          "line": 57,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            2,
+            7
+          ],
+          "initial": null,
+          "role": "output"
+        },
+        {
+          "name": "TITLE02",
+          "line": 61,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 40,
+          "pos": [
+            2,
+            21
+          ],
+          "initial": null,
+          "role": "output"
+        },
+        {
+          "name": "CURTIME",
+          "line": 70,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            2,
+            71
+          ],
+          "initial": "hh:mm:ss",
+          "role": "output"
+        },
+        {
+          "name": "PAGENUM",
+          "line": 85,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            4,
+            71
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "USRIDIN",
+          "line": 95,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 8,
+          "pos": [
+            6,
+            21
+          ],
+          "initial": null,
+          "role": "input"
+        },
+        {
+          "name": "SEL0001",
+          "line": 153,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 1,
+          "pos": [
+            10,
+            6
+          ],
+          "initial": " ",
+          "role": "input"
+        },
+        {
+          "name": "USRID01",
+          "line": 162,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            10,
+            12
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "FNAME01",
+          "line": 167,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            10,
+            24
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "LNAME01",
+          "line": 172,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            10,
+            48
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "UTYPE01",
+          "line": 177,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 1,
+          "pos": [
+            10,
+            73
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "SEL0002",
+          "line": 182,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 1,
+          "pos": [
+            11,
+            6
+          ],
+          "initial": " ",
+          "role": "input"
+        },
+        {
+          "name": "USRID02",
+          "line": 191,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            11,
+            12
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "FNAME02",
+          "line": 196,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            11,
+            24
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "LNAME02",
+          "line": 201,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            11,
+            48
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "UTYPE02",
+          "line": 206,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 1,
+          "pos": [
+            11,
+            73
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "SEL0003",
+          "line": 211,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 1,
+          "pos": [
+            12,
+            6
+          ],
+          "initial": " ",
+          "role": "input"
+        },
+        {
+          "name": "USRID03",
+          "line": 220,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            12,
+            12
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "FNAME03",
+          "line": 225,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            12,
+            24
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "LNAME03",
+          "line": 230,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            12,
+            48
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "UTYPE03",
+          "line": 235,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 1,
+          "pos": [
+            12,
+            73
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "SEL0004",
+          "line": 240,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 1,
+          "pos": [
+            13,
+            6
+          ],
+          "initial": " ",
+          "role": "input"
+        },
+        {
+          "name": "USRID04",
+          "line": 249,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            13,
+            12
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "FNAME04",
+          "line": 254,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            13,
+            24
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "LNAME04",
+          "line": 259,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            13,
+            48
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "UTYPE04",
+          "line": 264,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 1,
+          "pos": [
+            13,
+            73
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "SEL0005",
+          "line": 269,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 1,
+          "pos": [
+            14,
+            6
+          ],
+          "initial": " ",
+          "role": "input"
+        },
+        {
+          "name": "USRID05",
+          "line": 278,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            14,
+            12
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "FNAME05",
+          "line": 283,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            14,
+            24
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "LNAME05",
+          "line": 288,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            14,
+            48
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "UTYPE05",
+          "line": 293,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 1,
+          "pos": [
+            14,
+            73
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "SEL0006",
+          "line": 298,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 1,
+          "pos": [
+            15,
+            6
+          ],
+          "initial": " ",
+          "role": "input"
+        },
+        {
+          "name": "USRID06",
+          "line": 307,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            15,
+            12
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "FNAME06",
+          "line": 312,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            15,
+            24
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "LNAME06",
+          "line": 317,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            15,
+            48
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "UTYPE06",
+          "line": 322,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 1,
+          "pos": [
+            15,
+            73
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "SEL0007",
+          "line": 327,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 1,
+          "pos": [
+            16,
+            6
+          ],
+          "initial": " ",
+          "role": "input"
+        },
+        {
+          "name": "USRID07",
+          "line": 336,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            16,
+            12
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "FNAME07",
+          "line": 341,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            16,
+            24
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "LNAME07",
+          "line": 346,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            16,
+            48
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "UTYPE07",
+          "line": 351,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 1,
+          "pos": [
+            16,
+            73
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "SEL0008",
+          "line": 356,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 1,
+          "pos": [
+            17,
+            6
+          ],
+          "initial": " ",
+          "role": "input"
+        },
+        {
+          "name": "USRID08",
+          "line": 365,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            17,
+            12
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "FNAME08",
+          "line": 370,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            17,
+            24
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "LNAME08",
+          "line": 375,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            17,
+            48
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "UTYPE08",
+          "line": 380,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 1,
+          "pos": [
+            17,
+            73
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "SEL0009",
+          "line": 385,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 1,
+          "pos": [
+            18,
+            6
+          ],
+          "initial": " ",
+          "role": "input"
+        },
+        {
+          "name": "USRID09",
+          "line": 394,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            18,
+            12
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "FNAME09",
+          "line": 399,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            18,
+            24
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "LNAME09",
+          "line": 404,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            18,
+            48
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "UTYPE09",
+          "line": 409,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 1,
+          "pos": [
+            18,
+            73
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "SEL0010",
+          "line": 414,
+          "attrb": [
+            "FSET",
+            "NORM",
+            "UNPROT"
+          ],
+          "length": 1,
+          "pos": [
+            19,
+            6
+          ],
+          "initial": " ",
+          "role": "input"
+        },
+        {
+          "name": "USRID10",
+          "line": 423,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 8,
+          "pos": [
+            19,
+            12
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "FNAME10",
+          "line": 428,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            19,
+            24
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "LNAME10",
+          "line": 433,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 20,
+          "pos": [
+            19,
+            48
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "UTYPE10",
+          "line": 438,
+          "attrb": [
+            "ASKIP",
+            "FSET",
+            "NORM"
+          ],
+          "length": 1,
+          "pos": [
+            19,
+            73
+          ],
+          "initial": " ",
+          "role": "output"
+        },
+        {
+          "name": "ERRMSG",
+          "line": 449,
+          "attrb": [
+            "ASKIP",
+            "BRT",
+            "FSET"
+          ],
+          "length": 78,
+          "pos": [
+            23,
+            1
+          ],
+          "initial": null,
+          "role": "output"
+        }
+      ],
+      "pf_keys": {
+        "ENTER": "Continue (search / select)",
+        "PF3": "Back to COADM01C",
+        "PF7": "Backward",
+        "PF8": "Forward",
+        "OTHER": "Invalid key message"
+      }
+    }
+  ],
+  "data_stores": [
+    {
+      "ddname": "USRSEC",
+      "dsname": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+      "type": "KSDS",
+      "key": {
+        "offset": 0,
+        "length": 8,
+        "field": "SEC-USR-ID"
+      },
+      "record_size": [
+        80,
+        80
+      ],
+      "record_layout": "app/cpy/CSUSR01Y.cpy",
+      "csd": {
+        "source": "app/csd/CARDDEMO.CSD",
+        "line": 88,
+        "text": "DEFINE FILE(USRSEC) GROUP(CARDDEMO) DSNAME(AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS) RLSACCESS(NO) LSRPOOLNUM(1) READINTEG(UNCOMMITTED) DSNSHARING(ALLREQS) STRINGS(1) STATUS(ENABLED) OPENTIME(FIRSTREF) DISPOSITION(SHARE) DATABUFFERS(2) INDEXBUFFERS(1) TABLE(NO) MAXNUMRECS(NOLIMIT) UPDATEMODEL(LOCKING) LOAD(NO) RECORDFORMAT(V) ADD(YES) BROWSE(YES) DELETE(YES) READ(YES) UPDATE(YES) JOURNAL(NO) JNLREAD(NONE) JNLSYNCREAD(NO) JNLUPDATE(NO) JNLADD(NONE) JNLSYNCWRITE(YES) RECOVERY(NONE) FWDRECOVLOG(NO) BACKUPTYPE(STATIC) DEFINETIME(22/02/19 19:04:04) CHANGETIME(22/03/18 16:16:37) CHANGEUSRID(AWSUSER) CHANGEAGENT(CSDAPI) CHANGEAGREL(0730)"
+      },
+      "define_source": "app/jcl/DUSRSECJ.jcl",
+      "access_by_cu00": [
+        "STARTBR",
+        "READNEXT",
+        "READPREV",
+        "ENDBR"
+      ],
+      "seed_records": 10
+    }
+  ],
+  "security": {
+    "racf_profiles_in_repo": [],
+    "csd_transaction_security": "RESSEC(NO) CMDSEC(NO)",
+    "in_program_role_check": false,
+    "access_path": "CA00 admin menu (COADM01C) reached only when COSGN00C sees CDEMO-USRTYP-ADMIN"
+  },
+  "external_interfaces": [
+    {
+      "system": "VSAM",
+      "method": "CICS file control (browse)",
+      "resource": "USRSEC"
+    }
+  ]
+}

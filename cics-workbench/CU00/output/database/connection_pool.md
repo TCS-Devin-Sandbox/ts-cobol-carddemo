@@ -1,0 +1,2 @@
+# Connection pool
+Spring Boot HikariCP (as in `carddemo-online-api/src/main/resources/application.yml`): `DB_URL`, `DB_USER`, `DB_PASSWORD` from environment / AWS Secrets Manager; `connection-init-sql: SET lock_timeout = '5s'`; default max pool 10 per task (CU00 issues one query per request). Use a least-privilege `carddemo_useradmin_app` role with SELECT/INSERT/UPDATE/DELETE on `user_security` only; read-only role for reporting.

@@ -1,0 +1,40 @@
+# Audit Report — CU00 / COUSR00C
+
+Quality gate: **FAIL** — PASS 13, WARN 5, FAIL 1. Transaction coverage 1/1 (100 %).
+
+Phase 5 Target Builder blocked until D01 is resolved or waived. Remediation for D01/D02: adopt `database/schema.sql` (identity PK, UNIQUE `user_id`, audit columns) as a new Flyway migration, or waive D01 because the KSDS key is the natural business key.
+
+| ID | Area | Check | Status | Evidence |
+|---|---|---|---|---|
+| V01 | Transaction coverage | CU00 mapped to REST endpoint | PASS | GET /api/admin/users (UserAdminController.list) |
+| V02 | Transaction coverage | CU00 mapped to UI route | PASS | React /admin/users (App.tsx:55, RequireAdmin) |
+| V03 | Field parity | BMS lengths = DB/UI lengths (USRID 8, FNAME 20, LNAME 20, UTYPE 1, USRIDIN 8, SEL 1) | PASS | V3__user_security.sql CHAR(8)/CHAR(20)/CHAR(20)/CHAR(1); UserListPage maxLength 8 / 1 |
+| V04 | Field parity | All 6 CSUSR01Y fields mapped | PASS | schema-map.json coverage 6/6 |
+| V05 | Behaviour | BR-CU00-01..16 covered by tests | PASS | UserAdminIntegrationTest (9 tests, mvn EXIT=0), UserAdminPages.test.tsx (8 tests passed) |
+| V06 | Data migration | USRSEC seed count + checksum | PASS | 10 = 10, md5 aaac3f2975bfbed20240e98595f5223e both sides (database/validation_plan.md) |
+| V07 | Data migration | 000_master_migration.sql runs on PostgreSQL 15 | PASS | applied with ON_ERROR_STOP=1 to postgres:15-alpine |
+| S01 | Security | API route has auth middleware | PASS | SecurityConfig.java:44 hasRole("ADMIN") on /api/admin/users/** |
+| S02 | Security | Parameterized SQL only | PASS | UserAdminService uses JdbcTemplate ? binds; no user input concatenated |
+| S03 | Security | No hardcoded secrets | PASS | JWT_SECRET/DB_PASSWORD from env; dev secrets only in application-dev.yml (dev profile) |
+| S04 | Security | Password never returned by CU00 | PASS | SELECT list excludes password_hash; test CU02_CU03_..._never_returns_password |
+| S05 | Security | RACF role mapping | WARN | No RACF profiles in repo; mapped from SEC-USR-TYPE A→ADMIN, U→USER (AuthController.java:63) |
+| S06 | Security | Legacy CU00 has no in-program admin check | WARN | CSD RESSEC(NO) CMDSEC(NO); fixed in target by server-side role check |
+| Q01 | UI quality | Functional components, TS strict, labelled inputs, lint+typecheck | PASS | tsconfig strict; npm run lint && typecheck EXIT=0; aria-label per selection input |
+| Q02 | UI quality | Angular track (ReactiveForms, lazy routes) | WARN | Angular not built in this repo (React-only target); specified in target-specification.md |
+| D01 | Database quality | Table has SERIAL/identity PRIMARY KEY | FAIL | Existing public.user_security uses natural PK user_id CHAR(8); workbench DDL adds user_security_id identity PK + UNIQUE(user_id) |
+| D02 | Database quality | created_at / updated_at audit columns | WARN | Missing in V3__user_security.sql; present in workbench database/schema.sql |
+| D03 | Database quality | Explicit NOT NULL on all columns | PASS | all columns NOT NULL |
+| D04 | Database quality | Collation parity | WARN | Target sorts with COLLATE "C" (ASCII); host KSDS uses EBCDIC order — differs when IDs mix letters and digits (documented in docs/online/CU00.md) |
+
+## OWASP Top 10 (CU00 scope)
+
+| Risk | Status | Evidence |
+|---|---|---|
+| A01 Broken access control | PASS | ADMIN role on API + RequireAdmin route |
+| A02 Cryptographic failures | PASS | Passwords bcrypt-hashed; CU00 never returns them |
+| A03 Injection | PASS | Bound parameters only |
+| A04 Insecure design | PASS | Stateless REST cursors instead of COMMAREA |
+| A05 Misconfiguration | WARN | Dev secrets file must never be enabled outside dev |
+| A06 Vulnerable components | WARN | Run `npm audit` / dependency check in CI (not configured for online app) |
+| A07 Auth failures | PASS | JWT with 60 min TTL |
+| A08–A10 | n/a | No image pipeline, logging and outbound calls out of CU00 scope |

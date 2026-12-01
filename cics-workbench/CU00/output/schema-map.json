@@ -1,0 +1,62 @@
+{
+  "agent": "database-agent",
+  "source": {
+    "file": "USRSEC",
+    "type": "KSDS",
+    "layout": "app/cpy/CSUSR01Y.cpy",
+    "key": "SEC-USR-ID"
+  },
+  "table": "carddemo_useradmin.user_security",
+  "existing_target_table": "public.user_security (carddemo-online-api V3__user_security.sql)",
+  "fields": [
+    {
+      "cobol": "SEC-USR-ID",
+      "pic": "X(08)",
+      "column": "user_id",
+      "pg": "CHAR(8)",
+      "key": "UNIQUE (business key)"
+    },
+    {
+      "cobol": "SEC-USR-FNAME",
+      "pic": "X(20)",
+      "column": "first_name",
+      "pg": "VARCHAR(20)"
+    },
+    {
+      "cobol": "SEC-USR-LNAME",
+      "pic": "X(20)",
+      "column": "last_name",
+      "pg": "VARCHAR(20)"
+    },
+    {
+      "cobol": "SEC-USR-PWD",
+      "pic": "X(08)",
+      "column": "password_hash",
+      "pg": "VARCHAR(100)",
+      "transform": "bcrypt"
+    },
+    {
+      "cobol": "SEC-USR-TYPE",
+      "pic": "X(01)",
+      "column": "user_type",
+      "pg": "CHAR(1)",
+      "check": "IN ('A','U')"
+    },
+    {
+      "cobol": "SEC-USR-FILLER",
+      "pic": "X(23)",
+      "column": "filler",
+      "pg": "CHAR(23)"
+    }
+  ],
+  "added_columns": [
+    "user_security_id BIGINT IDENTITY PK",
+    "created_at",
+    "updated_at"
+  ],
+  "coverage": {
+    "cobol_fields": 6,
+    "mapped": 6,
+    "unsupported_types": 0
+  }
+}
