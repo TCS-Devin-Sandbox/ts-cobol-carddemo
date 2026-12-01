@@ -9,9 +9,9 @@ import csv, hashlib, re, sys
 from pathlib import Path
 if len(sys.argv) > 2:
     text = Path(sys.argv[2]).read_text()
-    lines = text.split("\n")
+    lines = re.split("\n|\x85", text)  # LF, or NEL from EBCDIC 0x15 via cp037
     if any(len(l.rstrip("\r")) > 80 for l in lines):  # FB80 without record delimiters: slice raw bytes
-        flat = text[:-1] if text.endswith("\n") and len(text) % 80 == 1 else text
+        flat = text[:-1] if text.endswith(("\n", "\x85")) and len(text) % 80 == 1 else text
         lines = [flat[i:i + 80] for i in range(0, len(flat), 80)]
     else:
         lines = [l.rstrip("\r") for l in lines]
