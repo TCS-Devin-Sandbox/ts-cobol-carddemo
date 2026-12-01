@@ -2,7 +2,7 @@
   "workbench": "cics-modernization",
   "phase": "discovery",
   "agent": "legacy-agent",
-  "generated_at": "2026-12-01T09:42:36+00:00",
+  "generated_at": "2026-12-01T09:50:22+00:00",
   "scope": {
     "transaction": "CU00",
     "program": "COUSR00C",
@@ -166,47 +166,47 @@
       "cics_commands": [
         {
           "line": 141,
-          "text": "EXEC CICS RETURN"
+          "text": "EXEC CICS RETURN TRANSID (WS-TRANID) COMMAREA (CARDDEMO-COMMAREA)"
         },
         {
           "line": 196,
-          "text": "EXEC CICS"
+          "text": "EXEC CICS XCTL PROGRAM(CDEMO-TO-PROGRAM) COMMAREA(CARDDEMO-COMMAREA)"
         },
         {
           "line": 206,
-          "text": "EXEC CICS"
+          "text": "EXEC CICS XCTL PROGRAM(CDEMO-TO-PROGRAM) COMMAREA(CARDDEMO-COMMAREA)"
         },
         {
           "line": 514,
-          "text": "EXEC CICS"
+          "text": "EXEC CICS XCTL PROGRAM(CDEMO-TO-PROGRAM) COMMAREA(CARDDEMO-COMMAREA)"
         },
         {
           "line": 529,
-          "text": "EXEC CICS SEND"
+          "text": "EXEC CICS SEND MAP('COUSR0A') MAPSET('COUSR00') FROM(COUSR0AO) ERASE CURSOR"
         },
         {
           "line": 537,
-          "text": "EXEC CICS SEND"
+          "text": "EXEC CICS SEND MAP('COUSR0A') MAPSET('COUSR00') FROM(COUSR0AO) CURSOR"
         },
         {
           "line": 551,
-          "text": "EXEC CICS RECEIVE"
+          "text": "EXEC CICS RECEIVE MAP('COUSR0A') MAPSET('COUSR00') INTO(COUSR0AI) RESP(WS-RESP-CD) RESP2(WS-REAS-CD)"
         },
         {
           "line": 588,
-          "text": "EXEC CICS STARTBR"
+          "text": "EXEC CICS STARTBR DATASET (WS-USRSEC-FILE) RIDFLD (SEC-USR-ID) KEYLENGTH (LENGTH OF SEC-USR-ID) RESP (WS-RESP-CD) RESP2 (WS-REAS-CD)"
         },
         {
           "line": 621,
-          "text": "EXEC CICS READNEXT"
+          "text": "EXEC CICS READNEXT DATASET (WS-USRSEC-FILE) INTO (SEC-USER-DATA) LENGTH (LENGTH OF SEC-USER-DATA) RIDFLD (SEC-USR-ID) KEYLENGTH (LENGTH OF SEC-USR-ID) RESP (WS-RESP-CD) RESP2 (WS-REAS-CD)"
         },
         {
           "line": 655,
-          "text": "EXEC CICS READPREV"
+          "text": "EXEC CICS READPREV DATASET (WS-USRSEC-FILE) INTO (SEC-USER-DATA) LENGTH (LENGTH OF SEC-USER-DATA) RIDFLD (SEC-USR-ID) KEYLENGTH (LENGTH OF SEC-USR-ID) RESP (WS-RESP-CD) RESP2 (WS-REAS-CD)"
         },
         {
           "line": 689,
-          "text": "EXEC CICS ENDBR"
+          "text": "EXEC CICS ENDBR DATASET (WS-USRSEC-FILE)"
         }
       ],
       "complexity": "Medium"

@@ -25,7 +25,12 @@ paragraphs = [(i, m.group(1)) for i, l in enumerate(cbl, 1)
               if (m := re.match(r"^ {7}([A-Z0-9-]+)\.\s*$", l)) and m.group(1) not in
               ("WORKING-STORAGE", "LINKAGE")]
 copybooks = [(i, m.group(1)) for i, l in enumerate(cbl, 1) if (m := re.search(r"COPY\s+([A-Z0-9]+)\.", l))]
-cics = [(i, re.sub(r"\s+", " ", l.strip())) for i, l in enumerate(cbl, 1) if "EXEC CICS" in l]
+def exec_stmt(start):
+    end = next(j for j in range(start - 1, len(cbl)) if "END-EXEC" in cbl[j])
+    text = " ".join(l[7:72].strip() for l in cbl[start - 1:end + 1] if l[6:7] != "*")
+    return re.sub(r"\s+", " ", text.split("END-EXEC")[0]).strip()
+
+cics = [(i, exec_stmt(i)) for i, l in enumerate(cbl, 1) if "EXEC CICS" in l]
 
 # BMS fields (named only) with length / pos / attributes
 bms_fields, cur = [], None
