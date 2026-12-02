@@ -1,0 +1,40 @@
+{
+  "runner": "vitest (carddemo-online-ui)",
+  "cases": [
+    {
+      "id": "UI-01",
+      "test": "MAIN-PARA rejects non-admin direct entry before fetching users",
+      "reqs": [
+        "FR-CU00-001"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "test": "CU00 MAIN-PARA SEND-USRLST-SCREEN POPULATE-HEADER-INFO and RETURN-TO-PREV-SCREEN from CA00",
+      "reqs": [
+        "FR-CU00-002",
+        "FR-CU00-010",
+        "SR-CU00-001"
+      ]
+    },
+    {
+      "id": "UI-03",
+      "test": "CU00 PROCESS-PF7/PF8, PROCESS-PAGE-FORWARD/BACKWARD and INITIALIZE/POPULATE-USER-DATA",
+      "reqs": [
+        "FR-CU00-003..007"
+      ]
+    },
+    {
+      "id": "UI-04",
+      "test": "CU00 PROCESS-ENTER-KEY/RECEIVE selects first row action u/d (incl. invalid selection refresh)",
+      "reqs": [
+        "FR-CU00-008",
+        "FR-CU00-009",
+        "FR-CU00-012"
+      ]
+    }
+  ],
+  "recommended_e2e": [
+    "Browser run: sign on admin -> CA00 opt 1 -> page F8/F7 -> select U -> F3 back"
+  ]
+}

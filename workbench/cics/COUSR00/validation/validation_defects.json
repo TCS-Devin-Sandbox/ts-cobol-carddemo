@@ -1,0 +1,41 @@
+{
+  "defects": [
+    {
+      "id": "VD-01",
+      "severity": "Low",
+      "type": "Accepted deviation",
+      "desc": "EBCDIC vs C collation (Q-CU00-05)",
+      "status": "ACCEPTED (approved at Requirements gate)"
+    },
+    {
+      "id": "VD-02",
+      "severity": "Low",
+      "type": "UI cosmetic",
+      "desc": "Column headings 'Selection'/'User Type' differ from BMS 'Sel'/'Type'",
+      "status": "OPEN"
+    },
+    {
+      "id": "VD-03",
+      "severity": "Medium",
+      "type": "Test gap",
+      "desc": "NFR-CU00-002 validated only on a 25-row dataset, no concurrency test",
+      "status": "OPEN"
+    },
+    {
+      "id": "VD-04",
+      "severity": "Low",
+      "type": "Test gap",
+      "desc": "SR-CU00-004 focus restore and NFR-CU00-005 accessibility not asserted automatically",
+      "status": "OPEN"
+    },
+    {
+      "id": "VD-05",
+      "severity": "Low",
+      "type": "Test gap",
+      "desc": "ER-CU00-003 store-unavailable path covered by code review only for CU00",
+      "status": "OPEN"
+    }
+  ],
+  "critical": 0,
+  "high": 0
+}

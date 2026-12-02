@@ -1,0 +1,21 @@
+{
+  "suites": [
+    {
+      "id": "INT-01",
+      "name": "UserAdminIntegrationTest (Testcontainers PostgreSQL 15)",
+      "tests": 16,
+      "result": "16/16 pass"
+    },
+    {
+      "id": "INT-02",
+      "name": "BDD against running API + dev DB (fixture users ZT0001..ZT0021 created and removed)",
+      "tests": 11,
+      "result": "11/11 pass"
+    },
+    {
+      "id": "INT-03",
+      "name": "Workbench DB scripts on PostgreSQL 15 :5433",
+      "result": "schema/load/rerun/rollback pass"
+    }
+  ]
+}

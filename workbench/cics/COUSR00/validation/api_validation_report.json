@@ -1,0 +1,23 @@
+{
+  "bdd": {
+    "test_initial_search_returns_the_first_page_of_10_brcu00009010017_frcu00002003": "PASS",
+    "test_search_positions_at_the_first_key__the_entered_id_brcu00009_qcu0004": "PASS",
+    "test_pf8_forward_skips_the_current_last_key_brcu00015016018": "PASS",
+    "test_pf8_reaches_the_end_of_file_brcu00019025_frcu00007": "PASS",
+    "test_pf7_backward_returns_the_previous_page_in_ascending_order_brcu00013020": "PASS",
+    "test_search_beyond_the_last_key_brcu00024_ercu00002": "PASS",
+    "test_passwords_are_never_returned_brcu00023_brqcu00004": "PASS",
+    "test_only_one_browse_cursor_is_accepted_ircu00001": "PASS",
+    "test_unauthenticated_access_is_rejected_brcu00001_frcu00001": "PASS",
+    "test_nonadministrators_are_rejected_qcu0007_nfrcu00001": "PASS",
+    "test_response_time_nfrcu00002": "PASS"
+  },
+  "mvn_verify": "exit 0, 370 tests, 0 failures; UserAdminIntegrationTest 16/16",
+  "status_codes": {
+    "200": "pass",
+    "400": "pass",
+    "401": "pass",
+    "403": "pass"
+  },
+  "contract": "target_build/api_contracts.yaml \u2014 response keys rows/firstKey/lastKey/hasNext/message verified"
+}

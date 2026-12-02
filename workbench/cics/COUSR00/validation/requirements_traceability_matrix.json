@@ -1,0 +1,440 @@
+{
+  "requirements": [
+    {
+      "requirement": "BRQ-CU00-001",
+      "title": "Admin-only user directory",
+      "rules": [
+        "BR-CU00-001"
+      ],
+      "evidence": [
+        "BDD test_unauthenticated_access_is_rejected_brcu00001_frcu00001",
+        "BDD test_nonadministrators_are_rejected_qcu0007_nfrcu00001",
+        "UserAdminPages.test.tsx: MAIN-PARA rejects non-admin direct entry"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "BRQ-CU00-002",
+      "title": "Find a user quickly",
+      "rules": [
+        "BR-CU00-009"
+      ],
+      "evidence": [
+        "BDD test_initial_search_returns_the_first_page_of_10_brcu00009010017_frcu00002003",
+        "BDD test_search_positions_at_the_first_key__the_entered_id_brcu00009_qcu0004",
+        "BDD test_search_beyond_the_last_key_brcu00024_ercu00002",
+        "UserAdminPages.test.tsx: CU00 PROCESS-PF7/PF8, PROCESS-PAGE-FORWARD/BACKWARD"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "BRQ-CU00-003",
+      "title": "Hand off to maintenance",
+      "rules": [
+        "BR-CU00-005",
+        "BR-CU00-006",
+        "BR-CU00-007"
+      ],
+      "evidence": [
+        "UserAdminPages.test.tsx: CU00 PROCESS-ENTER-KEY/RECEIVE selects first row action (u,d)"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "BRQ-CU00-004",
+      "title": "Credential confidentiality",
+      "rules": [
+        "BR-CU00-023"
+      ],
+      "evidence": [
+        "BDD test_passwords_are_never_returned_brcu00023_brqcu00004",
+        "UserAdminIntegrationTest.CU02_CU03_..._never_returns_password"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-001",
+      "title": "Session guard",
+      "rules": [
+        "BR-CU00-001",
+        "BR-CU00-029"
+      ],
+      "evidence": [
+        "BDD test_unauthenticated_access_is_rejected_brcu00001_frcu00001",
+        "BDD test_nonadministrators_are_rejected_qcu0007_nfrcu00001",
+        "UserAdminPages.test.tsx: MAIN-PARA rejects non-admin direct entry",
+        "UserAdminIntegrationTest.MAIN_PARA_requires_admin_COMMAREA"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-002",
+      "title": "Initial list",
+      "rules": [
+        "BR-CU00-002",
+        "BR-CU00-010",
+        "BR-CU00-017"
+      ],
+      "evidence": [
+        "BDD test_initial_search_returns_the_first_page_of_10_brcu00009010017_frcu00002003",
+        "UserAdminPages.test.tsx: CU00 MAIN-PARA SEND-USRLST-SCREEN POPULATE-HEADER-INFO"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-003",
+      "title": "Search from user id",
+      "rules": [
+        "BR-CU00-009",
+        "BR-CU00-010",
+        "BR-CU00-011"
+      ],
+      "evidence": [
+        "BDD test_initial_search_returns_the_first_page_of_10_brcu00009010017_frcu00002003",
+        "BDD test_search_positions_at_the_first_key__the_entered_id_brcu00009_qcu0004",
+        "BDD test_search_beyond_the_last_key_brcu00024_ercu00002",
+        "BDD test_initial_search_returns_the_first_page_of_10_brcu00009010017_frcu00002003",
+        "UserAdminPages.test.tsx: CU00 PROCESS-PF7/PF8, PROCESS-PAGE-FORWARD/BACKWARD"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-004",
+      "title": "Page forward",
+      "rules": [
+        "BR-CU00-015",
+        "BR-CU00-016",
+        "BR-CU00-018",
+        "BR-CU00-019"
+      ],
+      "evidence": [
+        "BDD test_pf8_forward_skips_the_current_last_key_brcu00015016018",
+        "BDD test_pf8_reaches_the_end_of_file_brcu00019025_frcu00007",
+        "UserAdminPages.test.tsx: CU00 PROCESS-PF7/PF8, PROCESS-PAGE-FORWARD/BACKWARD",
+        "UserAdminIntegrationTest.CU00_PROCESS_ENTER_KEY_PROCESS_PF7_KEY_PROCESS_PF8_KEY_STARTBR_READNEXT_READPREV_ENDBR"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-005",
+      "title": "Page backward",
+      "rules": [
+        "BR-CU00-013",
+        "BR-CU00-020",
+        "BR-CU00-021"
+      ],
+      "evidence": [
+        "BDD test_pf7_backward_returns_the_previous_page_in_ascending_order_brcu00013020",
+        "UserAdminPages.test.tsx: CU00 PROCESS-PF7/PF8, PROCESS-PAGE-FORWARD/BACKWARD",
+        "UserAdminIntegrationTest.CU00_PROCESS_ENTER_KEY_PROCESS_PF7_KEY_PROCESS_PF8_KEY_STARTBR_READNEXT_READPREV_ENDBR"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-006",
+      "title": "Top boundary",
+      "rules": [
+        "BR-CU00-012"
+      ],
+      "evidence": [
+        "UserAdminPages.test.tsx: CU00 PROCESS-PF7/PF8, PROCESS-PAGE-FORWARD/BACKWARD"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-007",
+      "title": "Bottom boundary",
+      "rules": [
+        "BR-CU00-014"
+      ],
+      "evidence": [
+        "BDD test_pf8_reaches_the_end_of_file_brcu00019025_frcu00007",
+        "UserAdminPages.test.tsx: CU00 PROCESS-PF7/PF8, PROCESS-PAGE-FORWARD/BACKWARD"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-008",
+      "title": "Row selection",
+      "rules": [
+        "BR-CU00-005",
+        "BR-CU00-006",
+        "BR-CU00-007"
+      ],
+      "evidence": [
+        "UserAdminPages.test.tsx: CU00 PROCESS-ENTER-KEY/RECEIVE selects first row action (u,d)"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-009",
+      "title": "Invalid selection",
+      "rules": [
+        "BR-CU00-008"
+      ],
+      "evidence": [
+        "UserAdminPages.test.tsx: CU00 PROCESS-ENTER-KEY/RECEIVE selects first row action (u,d) (CHG-03)"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-010",
+      "title": "Back",
+      "rules": [
+        "BR-CU00-003"
+      ],
+      "evidence": [
+        "UserAdminPages.test.tsx: CU00 MAIN-PARA SEND-USRLST-SCREEN POPULATE-HEADER-INFO"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-011",
+      "title": "Invalid key",
+      "rules": [
+        "BR-CU00-004"
+      ],
+      "evidence": [
+        "useFunctionKeys.test.ts / FunctionKeyBar.test.tsx"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "FR-CU00-012",
+      "title": "Return from maintenance",
+      "rules": [],
+      "evidence": [
+        "UserAdminPages.test.tsx: CU00 PROCESS-ENTER-KEY/RECEIVE selects first row action (u,d) (F3 back to List Users)"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "SR-CU00-001",
+      "title": "Page layout",
+      "rules": [
+        "BR-CU00-028"
+      ],
+      "evidence": [
+        "UserAdminPages.test.tsx: CU00 MAIN-PARA SEND-USRLST-SCREEN POPULATE-HEADER-INFO",
+        "manual review of UserListPage.tsx vs BMS (CHG-02)"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "SR-CU00-002",
+      "title": "Field definitions",
+      "rules": [],
+      "evidence": [
+        "UserListPage.tsx maxLength 8/1 (code review)"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "SR-CU00-003",
+      "title": "Keyboard parity",
+      "rules": [
+        "BR-CU00-003"
+      ],
+      "evidence": [
+        "useFunctionKeys.test.ts / FunctionKeyBar.test.tsx",
+        "UserAdminPages.test.tsx: CU00 MAIN-PARA SEND-USRLST-SCREEN POPULATE-HEADER-INFO"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "SR-CU00-004",
+      "title": "Focus",
+      "rules": [],
+      "evidence": [
+        "UserListPage.tsx autoFocus (code review; focus restore after response not asserted)"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "requirement": "SR-CU00-005",
+      "title": "Messages",
+      "rules": [],
+      "evidence": [
+        "MessageLine.test.tsx"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "DR-CU00-001",
+      "title": "UserSecurity entity",
+      "rules": [],
+      "evidence": [
+        "database/ddl_execution.log (column parity with V3)"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "DR-CU00-002",
+      "title": "Read-only access",
+      "rules": [
+        "BR-CU00-024",
+        "BR-CU00-025",
+        "BR-CU00-026"
+      ],
+      "evidence": [
+        "BDD test_initial_search_returns_the_first_page_of_10_brcu00009010017_frcu00002003",
+        "database/cu00_queries.sql"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "DR-CU00-003",
+      "title": "Ordering",
+      "rules": [],
+      "evidence": [
+        "physical_data_model.json COLLATE C; deviation Q-CU00-05"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "DR-CU00-004",
+      "title": "Data load",
+      "rules": [],
+      "evidence": [
+        "database/migration_scripts.sql (10 rows, restartable)"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "IR-CU00-001",
+      "title": "List users API",
+      "rules": [
+        "BR-CU00-009",
+        "BR-CU00-016",
+        "BR-CU00-018",
+        "BR-CU00-020",
+        "BR-CU00-022"
+      ],
+      "evidence": [
+        "BDD test_initial_search_returns_the_first_page_of_10_brcu00009010017_frcu00002003",
+        "BDD test_pf8_forward_skips_the_current_last_key_brcu00015016018",
+        "BDD test_pf8_reaches_the_end_of_file_brcu00019025_frcu00007",
+        "BDD test_pf7_backward_returns_the_previous_page_in_ascending_order_brcu00013020",
+        "BDD test_only_one_browse_cursor_is_accepted_ircu00001",
+        "UserAdminIntegrationTest.CU00_PROCESS_ENTER_KEY_PROCESS_PF7_KEY_PROCESS_PF8_KEY_STARTBR_READNEXT_READPREV_ENDBR"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "IR-CU00-002",
+      "title": "Navigation contract",
+      "rules": [
+        "BR-CU00-006",
+        "BR-CU00-007"
+      ],
+      "evidence": [
+        "UserAdminPages.test.tsx: CU00 PROCESS-ENTER-KEY/RECEIVE selects first row action (u,d)"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "IR-CU00-003",
+      "title": "Error contract",
+      "rules": [
+        "BR-CU00-027"
+      ],
+      "evidence": [
+        "GlobalExceptionHandler + mvn verify error-path tests"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "NFR-CU00-001",
+      "title": "Security",
+      "rules": [],
+      "evidence": [
+        "BDD test_unauthenticated_access_is_rejected_brcu00001_frcu00001",
+        "BDD test_nonadministrators_are_rejected_qcu0007_nfrcu00001",
+        "BDD test_unauthenticated_access_is_rejected_brcu00001_frcu00001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "NFR-CU00-002",
+      "title": "Performance",
+      "rules": [],
+      "evidence": [
+        "BDD test_response_time_nfrcu00002"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "requirement": "NFR-CU00-003",
+      "title": "Logging/audit",
+      "rules": [
+        "BR-CU00-027"
+      ],
+      "evidence": [
+        "code review: GlobalExceptionHandler logs without payload"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "NFR-CU00-004",
+      "title": "Statelessness",
+      "rules": [],
+      "evidence": [
+        "stateless API (keyset cursors) \u2014 code review"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "NFR-CU00-005",
+      "title": "Accessibility",
+      "rules": [],
+      "evidence": [
+        "MUI labelled inputs; aria-label per selection (code review); no automated a11y scan"
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "requirement": "ER-CU00-001",
+      "title": "Message catalogue",
+      "rules": [
+        "BR-CU00-004",
+        "BR-CU00-008",
+        "BR-CU00-012",
+        "BR-CU00-014",
+        "BR-CU00-024",
+        "BR-CU00-025",
+        "BR-CU00-026",
+        "BR-CU00-027"
+      ],
+      "evidence": [
+        "BDD test_pf8_reaches_the_end_of_file_brcu00019025_frcu00007",
+        "BDD test_search_beyond_the_last_key_brcu00024_ercu00002",
+        "UserAdminPages.test.tsx: CU00 PROCESS-PF7/PF8, PROCESS-PAGE-FORWARD/BACKWARD",
+        "UserAdminPages.test.tsx: CU00 PROCESS-ENTER-KEY/RECEIVE selects first row action (u,d)",
+        "useFunctionKeys.test.ts / FunctionKeyBar.test.tsx"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "ER-CU00-002",
+      "title": "Empty result",
+      "rules": [
+        "BR-CU00-024"
+      ],
+      "evidence": [
+        "BDD test_search_beyond_the_last_key_brcu00024_ercu00002"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "requirement": "ER-CU00-003",
+      "title": "Unavailable store",
+      "rules": [
+        "BR-CU00-027"
+      ],
+      "evidence": [
+        "UI load() catch -> 'Unable to lookup User...' (code review)"
+      ],
+      "status": "PARTIAL"
+    }
+  ]
+}

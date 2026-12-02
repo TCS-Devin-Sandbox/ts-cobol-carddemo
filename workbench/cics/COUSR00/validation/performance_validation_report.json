@@ -1,0 +1,7 @@
+{
+  "test": "100 sequential PF8 page requests, local API + PostgreSQL 15",
+  "p95_ms": 2.2,
+  "target_ms": 300,
+  "result": "PASS",
+  "limitation": "25-row dataset; 100k-row and concurrent-user load not executed"
+}

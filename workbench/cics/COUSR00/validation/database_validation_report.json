@@ -1,0 +1,11 @@
+{
+  "schema": "column-identical to Flyway V3",
+  "constraints": [
+    "PK user_id",
+    "CHECK user_type IN (A,U)"
+  ],
+  "migration": "load 10 rows; rerun 0 (restartable)",
+  "rollback": "ok (clean + loaded)",
+  "crud": "R validated for CU00 (C/D used only for BDD fixtures)",
+  "index_usage": "Index Only Scan on PK"
+}
