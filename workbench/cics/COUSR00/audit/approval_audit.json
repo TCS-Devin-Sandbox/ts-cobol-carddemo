@@ -32,6 +32,19 @@
       "event": "APPROVED_DISCOVERY",
       "actor": "aruna.vs",
       "message_id": "event-01a23587e22b790cad2e053f90c55546"
+    },
+    {
+      "timestamp": "2026-12-02T12:24:58+05:30",
+      "stage": "02-requirement-specification-agent",
+      "event": "COMPLETED",
+      "actor": "Devin"
+    },
+    {
+      "timestamp": "2026-12-02T12:24:58+05:30",
+      "stage": "Requirements Review Gate",
+      "event": "PENDING_APPROVAL",
+      "actor": "aruna.vs",
+      "report": "approvals/requirements_review_report.md"
     }
   ]
 }

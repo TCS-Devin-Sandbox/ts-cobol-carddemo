@@ -1,0 +1,705 @@
+{
+  "workload": "CU00 List Users",
+  "source_stage": "Discovery (APPROVED_DISCOVERY)",
+  "business_requirements": [
+    {
+      "id": "BRQ-CU00-001",
+      "title": "Admin-only user directory",
+      "text": "Only signed-on administrators (user type A) may list application users.",
+      "rules": [
+        "BR-CU00-001"
+      ],
+      "quirks": [
+        "Q-CU00-07"
+      ],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [
+        "UserSecurity"
+      ],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "BRQ-CU00-002",
+      "title": "Find a user quickly",
+      "text": "An administrator can browse all users in key order and jump to a user id.",
+      "rules": [
+        "BR-CU00-009"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [
+        "UJ-01",
+        "UJ-02"
+      ],
+      "acceptance": []
+    },
+    {
+      "id": "BRQ-CU00-003",
+      "title": "Hand off to maintenance",
+      "text": "From the list an administrator can open a user for update or delete.",
+      "rules": [
+        "BR-CU00-005",
+        "BR-CU00-006",
+        "BR-CU00-007"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00",
+        "CU02",
+        "CU03"
+      ],
+      "entities": [],
+      "journeys": [
+        "UJ-04",
+        "UJ-05"
+      ],
+      "acceptance": []
+    },
+    {
+      "id": "BRQ-CU00-004",
+      "title": "Credential confidentiality",
+      "text": "Passwords are never returned or displayed by the list.",
+      "rules": [
+        "BR-CU00-023"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [
+        "UserSecurity"
+      ],
+      "journeys": [],
+      "acceptance": []
+    }
+  ],
+  "functional_requirements": [
+    {
+      "id": "FR-CU00-001",
+      "title": "Session guard",
+      "text": "Unauthenticated access redirects to sign-on (CC00 equivalent); non-admin access is rejected (HTTP 403 / route guard).",
+      "rules": [
+        "BR-CU00-001",
+        "BR-CU00-029"
+      ],
+      "quirks": [
+        "Q-CU00-07"
+      ],
+      "transactions": [
+        "CU00",
+        "CC00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": [
+        "No token -> /login",
+        "user type U -> 403"
+      ]
+    },
+    {
+      "id": "FR-CU00-002",
+      "title": "Initial list",
+      "text": "On entry show page 1: the first 10 users in ascending user id order, page number 1.",
+      "rules": [
+        "BR-CU00-002",
+        "BR-CU00-010",
+        "BR-CU00-017"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [
+        "UserSecurity"
+      ],
+      "journeys": [
+        "UJ-01"
+      ],
+      "acceptance": [
+        "10 rows, page=1, ascending ids"
+      ]
+    },
+    {
+      "id": "FR-CU00-003",
+      "title": "Search from user id",
+      "text": "ENTER with a Search User ID lists from the first id >= the entered value (GTEQ); blank searches from the start; field is cleared after success; page resets to 1.",
+      "rules": [
+        "BR-CU00-009",
+        "BR-CU00-010",
+        "BR-CU00-011"
+      ],
+      "quirks": [
+        "Q-CU00-04"
+      ],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [
+        "UJ-02"
+      ],
+      "acceptance": [
+        "search 'USER0003' starts at USER0003",
+        "search 'B' starts at first id >= 'B'"
+      ]
+    },
+    {
+      "id": "FR-CU00-004",
+      "title": "Page forward",
+      "text": "PF8 / Next shows the 10 users after the current last id; page +1; next-page availability by look-ahead.",
+      "rules": [
+        "BR-CU00-015",
+        "BR-CU00-016",
+        "BR-CU00-018",
+        "BR-CU00-019"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [
+        "UJ-03"
+      ],
+      "acceptance": []
+    },
+    {
+      "id": "FR-CU00-005",
+      "title": "Page backward",
+      "text": "PF7 / Previous shows the 10 users before the current first id, displayed ascending; page -1 (minimum 1).",
+      "rules": [
+        "BR-CU00-013",
+        "BR-CU00-020",
+        "BR-CU00-021"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [
+        "UJ-03"
+      ],
+      "acceptance": []
+    },
+    {
+      "id": "FR-CU00-006",
+      "title": "Top boundary",
+      "text": "Previous on page <= 1 keeps the list and shows 'You are already at the top of the page...'.",
+      "rules": [
+        "BR-CU00-012"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "FR-CU00-007",
+      "title": "Bottom boundary",
+      "text": "Next when no next page keeps the list and shows 'You are already at the bottom of the page...'.",
+      "rules": [
+        "BR-CU00-014"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "FR-CU00-008",
+      "title": "Row selection",
+      "text": "Each row has a 1-char action input; first non-blank action in row order wins; U/u opens Update (CU02), D/d opens Delete (CU03) with the row's user id.",
+      "rules": [
+        "BR-CU00-005",
+        "BR-CU00-006",
+        "BR-CU00-007"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00",
+        "CU02",
+        "CU03"
+      ],
+      "entities": [],
+      "journeys": [
+        "UJ-04",
+        "UJ-05"
+      ],
+      "acceptance": []
+    },
+    {
+      "id": "FR-CU00-009",
+      "title": "Invalid selection",
+      "text": "Any other action code shows 'Invalid selection. Valid values are U and D' and refreshes the list.",
+      "rules": [
+        "BR-CU00-008"
+      ],
+      "quirks": [
+        "Q-CU00-09"
+      ],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "FR-CU00-010",
+      "title": "Back",
+      "text": "PF3 / Back returns to the Admin menu (CA00).",
+      "rules": [
+        "BR-CU00-003"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00",
+        "CA00"
+      ],
+      "entities": [],
+      "journeys": [
+        "UJ-06"
+      ],
+      "acceptance": []
+    },
+    {
+      "id": "FR-CU00-011",
+      "title": "Invalid key",
+      "text": "Unsupported function keys show 'Invalid key pressed. Please see below...'.",
+      "rules": [
+        "BR-CU00-004"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "FR-CU00-012",
+      "title": "Return from maintenance",
+      "text": "Back from CU02/CU03 returns to the user list.",
+      "rules": [],
+      "quirks": [],
+      "transactions": [
+        "CU02",
+        "CU03",
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    }
+  ],
+  "screen_requirements": [
+    {
+      "id": "SR-CU00-001",
+      "title": "Page layout",
+      "text": "Header (Tran CU00, Prog COUSR00C, titles, date mm/dd/yy, time hh:mm:ss), title 'List Users', Page indicator, search box, 10-row table (Sel, User ID, First Name, Last Name, Type), instruction line, message bar, function-key bar.",
+      "rules": [
+        "BR-CU00-028"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "SR-CU00-002",
+      "title": "Field definitions",
+      "text": "Search User ID max 8; Sel max 1 per row; User ID 8, First/Last Name 20, Type 1 (read-only).",
+      "rules": [],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "SR-CU00-003",
+      "title": "Keyboard parity",
+      "text": "Enter submits; F3/Escape back; F7/PageUp previous; F8/PageDown next; buttons for each.",
+      "rules": [
+        "BR-CU00-003"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "SR-CU00-004",
+      "title": "Focus",
+      "text": "Focus returns to Search User ID after every response (BMS cursor on USRIDIN).",
+      "rules": [],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "SR-CU00-005",
+      "title": "Messages",
+      "text": "Single message bar (error styling) shows the latest message from the catalogue.",
+      "rules": [],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    }
+  ],
+  "data_requirements": [
+    {
+      "id": "DR-CU00-001",
+      "title": "UserSecurity entity",
+      "text": "user_id CHAR(8) PK; first_name CHAR(20); last_name CHAR(20); password_hash (never exposed); user_type CHAR(1) in {A,U}; filler CHAR(23).",
+      "rules": [],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [
+        "UserSecurity"
+      ],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "DR-CU00-002",
+      "title": "Read-only access",
+      "text": "CU00 performs keyed range reads only (no create/update/delete).",
+      "rules": [
+        "BR-CU00-024",
+        "BR-CU00-025",
+        "BR-CU00-026"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [
+        "UserSecurity"
+      ],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "DR-CU00-003",
+      "title": "Ordering",
+      "text": "Order by user_id ascending using a deterministic byte collation; EBCDIC order is a documented deviation unless reproduced.",
+      "rules": [],
+      "quirks": [
+        "Q-CU00-05"
+      ],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [
+        "UserSecurity"
+      ],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "DR-CU00-004",
+      "title": "Data load",
+      "text": "Seed data equivalent to DUSRSECJ (10 users) available for tests.",
+      "rules": [],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [
+        "UserSecurity"
+      ],
+      "journeys": [],
+      "acceptance": []
+    }
+  ],
+  "integration_requirements": [
+    {
+      "id": "IR-CU00-001",
+      "title": "List users API",
+      "text": "GET /api/admin/users?startId=&after=&before= -> {rows[{userId,firstName,lastName,userType}], firstKey, lastKey, hasNext, message}; page size 10.",
+      "rules": [
+        "BR-CU00-009",
+        "BR-CU00-016",
+        "BR-CU00-018",
+        "BR-CU00-020",
+        "BR-CU00-022"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "IR-CU00-002",
+      "title": "Navigation contract",
+      "text": "Selected user id passed to CU02/CU03 routes (replaces CDEMO-CU00-USR-SELECTED); COMMAREA replaced by JWT claims and client paging state.",
+      "rules": [
+        "BR-CU00-006",
+        "BR-CU00-007"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00",
+        "CU02",
+        "CU03"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "IR-CU00-003",
+      "title": "Error contract",
+      "text": "API errors return {code, message}; DB failure -> 500 with 'Unable to lookup User...'.",
+      "rules": [
+        "BR-CU00-027"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    }
+  ],
+  "non_functional_requirements": [
+    {
+      "id": "NFR-CU00-001",
+      "title": "Security",
+      "text": "JWT auth, admin role enforced server-side on API and route; passwords hashed and never serialised.",
+      "rules": [],
+      "quirks": [
+        "Q-CU00-07"
+      ],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "NFR-CU00-002",
+      "title": "Performance",
+      "text": "List response p95 < 300 ms for 100k users (keyset paging, PK index, LIMIT 11).",
+      "rules": [],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "NFR-CU00-003",
+      "title": "Logging/audit",
+      "text": "Log file-access errors with cause (replaces DISPLAY RESP/REAS); no PII/password in logs.",
+      "rules": [
+        "BR-CU00-027"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "NFR-CU00-004",
+      "title": "Statelessness",
+      "text": "API is stateless; paging state carried by keys (scales horizontally).",
+      "rules": [],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "NFR-CU00-005",
+      "title": "Accessibility",
+      "text": "Keyboard-operable table and actions; labelled inputs.",
+      "rules": [],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    }
+  ],
+  "error_requirements": [
+    {
+      "id": "ER-CU00-001",
+      "title": "Message catalogue",
+      "text": "Messages reproduced verbatim: Invalid key pressed. Please see below...; Invalid selection. Valid values are U and D; Unable to lookup User...; You are already at the bottom of the page...; You are already at the top of the page...; You are at the top of the page...; You have reached the bottom of the page...; You have reached the top of the page...",
+      "rules": [
+        "BR-CU00-004",
+        "BR-CU00-008",
+        "BR-CU00-012",
+        "BR-CU00-014",
+        "BR-CU00-024",
+        "BR-CU00-025",
+        "BR-CU00-026",
+        "BR-CU00-027"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "ER-CU00-002",
+      "title": "Empty result",
+      "text": "Search beyond the last id shows an empty list and 'You are at the top of the page...' (source behaviour of STARTBR NOTFND).",
+      "rules": [
+        "BR-CU00-024"
+      ],
+      "quirks": [
+        "Q-CU00-01"
+      ],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    },
+    {
+      "id": "ER-CU00-003",
+      "title": "Unavailable store",
+      "text": "When the user store is unavailable (CLOSEFIL equivalent) show 'Unable to lookup User...' and keep the page usable.",
+      "rules": [
+        "BR-CU00-027"
+      ],
+      "quirks": [],
+      "transactions": [
+        "CU00"
+      ],
+      "entities": [],
+      "journeys": [],
+      "acceptance": []
+    }
+  ],
+  "quirk_decisions": [
+    {
+      "quirk": "Q-CU00-01",
+      "decision": "Reproduce message text for NOTFND; PF8 with blank last key cannot occur in target (Next disabled until a page is loaded)."
+    },
+    {
+      "quirk": "Q-CU00-02",
+      "decision": "Not reproduced (single response per request)."
+    },
+    {
+      "quirk": "Q-CU00-03",
+      "decision": "Not reproduced; keys derived from rows actually returned."
+    },
+    {
+      "quirk": "Q-CU00-04",
+      "decision": "Reproduced (>= search)."
+    },
+    {
+      "quirk": "Q-CU00-05",
+      "decision": "Deviation: PostgreSQL C collation (ASCII); documented in docs/online/CU00.md."
+    },
+    {
+      "quirk": "Q-CU00-06",
+      "decision": "Not applicable (HTTP request validation)."
+    },
+    {
+      "quirk": "Q-CU00-07",
+      "decision": "Fixed: admin role enforced server-side."
+    },
+    {
+      "quirk": "Q-CU00-08",
+      "decision": "Dropped (dead storage)."
+    },
+    {
+      "quirk": "Q-CU00-09",
+      "decision": "Reproduced: invalid-selection message shown with refreshed list."
+    }
+  ],
+  "user_journeys": [
+    {
+      "id": "UJ-01",
+      "name": "UJ-01 Browse users",
+      "main": "Admin menu -> User List -> page 1",
+      "alternate": "Empty store -> empty table + top message"
+    },
+    {
+      "id": "UJ-02",
+      "name": "UJ-02 Search",
+      "main": "Type id + Enter -> list from first id >= value",
+      "alternate": "No match beyond last id -> empty + 'You are at the top of the page...'"
+    },
+    {
+      "id": "UJ-03",
+      "name": "UJ-03 Page",
+      "main": "Next/Previous",
+      "alternate": "Boundaries -> 'already at the top/bottom' messages"
+    },
+    {
+      "id": "UJ-04",
+      "name": "UJ-04 Update",
+      "main": "U beside row + Enter -> Update screen (CU02) -> Back -> list",
+      "alternate": "Invalid code -> message"
+    },
+    {
+      "id": "UJ-05",
+      "name": "UJ-05 Delete",
+      "main": "D beside row + Enter -> Delete screen (CU03) -> Back -> list",
+      "alternate": "Invalid code -> message"
+    },
+    {
+      "id": "UJ-06",
+      "name": "UJ-06 Exit",
+      "main": "F3 -> Admin menu",
+      "alternate": "No session -> sign-on"
+    }
+  ]
+}
