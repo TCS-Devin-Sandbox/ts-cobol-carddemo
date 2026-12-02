@@ -1,0 +1,21 @@
+{
+  "services": [
+    {
+      "name": "useradmin",
+      "controller": "UserAdminController",
+      "service": "UserAdminService",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/admin/users",
+          "legacy": "COUSR00C",
+          "requirements": [
+            "IR-CU00-001",
+            "FR-CU00-002..007"
+          ]
+        }
+      ],
+      "security": "hasRole(ADMIN)"
+    }
+  ]
+}

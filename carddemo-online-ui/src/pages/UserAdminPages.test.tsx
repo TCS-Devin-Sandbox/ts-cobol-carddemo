@@ -79,8 +79,12 @@ describe('CU00–CU03 COBOL screen paragraphs', () => {
       open('/admin/users');
       await screen.findByText('TEST01');
       type('Selection for TEST01', 'x');
+      const calls = fetch.mock.calls.length;
       key('Enter');
+      await waitFor(() => expect(screen.getByLabelText('Selection for TEST01')).toHaveValue(''));
       expect(screen.getByRole('alert')).toHaveTextContent('Invalid selection. Valid values are U and D');
+      expect(fetch.mock.calls.length).toBe(calls + 1);
+      expect(screen.getByText('Page 1')).toBeInTheDocument();
       type('Selection for TEST01', action);
       type('Selection for TEST02', action);
       key('Enter');

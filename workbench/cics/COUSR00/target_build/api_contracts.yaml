@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info: {title: CardDemo User Admin - CU00 List Users, version: 1.0.0}
+paths:
+  /api/admin/users:
+    get:
+      summary: List users (COUSR00C browse), page size 10
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: startId, in: query, schema: {type: string, maxLength: 8, default: ""}, description: "Search User ID; rows with userId >= startId (STARTBR GTEQ)"}
+        - {name: after, in: query, schema: {type: string, maxLength: 8}, description: "PF8 cursor = previous lastKey (exclusive)"}
+        - {name: before, in: query, schema: {type: string, maxLength: 8}, description: "PF7 cursor = previous firstKey (exclusive); mutually exclusive with after"}
+      responses:
+        "200": {description: Page, content: {application/json: {schema: {$ref: "#/components/schemas/UserPage"}}}}
+        "400": {description: "Both cursors supplied", content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+        "401": {description: Not signed on}
+        "403": {description: Not an administrator}
+        "500": {description: "Unable to lookup User...", content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+components:
+  securitySchemes: {bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}}
+  schemas:
+    User:
+      type: object
+      properties: {userId: {type: string, maxLength: 8}, firstName: {type: string, maxLength: 20}, lastName: {type: string, maxLength: 20}, userType: {type: string, enum: [A, U]}}
+    UserPage:
+      type: object
+      properties:
+        rows: {type: array, maxItems: 10, items: {$ref: "#/components/schemas/User"}}
+        firstKey: {type: string, nullable: true}
+        lastKey: {type: string, nullable: true}
+        hasNext: {type: boolean}
+        message: {type: string, nullable: true, enum: ["You are at the top of the page...", "You have reached the bottom of the page...", null]}
+    Error:
+      type: object
+      properties: {code: {type: string}, message: {type: string}}

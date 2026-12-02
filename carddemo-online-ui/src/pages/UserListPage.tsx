@@ -31,9 +31,9 @@ export function UserListPage() {
     return () => { active = false; };
   }, []);
 
-  async function load(start: string, target: number, cursor?: { after?: string; before?: string }) {
+  async function load(start: string, target: number, cursor?: { after?: string; before?: string }, carried: string | null = null) {
     setBusy(true);
-    setError(null);
+    setError(carried);
     setInfo(null);
     try {
       const result = await userAdmin.list(start, cursor);
@@ -61,10 +61,9 @@ export function UserListPage() {
       const action = selections[row.userId].toUpperCase();
       if (action === 'U' || action === 'D') {
         navigate(`/admin/users/${action === 'U' ? 'update' : 'delete'}`, { state: { selected: row.userId } });
-      } else {
-        setInfo(null);
-        setError('Invalid selection. Valid values are U and D');
+        return;
       }
+      void load(startInput, 1, undefined, 'Invalid selection. Valid values are U and D');
       return;
     }
     void load(startInput, 1);
@@ -102,7 +101,7 @@ export function UserListPage() {
         <TableCell>{user.lastName}</TableCell><TableCell>{user.userType}</TableCell>
       </TableRow>)}</TableBody>
     </Table>
-    <Typography sx={{ mt: 1 }}>Type 'U' to Update or 'D' to Delete a User</Typography>
+    <Typography sx={{ mt: 1 }}>Type 'U' to Update or 'D' to Delete a User from the list</Typography>
     <MessageLine error={error} info={info} />
     <FunctionKeyBar keys={[
       { label: 'Enter=Continue', onClick: enter, disabled: busy },

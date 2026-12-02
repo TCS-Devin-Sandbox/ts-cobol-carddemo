@@ -1,0 +1,29 @@
+{
+  "workload": "CU00",
+  "approach": "validate and extend existing port (approved at Discovery gate)",
+  "code_changes": [
+    {
+      "id": "CHG-01",
+      "file": "carddemo-online-ui/src/pages/UserListPage.tsx",
+      "requirement": "FR-CU00-009",
+      "quirk": "Q-CU00-09",
+      "change": "invalid selection refreshes page 1 and shows the invalid-selection message"
+    },
+    {
+      "id": "CHG-02",
+      "file": "carddemo-online-ui/src/pages/UserListPage.tsx",
+      "requirement": "SR-CU00-001",
+      "change": "instruction text matches BMS literal 'from the list'"
+    },
+    {
+      "id": "CHG-03",
+      "file": "carddemo-online-ui/src/pages/UserAdminPages.test.tsx",
+      "requirement": "FR-CU00-009",
+      "change": "test asserts refresh + message"
+    }
+  ],
+  "build": {
+    "api": "cd carddemo-online-api && mvn -B verify",
+    "ui": "cd carddemo-online-ui && npm run lint && npm run typecheck && npm test && npm run build"
+  }
+}
