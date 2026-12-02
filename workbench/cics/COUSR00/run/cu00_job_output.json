@@ -1,0 +1,121 @@
+[
+  {
+    "step": "ENTER (initial, blank search)",
+    "query": "startId=",
+    "response": {
+      "rows": [
+        {
+          "userId": "ADMIN",
+          "firstName": "",
+          "lastName": "",
+          "userType": "A"
+        },
+        {
+          "userId": "ADMIN001",
+          "firstName": "",
+          "lastName": "",
+          "userType": "A"
+        },
+        {
+          "userId": "USER",
+          "firstName": "",
+          "lastName": "",
+          "userType": "U"
+        },
+        {
+          "userId": "USER0001",
+          "firstName": "",
+          "lastName": "",
+          "userType": "U"
+        }
+      ],
+      "firstKey": "ADMIN",
+      "lastKey": "USER0001",
+      "hasNext": false,
+      "message": "You have reached the bottom of the page..."
+    }
+  },
+  {
+    "step": "ENTER search 'USER'",
+    "query": "startId=USER",
+    "response": {
+      "rows": [
+        {
+          "userId": "USER",
+          "firstName": "",
+          "lastName": "",
+          "userType": "U"
+        },
+        {
+          "userId": "USER0001",
+          "firstName": "",
+          "lastName": "",
+          "userType": "U"
+        }
+      ],
+      "firstKey": "USER",
+      "lastKey": "USER0001",
+      "hasNext": false,
+      "message": "You have reached the bottom of the page..."
+    }
+  },
+  {
+    "step": "PF8 forward after ADMIN001",
+    "query": "startId=&after=ADMIN001",
+    "response": {
+      "rows": [
+        {
+          "userId": "USER",
+          "firstName": "",
+          "lastName": "",
+          "userType": "U"
+        },
+        {
+          "userId": "USER0001",
+          "firstName": "",
+          "lastName": "",
+          "userType": "U"
+        }
+      ],
+      "firstKey": "USER",
+      "lastKey": "USER0001",
+      "hasNext": false,
+      "message": "You have reached the bottom of the page..."
+    }
+  },
+  {
+    "step": "PF7 backward before USER",
+    "query": "startId=&before=USER",
+    "response": {
+      "rows": [
+        {
+          "userId": "ADMIN",
+          "firstName": "",
+          "lastName": "",
+          "userType": "A"
+        },
+        {
+          "userId": "ADMIN001",
+          "firstName": "",
+          "lastName": "",
+          "userType": "A"
+        }
+      ],
+      "firstKey": "ADMIN",
+      "lastKey": "ADMIN001",
+      "hasNext": true,
+      "message": null
+    }
+  },
+  {
+    "step": "Search beyond last key",
+    "query": "startId=ZZZZZZZZ",
+    "response": {
+      "rows": [],
+      "firstKey": null,
+      "lastKey": null,
+      "hasNext": false,
+      "message": "You are at the top of the page..."
+    }
+  }
+]

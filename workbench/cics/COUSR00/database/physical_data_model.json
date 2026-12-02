@@ -1,0 +1,62 @@
+{
+  "engine": "PostgreSQL 15",
+  "schema": "carddemo",
+  "tables": [
+    {
+      "name": "user_security",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "CHAR(8) COLLATE \"C\"",
+          "constraints": "PK"
+        },
+        {
+          "name": "first_name",
+          "type": "CHAR(20)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "last_name",
+          "type": "CHAR(20)",
+          "constraints": "NOT NULL"
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(100)",
+          "constraints": "NOT NULL, bcrypt"
+        },
+        {
+          "name": "user_type",
+          "type": "CHAR(1)",
+          "constraints": "CHECK IN ('A','U')"
+        },
+        {
+          "name": "filler",
+          "type": "CHAR(23)",
+          "constraints": "NOT NULL DEFAULT ''"
+        }
+      ],
+      "primary_key": [
+        "user_id"
+      ],
+      "indexes": [
+        {
+          "name": "user_security_pkey",
+          "columns": [
+            "user_id"
+          ],
+          "use": "CU00 keyset paging (Index Only Scan verified)"
+        }
+      ],
+      "partitioning": "none (small master table)",
+      "foreign_keys": []
+    },
+    {
+      "name": "migration_status",
+      "purpose": "restartable load tracking",
+      "primary_key": [
+        "load_id"
+      ]
+    }
+  ]
+}

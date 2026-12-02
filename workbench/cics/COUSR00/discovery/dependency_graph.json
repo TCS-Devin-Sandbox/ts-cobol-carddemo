@@ -1,0 +1,138 @@
+{
+  "programs": {
+    "COUSR00C": {
+      "xctl_to": [
+        "COADM01C",
+        "COUSR02C",
+        "COUSR03C",
+        "COSGN00C"
+      ],
+      "xctl_from": [
+        "COADM01C",
+        "COUSR02C",
+        "COUSR03C"
+      ],
+      "link": [],
+      "call": [],
+      "files": [
+        "USRSEC"
+      ],
+      "maps": [
+        "COUSR00/COUSR0A"
+      ],
+      "copybooks": [
+        "COCOM01Y",
+        "COUSR00",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ]
+    }
+  },
+  "cics_commands": [
+    {
+      "cmd": "RETURN TRANSID COMMAREA",
+      "line": 141
+    },
+    {
+      "cmd": "XCTL",
+      "lines": [
+        197,
+        207,
+        515
+      ]
+    },
+    {
+      "cmd": "SEND MAP ERASE CURSOR",
+      "line": 529
+    },
+    {
+      "cmd": "SEND MAP CURSOR",
+      "line": 537
+    },
+    {
+      "cmd": "RECEIVE MAP",
+      "line": 551
+    },
+    {
+      "cmd": "STARTBR",
+      "line": 588
+    },
+    {
+      "cmd": "READNEXT",
+      "line": 621
+    },
+    {
+      "cmd": "READPREV",
+      "line": 655
+    },
+    {
+      "cmd": "ENDBR",
+      "line": 689
+    }
+  ],
+  "paragraph_call_graph": {
+    "MAIN-PARA": [
+      "RETURN-TO-PREV-SCREEN",
+      "PROCESS-ENTER-KEY",
+      "SEND-USRLST-SCREEN",
+      "RECEIVE-USRLST-SCREEN",
+      "PROCESS-PF7-KEY",
+      "PROCESS-PF8-KEY"
+    ],
+    "PROCESS-ENTER-KEY": [
+      "PROCESS-PAGE-FORWARD"
+    ],
+    "PROCESS-PF7-KEY": [
+      "PROCESS-PAGE-BACKWARD",
+      "SEND-USRLST-SCREEN"
+    ],
+    "PROCESS-PF8-KEY": [
+      "PROCESS-PAGE-FORWARD",
+      "SEND-USRLST-SCREEN"
+    ],
+    "PROCESS-PAGE-FORWARD": [
+      "STARTBR-USER-SEC-FILE",
+      "READNEXT-USER-SEC-FILE",
+      "INITIALIZE-USER-DATA",
+      "POPULATE-USER-DATA",
+      "ENDBR-USER-SEC-FILE",
+      "SEND-USRLST-SCREEN"
+    ],
+    "PROCESS-PAGE-BACKWARD": [
+      "STARTBR-USER-SEC-FILE",
+      "READPREV-USER-SEC-FILE",
+      "INITIALIZE-USER-DATA",
+      "POPULATE-USER-DATA",
+      "ENDBR-USER-SEC-FILE",
+      "SEND-USRLST-SCREEN"
+    ],
+    "SEND-USRLST-SCREEN": [
+      "POPULATE-HEADER-INFO"
+    ],
+    "STARTBR-USER-SEC-FILE": [
+      "SEND-USRLST-SCREEN"
+    ],
+    "READNEXT-USER-SEC-FILE": [
+      "SEND-USRLST-SCREEN"
+    ],
+    "READPREV-USER-SEC-FILE": [
+      "SEND-USRLST-SCREEN"
+    ],
+    "POPULATE-USER-DATA": [],
+    "INITIALIZE-USER-DATA": [],
+    "RETURN-TO-PREV-SCREEN": [],
+    "RECEIVE-USRLST-SCREEN": [],
+    "POPULATE-HEADER-INFO": [],
+    "ENDBR-USER-SEC-FILE": []
+  },
+  "batch_jobs": {
+    "DUSRSECJ": "defines/loads USRSEC KSDS",
+    "CLOSEFIL": "CEMT SET FIL(USRSEC) CLO",
+    "OPENFIL": "CEMT SET FIL(USRSEC) OPE",
+    "ESDSRRDS": "builds USRSEC ESDS/RRDS variants from USRSEC.PS"
+  }
+}

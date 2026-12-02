@@ -1,0 +1,21 @@
+{
+  "entities": [
+    {
+      "entity": "UserSecurity",
+      "table": "carddemo.user_security",
+      "legacy": "USRSEC KSDS / CSUSR01Y",
+      "record_length": 80,
+      "classification": "master",
+      "sensitive_fields": [
+        "password_hash"
+      ],
+      "transactions": [
+        "CU00",
+        "CU01",
+        "CU02",
+        "CU03",
+        "CC00"
+      ]
+    }
+  ]
+}

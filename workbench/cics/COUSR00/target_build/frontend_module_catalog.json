@@ -1,0 +1,19 @@
+{
+  "module": "admin/users",
+  "pages": [
+    {
+      "name": "UserListPage",
+      "route": "/admin/users",
+      "legacy": "COUSR0A",
+      "guard": "RequireAdmin",
+      "file": "carddemo-online-ui/src/pages/UserListPage.tsx",
+      "requirements": [
+        "FR-CU00-002..011",
+        "SR-CU00-001..005"
+      ]
+    }
+  ],
+  "api_clients": [
+    "src/api/userAdmin.ts"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "external_calls": [],
+  "mq": [],
+  "db2": [],
+  "ims": [],
+  "web_services": [],
+  "link_programs": [],
+  "cics_resources": [
+    {
+      "type": "TRANSACTION",
+      "name": "CU00"
+    },
+    {
+      "type": "PROGRAM",
+      "name": "COUSR00C"
+    },
+    {
+      "type": "MAPSET",
+      "name": "COUSR00"
+    },
+    {
+      "type": "FILE",
+      "name": "USRSEC",
+      "ops": "BROWSE/READ"
+    }
+  ],
+  "batch_interactions": [
+    {
+      "job": "app/jcl/DUSRSECJ.jcl",
+      "relation": "creates and loads USRSEC (IEFBR14 -> IEBGENER -> IDCAMS DEFINE/REPRO) consumed by CU00"
+    },
+    {
+      "job": "app/jcl/CLOSEFIL.jcl / OPENFIL.jcl",
+      "relation": "sync point: USRSEC closed/opened in CICS around batch processing; CU00 browse fails ('Unable to lookup User...') while closed"
+    },
+    {
+      "job": "app/jcl/ESDSRRDS.jcl",
+      "relation": "derives USRSEC ESDS/RRDS from USRSEC.PS (not used by CU00)"
+    }
+  ],
+  "interface_contracts": [
+    {
+      "name": "CARDDEMO-COMMAREA",
+      "direction": "in/out",
+      "partners": [
+        "COADM01C",
+        "COUSR02C",
+        "COUSR03C",
+        "COSGN00C"
+      ],
+      "key_fields": [
+        "CDEMO-CU00-USR-SELECTED",
+        "CDEMO-FROM-PROGRAM",
+        "CDEMO-PGM-CONTEXT"
+      ]
+    }
+  ]
+}

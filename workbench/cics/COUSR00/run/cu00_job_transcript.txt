@@ -1,0 +1,23 @@
+Sign-on CC00 (admin) -> JWT acquired: eyJhbGciOiJIUzI1NiJ9.eyJ...
+--- ENTER (initial, blank search)  ->  GET /api/admin/users?startId=
+Page rows: 4  firstKey=ADMIN  lastKey=USER0001  hasNext=false  message=You have reached the bottom of the page...
+  ADMIN      A
+  ADMIN001      A
+  USER      U
+  USER0001      U
+--- ENTER search 'USER'  ->  GET /api/admin/users?startId=USER
+Page rows: 2  firstKey=USER  lastKey=USER0001  hasNext=false  message=You have reached the bottom of the page...
+  USER      U
+  USER0001      U
+--- PF8 forward after ADMIN001  ->  GET /api/admin/users?startId=&after=ADMIN001
+Page rows: 2  firstKey=USER  lastKey=USER0001  hasNext=false  message=You have reached the bottom of the page...
+  USER      U
+  USER0001      U
+--- PF7 backward before USER  ->  GET /api/admin/users?startId=&before=USER
+Page rows: 2  firstKey=ADMIN  lastKey=ADMIN001  hasNext=true  message=null
+  ADMIN      A
+  ADMIN001      A
+--- Search beyond last key  ->  GET /api/admin/users?startId=ZZZZZZZZ
+Page rows: 0  firstKey=null  lastKey=null  hasNext=false  message=You are at the top of the page...
+--- Non-admin access (Q-CU00-07): HTTP 403
+--- No token: HTTP 401

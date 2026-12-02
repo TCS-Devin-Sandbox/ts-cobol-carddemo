@@ -1,0 +1,150 @@
+{
+  "nodes": [
+    {
+      "id": "COSGN00C",
+      "tranid": "CC00",
+      "screen": "COSGN0A",
+      "role": "Sign-on"
+    },
+    {
+      "id": "COADM01C",
+      "tranid": "CA00",
+      "screen": "COADM1A",
+      "role": "Admin menu"
+    },
+    {
+      "id": "COUSR00C",
+      "tranid": "CU00",
+      "screen": "COUSR0A",
+      "role": "List users"
+    },
+    {
+      "id": "COUSR02C",
+      "tranid": "CU02",
+      "screen": "COUSR2A",
+      "role": "Update user"
+    },
+    {
+      "id": "COUSR03C",
+      "tranid": "CU03",
+      "screen": "COUSR3A",
+      "role": "Delete user"
+    }
+  ],
+  "edges": [
+    {
+      "from": "COSGN00C",
+      "to": "COADM01C",
+      "trigger": "admin sign-on",
+      "type": "XCTL"
+    },
+    {
+      "from": "COADM01C",
+      "to": "COUSR00C",
+      "trigger": "option 1",
+      "type": "XCTL"
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COUSR00C",
+      "trigger": "ENTER/PF7/PF8/invalid key",
+      "type": "RETURN TRANSID(CU00)"
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COADM01C",
+      "trigger": "PF3",
+      "type": "XCTL"
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COUSR02C",
+      "trigger": "ENTER + 'U'",
+      "type": "XCTL",
+      "payload": "CDEMO-CU00-USR-SELECTED"
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COUSR03C",
+      "trigger": "ENTER + 'D'",
+      "type": "XCTL",
+      "payload": "CDEMO-CU00-USR-SELECTED"
+    },
+    {
+      "from": "COUSR02C",
+      "to": "COUSR00C",
+      "trigger": "PF3 (FROM-PROGRAM)",
+      "type": "XCTL"
+    },
+    {
+      "from": "COUSR03C",
+      "to": "COUSR00C",
+      "trigger": "PF3 (FROM-PROGRAM)",
+      "type": "XCTL"
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COSGN00C",
+      "trigger": "EIBCALEN=0",
+      "type": "XCTL"
+    }
+  ],
+  "state_machine": {
+    "states": [
+      "INITIAL_ENTRY",
+      "LIST_DISPLAYED",
+      "TOP_BOUNDARY",
+      "BOTTOM_BOUNDARY",
+      "ERROR",
+      "EXIT"
+    ],
+    "transitions": [
+      [
+        "INITIAL_ENTRY",
+        "auto",
+        "LIST_DISPLAYED"
+      ],
+      [
+        "LIST_DISPLAYED",
+        "ENTER",
+        "LIST_DISPLAYED|EXIT(U/D)"
+      ],
+      [
+        "LIST_DISPLAYED",
+        "PF8 & NEXT-PAGE-YES",
+        "LIST_DISPLAYED"
+      ],
+      [
+        "LIST_DISPLAYED",
+        "PF8 & NEXT-PAGE-NO",
+        "BOTTOM_BOUNDARY"
+      ],
+      [
+        "LIST_DISPLAYED",
+        "PF7 & PAGE>1",
+        "LIST_DISPLAYED"
+      ],
+      [
+        "LIST_DISPLAYED",
+        "PF7 & PAGE<=1",
+        "TOP_BOUNDARY"
+      ],
+      [
+        "*",
+        "PF3",
+        "EXIT"
+      ],
+      [
+        "*",
+        "other AID",
+        "ERROR"
+      ],
+      [
+        "*",
+        "file error",
+        "ERROR"
+      ]
+    ]
+  },
+  "mermaid": "flowchart LR\n  CC00[COSGN00C Sign-on] -->|admin| CA00[COADM01C Admin menu]\n  CA00 -->|opt 1| CU00[COUSR00C List users]\n  CU00 -->|ENTER/PF7/PF8| CU00\n  CU00 -->|PF3| CA00\n  CU00 -->|U| CU02[COUSR02C Update]\n  CU00 -->|D| CU03[COUSR03C Delete]\n  CU02 -->|PF3| CU00\n  CU03 -->|PF3| CU00\n  CU00 -->|no COMMAREA| CC00"
+}

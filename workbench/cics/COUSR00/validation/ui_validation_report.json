@@ -1,0 +1,20 @@
+{
+  "suite": "vitest",
+  "result": "17 files / 142 tests passed",
+  "cu00_tests": [
+    "UserAdminPages.test.tsx: MAIN-PARA rejects non-admin direct entry",
+    "UserAdminPages.test.tsx: CU00 MAIN-PARA SEND-USRLST-SCREEN POPULATE-HEADER-INFO",
+    "UserAdminPages.test.tsx: CU00 PROCESS-PF7/PF8, PROCESS-PAGE-FORWARD/BACKWARD",
+    "UserAdminPages.test.tsx: CU00 PROCESS-ENTER-KEY/RECEIVE selects first row action (u,d)"
+  ],
+  "lint": "pass",
+  "typecheck": "pass",
+  "build": "pass",
+  "field_mapping": "USRIDIN->Search User ID (8), SELnnnn->Selection for <id> (1), rows read-only",
+  "navigation": "CA00 -> CU00 -> CU02/CU03 -> CU00; F3 -> CA00",
+  "gaps": [
+    "column headings 'Selection'/'User Type' vs BMS 'Sel'/'Type' (cosmetic)",
+    "no automated accessibility scan",
+    "no live-browser E2E in this run"
+  ]
+}

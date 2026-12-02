@@ -1,0 +1,298 @@
+{
+  "rules": [
+    {
+      "rule": "BR-CU00-001",
+      "name": "No COMMAREA means not signed on",
+      "requirements": [
+        "BRQ-CU00-001",
+        "FR-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-002",
+      "name": "First entry vs re-entry",
+      "requirements": [
+        "FR-CU00-002"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-003",
+      "name": "AID key dispatch",
+      "requirements": [
+        "FR-CU00-010",
+        "SR-CU00-003"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-004",
+      "name": "Invalid AID key",
+      "requirements": [
+        "FR-CU00-011",
+        "ER-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-005",
+      "name": "First selected row wins",
+      "requirements": [
+        "BRQ-CU00-003",
+        "FR-CU00-008"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-006",
+      "name": "Update action",
+      "requirements": [
+        "BRQ-CU00-003",
+        "FR-CU00-008",
+        "IR-CU00-002"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-007",
+      "name": "Delete action",
+      "requirements": [
+        "BRQ-CU00-003",
+        "FR-CU00-008",
+        "IR-CU00-002"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-008",
+      "name": "Invalid selection code",
+      "requirements": [
+        "FR-CU00-009",
+        "ER-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-009",
+      "name": "Search start key",
+      "requirements": [
+        "BRQ-CU00-002",
+        "FR-CU00-003",
+        "IR-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-010",
+      "name": "ENTER restarts page counter",
+      "requirements": [
+        "FR-CU00-002",
+        "FR-CU00-003"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-011",
+      "name": "Clear search on success",
+      "requirements": [
+        "FR-CU00-003"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-012",
+      "name": "PF7 top-of-list guard",
+      "requirements": [
+        "FR-CU00-006",
+        "ER-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-013",
+      "name": "PF7 start key",
+      "requirements": [
+        "FR-CU00-005"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-014",
+      "name": "PF8 bottom-of-list guard",
+      "requirements": [
+        "FR-CU00-007",
+        "ER-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-015",
+      "name": "PF8 start key",
+      "requirements": [
+        "FR-CU00-004"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-016",
+      "name": "Forward skip of current last key",
+      "requirements": [
+        "FR-CU00-004",
+        "IR-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-017",
+      "name": "Page size",
+      "requirements": [
+        "FR-CU00-002"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-018",
+      "name": "Forward look-ahead for next page",
+      "requirements": [
+        "FR-CU00-004",
+        "IR-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-019",
+      "name": "Forward partial page",
+      "requirements": [
+        "FR-CU00-004"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-020",
+      "name": "Backward skip and reverse fill",
+      "requirements": [
+        "FR-CU00-005",
+        "IR-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-021",
+      "name": "Backward page number",
+      "requirements": [
+        "FR-CU00-005"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-022",
+      "name": "Page boundary keys",
+      "requirements": [
+        "IR-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-023",
+      "name": "Columns shown",
+      "requirements": [
+        "BRQ-CU00-004"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-024",
+      "name": "Browse boundary - start not found",
+      "requirements": [
+        "DR-CU00-002",
+        "ER-CU00-001",
+        "ER-CU00-002"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-025",
+      "name": "Browse boundary - end of file",
+      "requirements": [
+        "DR-CU00-002",
+        "ER-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-026",
+      "name": "Browse boundary - start of file",
+      "requirements": [
+        "DR-CU00-002",
+        "ER-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-027",
+      "name": "File error",
+      "requirements": [
+        "IR-CU00-003",
+        "NFR-CU00-003",
+        "ER-CU00-001",
+        "ER-CU00-003"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-028",
+      "name": "Header",
+      "requirements": [
+        "SR-CU00-001"
+      ],
+      "status": "VALIDATED"
+    },
+    {
+      "rule": "BR-CU00-029",
+      "name": "Default back target",
+      "requirements": [
+        "FR-CU00-001"
+      ],
+      "status": "VALIDATED"
+    }
+  ],
+  "quirk_decisions_verified": [
+    {
+      "quirk": "Q-CU00-01",
+      "decision": "Reproduce message text for NOTFND; PF8 with blank last key cannot occur in target (Next disabled until a page is loaded)."
+    },
+    {
+      "quirk": "Q-CU00-02",
+      "decision": "Not reproduced (single response per request)."
+    },
+    {
+      "quirk": "Q-CU00-03",
+      "decision": "Not reproduced; keys derived from rows actually returned."
+    },
+    {
+      "quirk": "Q-CU00-04",
+      "decision": "Reproduced (>= search)."
+    },
+    {
+      "quirk": "Q-CU00-05",
+      "decision": "Deviation: PostgreSQL C collation (ASCII); documented in docs/online/CU00.md."
+    },
+    {
+      "quirk": "Q-CU00-06",
+      "decision": "Not applicable (HTTP request validation)."
+    },
+    {
+      "quirk": "Q-CU00-07",
+      "decision": "Fixed: admin role enforced server-side."
+    },
+    {
+      "quirk": "Q-CU00-08",
+      "decision": "Dropped (dead storage)."
+    },
+    {
+      "quirk": "Q-CU00-09",
+      "decision": "Reproduced: invalid-selection message shown with refreshed list."
+    }
+  ]
+}

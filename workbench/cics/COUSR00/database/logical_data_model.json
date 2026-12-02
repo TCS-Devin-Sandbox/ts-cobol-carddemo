@@ -1,0 +1,45 @@
+{
+  "domain": "DOM-SEC-ADMIN",
+  "entities": [
+    {
+      "name": "UserSecurity",
+      "type": "master",
+      "owner": "useradmin",
+      "key": [
+        "userId"
+      ],
+      "attributes": [
+        {
+          "name": "userId",
+          "source": "SEC-USR-ID"
+        },
+        {
+          "name": "firstName",
+          "source": "SEC-USR-FNAME"
+        },
+        {
+          "name": "lastName",
+          "source": "SEC-USR-LNAME"
+        },
+        {
+          "name": "userType",
+          "source": "SEC-USR-TYPE"
+        },
+        {
+          "name": "passwordHash",
+          "source": "SEC-USR-PWD",
+          "sensitive": true
+        }
+      ],
+      "relationships": [],
+      "consumers": {
+        "CU00": "R",
+        "CU01": "C",
+        "CU02": "U",
+        "CU03": "D",
+        "CC00": "R"
+      }
+    }
+  ],
+  "notes": "USRSEC has no foreign keys; no DB2 tables are used by CU00."
+}

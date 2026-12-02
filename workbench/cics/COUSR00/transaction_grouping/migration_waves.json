@@ -1,0 +1,45 @@
+{
+  "waves": [
+    {
+      "wave": 0,
+      "name": "Foundation",
+      "items": [
+        "MB-00 Auth & menus (CC00, CA00)",
+        "user_security table"
+      ],
+      "status_in_repo": "done (MIGRATION-PLAN E2)"
+    },
+    {
+      "wave": 1,
+      "name": "User admin list (this workbench)",
+      "items": [
+        "CU00 List Users"
+      ],
+      "complexity": "Low-Medium",
+      "depends_on": [
+        0
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "User admin actions",
+      "items": [
+        "CU02 Update",
+        "CU03 Delete",
+        "CU01 Add"
+      ],
+      "complexity": "Low",
+      "depends_on": [
+        1
+      ],
+      "note": "CU02/CU03 depend on CU00 hand-off contract"
+    }
+  ],
+  "recommended_order": [
+    "CC00/CA00",
+    "CU00",
+    "CU02",
+    "CU03",
+    "CU01"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "authentication": "PASS (401 without token)",
+  "authorization": "PASS (403 for USER role; RequireAdmin UI guard)",
+  "sensitive_data": "PASS (no password field in rows)",
+  "audit_logging": "N/A for read-only CU00"
+}

@@ -1,0 +1,15 @@
+{
+  "requirements": {
+    "VALIDATED": 32,
+    "PARTIAL": 4,
+    "NOT_VALIDATED": 0
+  },
+  "requirements_total": 36,
+  "business_rules_validated": 29,
+  "business_rules_total": 29,
+  "bdd": "11/11",
+  "api_tests": "370/370",
+  "ui_tests": "142/142",
+  "completeness_score": 94.4,
+  "readiness": "READY WITH MINOR OPEN ITEMS"
+}

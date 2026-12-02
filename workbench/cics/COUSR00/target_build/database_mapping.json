@@ -1,0 +1,19 @@
+{
+  "entity": "UserSecurity",
+  "table": "user_security",
+  "dto": "UserAdminService.User",
+  "columns": {
+    "user_id": "userId",
+    "first_name": "firstName",
+    "last_name": "lastName",
+    "user_type": "userType",
+    "password_hash": "(excluded)",
+    "filler": "(excluded)"
+  },
+  "queries": {
+    "enter": "user_id >= ? ORDER BY user_id LIMIT 11",
+    "pf8": "user_id >= ? AND user_id > ? ORDER BY user_id LIMIT 11",
+    "pf7": "user_id >= ? AND user_id < ? ORDER BY user_id DESC LIMIT 10"
+  },
+  "approved_schema": "../database/database_schema.sql"
+}

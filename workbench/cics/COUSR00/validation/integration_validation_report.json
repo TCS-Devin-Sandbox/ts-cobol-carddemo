@@ -1,0 +1,20 @@
+{
+  "interfaces": [
+    {
+      "name": "CU00 -> CU02/CU03 hand-off (state.selected)",
+      "status": "VALIDATED",
+      "evidence": "UserAdminPages.test.tsx: CU00 PROCESS-ENTER-KEY/RECEIVE selects first row action (u,d)"
+    },
+    {
+      "name": "CA00 -> CU00 menu route",
+      "status": "VALIDATED",
+      "evidence": "UserAdminPages.test.tsx: CU00 MAIN-PARA SEND-USRLST-SCREEN POPULATE-HEADER-INFO; MenuController COUSR00C->/admin/users"
+    },
+    {
+      "name": "CC00 session (JWT)",
+      "status": "VALIDATED",
+      "evidence": "BDD login + 401/403"
+    }
+  ],
+  "external_systems": "none (no MQ/DB2/external)"
+}

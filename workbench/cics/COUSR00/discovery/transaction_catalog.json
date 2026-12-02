@@ -1,0 +1,91 @@
+{
+  "transactions": [
+    {
+      "tranid": "CU00",
+      "program": "COUSR00C",
+      "mapset": "COUSR00",
+      "map": "COUSR0A",
+      "csd": {
+        "group": "CARDDEMO",
+        "transaction": "app/csd/CARDDEMO.CSD:449",
+        "program": "app/csd/CARDDEMO.CSD:278",
+        "mapset": "app/csd/CARDDEMO.CSD:157",
+        "file": "app/csd/CARDDEMO.CSD:88 (USRSEC)",
+        "profile": "DFHCICST",
+        "language": "COBOL",
+        "concurrency": "QUASIRENT"
+      },
+      "type": "pseudo-conversational inquiry/browse",
+      "crud": "READ (browse)",
+      "function": "List all users from USRSEC with paging and select a user for Update (CU02) or Delete (CU03)",
+      "audience": "Administrator (entered from Admin menu CA00 / COADM01C option 1)",
+      "entry_points": [
+        {
+          "from": "COADM01C (CA00) option 1 'User List (Security)'",
+          "mechanism": "XCTL with CARDDEMO-COMMAREA, CDEMO-PGM-CONTEXT=0",
+          "evidence": "app/cpy/COADM02Y.cpy:29; app/cbl/COADM01C.cbl:146"
+        },
+        {
+          "from": "COUSR02C / COUSR03C PF3",
+          "mechanism": "XCTL to CDEMO-FROM-PROGRAM (=COUSR00C)",
+          "evidence": "app/cbl/COUSR02C.cbl:113-117; app/cbl/COUSR03C.cbl:112-116"
+        },
+        {
+          "from": "Terminal re-entry",
+          "mechanism": "RETURN TRANSID(CU00) COMMAREA",
+          "evidence": "app/cbl/COUSR00C.cbl:141-144"
+        },
+        {
+          "from": "Direct entry without COMMAREA",
+          "mechanism": "EIBCALEN=0 -> XCTL COSGN00C",
+          "evidence": "app/cbl/COUSR00C.cbl:110-112"
+        }
+      ],
+      "exit_points": [
+        {
+          "to": "COADM01C",
+          "trigger": "PF3",
+          "mechanism": "XCTL",
+          "evidence": "app/cbl/COUSR00C.cbl:125-127"
+        },
+        {
+          "to": "COUSR02C (CU02 Update user)",
+          "trigger": "ENTER with selection U/u",
+          "mechanism": "XCTL; CDEMO-CU00-USR-SELECTED carried in COMMAREA",
+          "evidence": "app/cbl/COUSR00C.cbl:190-198"
+        },
+        {
+          "to": "COUSR03C (CU03 Delete user)",
+          "trigger": "ENTER with selection D/d",
+          "mechanism": "XCTL",
+          "evidence": "app/cbl/COUSR00C.cbl:200-208"
+        },
+        {
+          "to": "COSGN00C",
+          "trigger": "EIBCALEN=0 or blank CDEMO-TO-PROGRAM",
+          "mechanism": "XCTL",
+          "evidence": "app/cbl/COUSR00C.cbl:110-112, 508-510"
+        },
+        {
+          "to": "CU00 (self)",
+          "trigger": "every other path",
+          "mechanism": "RETURN TRANSID COMMAREA",
+          "evidence": "app/cbl/COUSR00C.cbl:141-144"
+        }
+      ],
+      "commarea": {
+        "copybook": "app/cpy/COCOM01Y.cpy",
+        "extension": "CDEMO-CU00-INFO (USRID-FIRST X8, USRID-LAST X8, PAGE-NUM 9(8), NEXT-PAGE-FLG X, USR-SEL-FLG X, USR-SELECTED X8)",
+        "evidence": "app/cbl/COUSR00C.cbl:66-75"
+      },
+      "user_journeys": [
+        "UJ-01 Browse users from the beginning",
+        "UJ-02 Search from a user id",
+        "UJ-03 Page forward/backward",
+        "UJ-04 Select user for update",
+        "UJ-05 Select user for delete",
+        "UJ-06 Return to admin menu"
+      ]
+    }
+  ]
+}

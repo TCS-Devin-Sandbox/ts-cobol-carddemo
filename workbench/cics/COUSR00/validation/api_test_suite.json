@@ -1,0 +1,50 @@
+{
+  "runner": "pytest-bdd (steps/test_steps.py)",
+  "base_url": "CU00_API (default http://localhost:8080)",
+  "cases": [
+    {
+      "id": "API-01",
+      "scenario": "Initial search returns the first page of 10 (BR-CU00-009/010/017, FR-CU00-002/003)"
+    },
+    {
+      "id": "API-02",
+      "scenario": "Search positions at the first key >= the entered id (BR-CU00-009, Q-CU00-04)"
+    },
+    {
+      "id": "API-03",
+      "scenario": "PF8 forward skips the current last key (BR-CU00-015/016/018)"
+    },
+    {
+      "id": "API-04",
+      "scenario": "PF8 reaches the end of file (BR-CU00-019/025, FR-CU00-007)"
+    },
+    {
+      "id": "API-05",
+      "scenario": "PF7 backward returns the previous page in ascending order (BR-CU00-013/020)"
+    },
+    {
+      "id": "API-06",
+      "scenario": "Search beyond the last key (BR-CU00-024, ER-CU00-002)"
+    },
+    {
+      "id": "API-07",
+      "scenario": "Passwords are never returned (BR-CU00-023, BRQ-CU00-004)"
+    },
+    {
+      "id": "API-08",
+      "scenario": "Only one browse cursor is accepted (IR-CU00-001)"
+    },
+    {
+      "id": "API-09",
+      "scenario": "Unauthenticated access is rejected (BR-CU00-001, FR-CU00-001)"
+    },
+    {
+      "id": "API-10",
+      "scenario": "Non-administrators are rejected (Q-CU00-07, NFR-CU00-001)"
+    },
+    {
+      "id": "API-11",
+      "scenario": "Response time (NFR-CU00-002)"
+    }
+  ]
+}

@@ -79,8 +79,12 @@ describe('CU00–CU03 COBOL screen paragraphs', () => {
       open('/admin/users');
       await screen.findByText('TEST01');
       type('Selection for TEST01', 'x');
+      const calls = fetch.mock.calls.length;
       key('Enter');
+      await waitFor(() => expect(screen.getByLabelText('Selection for TEST01')).toHaveValue(''));
       expect(screen.getByRole('alert')).toHaveTextContent('Invalid selection. Valid values are U and D');
+      expect(fetch.mock.calls.length).toBe(calls + 1);
+      expect(screen.getByText('Page 1')).toBeInTheDocument();
       type('Selection for TEST01', action);
       type('Selection for TEST02', action);
       key('Enter');
@@ -92,6 +96,18 @@ describe('CU00–CU03 COBOL screen paragraphs', () => {
       expect(await screen.findByRole('heading', { name: 'List Users' })).toBeInTheDocument();
     },
   );
+
+  it('CU00 invalid selection message is replaced by the browse boundary message (single WS-MESSAGE)', async () => {
+    mockFetch(() => ({ status: 200, body: { ...page(), message: 'You have reached the bottom of the page...' } }));
+    loginAsAdmin();
+    open('/admin/users');
+    await screen.findByText('TEST01');
+    type('Selection for TEST01', 'x');
+    key('Enter');
+    await waitFor(() => expect(screen.getByLabelText('Selection for TEST01')).toHaveValue(''));
+    expect(screen.getByText('You have reached the bottom of the page...')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
 
   it('CU01 SEND/RECEIVE-USRADD-SCREEN, PROCESS-ENTER-KEY, CLEAR-CURRENT-SCREEN and INITIALIZE-ALL-FIELDS', async () => {
     const fetch = mockFetch((method, _url, body) => {
