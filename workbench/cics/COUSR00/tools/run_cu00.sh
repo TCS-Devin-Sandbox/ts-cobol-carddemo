@@ -28,22 +28,24 @@ stop_previous() {
 hdr "1. ENVIRONMENT VALIDATION (02-environment-setup-skill-cics)"
 lsb_release -ds
 python3 --version
-java -version 2>&1 | grep -v NOTE | head -1; chk "Java 17" bash -c "java -version 2>&1 | grep -q 'version \"17'"
-mvn -version 2>&1 | grep -v NOTE | head -1; chk "Maven 3.9+" bash -c "mvn -version 2>&1 | grep -q 'Apache Maven 3.9'"
-echo "node $(node -v) / npm $(npm -v)"; chk "Node.js 22.x / npm 10+" bash -c "node -v | grep -q '^v22' && npm -v | grep -q '^1[0-9]'"
+java -version 2>&1 | grep -v NOTE | head -1; chk "Java 17" bash -o pipefail -c "java -version 2>&1 | grep -q 'version \"17'"
+mvn -version 2>&1 | grep -v NOTE | head -1; chk "Maven 3.9+" bash -o pipefail -c "mvn -version 2>&1 | grep -q 'Apache Maven 3.9'"
+echo "node $(node -v) / npm $(npm -v)"; chk "Node.js 22.x / npm 10+" bash -o pipefail -c "node -v | grep -q '^v22' && npm -v | grep -q '^1[0-9]'"
 ~/venvs/cics-modernization/bin/python --version; chk "Python venv packages" ~/venvs/cics-modernization/bin/python -c "import yaml,pandas,jinja2,pytest,pytest_bdd,sqlalchemy,psycopg2,networkx,openpyxl"
-pg_lsclusters | sed -n 2p; chk "PostgreSQL 15 (:5433 migrationdb)" bash -c "$PSQL -c 'select 1' >/dev/null"
+pg_lsclusters | sed -n 2p; chk "PostgreSQL 15 (:5433 migrationdb)" bash -o pipefail -c "$PSQL -c 'select 1' >/dev/null"
 echo "--- React build (carddemo-online-ui) ---"
-chk "React build" bash -c "cd '$REPO/carddemo-online-ui' && rm -rf dist && npm run build 2>&1 | tail -4"
+chk "React build" bash -o pipefail -c "cd '$REPO/carddemo-online-ui' && rm -rf dist && npm run build 2>&1 | tail -4"
 echo "--- Spring Boot build (carddemo-online-api, Java 17) ---"
-chk "Spring Boot build" bash -c "cd '$REPO/carddemo-online-api' && rm -f target/*.jar && mvn -B -q -DskipTests package 2>&1 | grep -E 'ERROR|BUILD' | head -5; ls target/carddemo-online-api-*.jar"
+chk "Spring Boot build" bash -o pipefail -c "cd '$REPO/carddemo-online-api' && rm -f target/*.jar && mvn -B -q -DskipTests package 2>&1 | grep -E 'ERROR|BUILD' | head -5; ls target/carddemo-online-api-*.jar"
 
 hdr "2. START TARGET APPLICATION"
 (cd "$REPO" && docker compose up -d --wait postgres 2>&1 | tail -1)
-stop_previous; sleep 2
+stop_previous
+for i in $(seq 1 20); do curl -s localhost:8080 >/dev/null || curl -s localhost:5173 >/dev/null || break; sleep 1; done
+chk "Ports 8080/5173 free before launch" bash -o pipefail -c "! curl -s localhost:8080 >/dev/null && ! curl -s localhost:5173 >/dev/null"
 JAR=$(ls "$REPO"/carddemo-online-api/target/carddemo-online-api-*.jar 2>/dev/null | grep -v original | head -1)
-(cd "$REPO/carddemo-online-api" && SPRING_PROFILES_ACTIVE=dev nohup java -jar "$JAR" > "$OUT/api.log" 2>&1 & echo $! > "$OUT/api.pid")
-(cd "$REPO/carddemo-online-ui" && nohup ./node_modules/.bin/vite --host "$UI_HOST" > "$OUT/ui.log" 2>&1 & echo $! > "$OUT/ui.pid")
+(cd "$REPO/carddemo-online-api" || exit; SPRING_PROFILES_ACTIVE=dev setsid nohup java -jar "$JAR" > "$OUT/api.log" 2>&1 < /dev/null & echo $! > "$OUT/api.pid")
+(cd "$REPO/carddemo-online-ui" || exit; setsid nohup ./node_modules/.bin/vite --host "$UI_HOST" > "$OUT/ui.log" 2>&1 < /dev/null & echo $! > "$OUT/ui.pid")
 for i in $(seq 1 60); do curl -sf localhost:8080/actuator/health >/dev/null && break; sleep 2; done
 for i in $(seq 1 30); do curl -sf localhost:5173 >/dev/null && break; sleep 1; done
 echo "API  : http://localhost:8080  $(curl -s localhost:8080/actuator/health)"; chk "Spring Boot API running (:8080)" curl -sf localhost:8080/actuator/health -o /dev/null
@@ -67,11 +69,11 @@ jq -s . "$OUT/cu00_job_output.ndjson" > "$OUT/cu00_job_output.json" && rm -f "$O
 
 hdr "4. VALIDATION SUITES"
 echo "--- 4a. BDD (validation/features/generated.feature) against running API ---"
-chk "BDD 11 scenarios" bash -c "cd '$WB/validation/steps' && ~/venvs/cics-modernization/bin/python -m pytest test_steps.py -v -p no:cacheprovider --junitxml='$OUT/bdd_results.xml' 2>&1 | grep -E 'PASSED|FAILED|ERROR|passed|failed'"
+chk "BDD 11 scenarios" bash -o pipefail -c "cd '$WB/validation/steps' && ~/venvs/cics-modernization/bin/python -m pytest test_steps.py -v -p no:cacheprovider --junitxml='$OUT/bdd_results.xml' 2>&1 | grep -E 'PASSED|FAILED|ERROR|passed|failed'"
 echo "--- 4b. Spring Boot integration tests (UserAdminIntegrationTest, Testcontainers) ---"
-chk "API UserAdminIntegrationTest" bash -c "cd '$REPO/carddemo-online-api' && mvn -B -Dtest=UserAdminIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false test 2>&1 | grep -E 'Tests run:|BUILD' | tail -3 | tee '$OUT/api_tests.txt'; grep -q 'BUILD SUCCESS' '$OUT/api_tests.txt'"
+chk "API UserAdminIntegrationTest" bash -o pipefail -c "cd '$REPO/carddemo-online-api' && mvn -B -Dtest=UserAdminIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false test 2>&1 | grep -E 'Tests run:|BUILD' | tail -3 | tee '$OUT/api_tests.txt'; grep -q 'BUILD SUCCESS' '$OUT/api_tests.txt'"
 echo "--- 4c. React tests (UserAdminPages.test.tsx) + lint + typecheck ---"
-chk "React UserAdminPages tests" bash -c "cd '$REPO/carddemo-online-ui' && npm run -s lint && npm run -s typecheck && npx vitest run src/pages/UserAdminPages.test.tsx 2>&1 | grep -E '✓|×|Test Files|Tests ' | tee '$OUT/ui_tests.txt'"
+chk "React UserAdminPages tests" bash -o pipefail -c "cd '$REPO/carddemo-online-ui' && npm run -s lint && npm run -s typecheck && npx vitest run src/pages/UserAdminPages.test.tsx 2>&1 | grep -E '✓|×|Test Files|Tests ' | tee '$OUT/ui_tests.txt'"
 git -C "$REPO" checkout -q carddemo-online-ui/tsconfig.tsbuildinfo 2>/dev/null
 echo "--- 4d. Database validation (workbench schema on PostgreSQL 15 :5433) ---"
 DBSTAT=$($PSQL -c "select 'rows='||count(*)||' admins='||count(*) filter (where user_type='A')||' bcrypt='||bool_and(password_hash like '\$2%') from carddemo.user_security")
@@ -81,7 +83,7 @@ chk "Database schema + data" test "$DBSTAT" = "rows=10 admins=5 bcrypt=true"
 
 hdr "5. FINAL RESULT"
 PASS=0; FAIL=0; { echo "# CU00 (COUSR00C) Run Report"; echo; echo "Run: $(TZ=Asia/Calcutta date '+%Y-%m-%d %H:%M:%S IST')  ·  API http://localhost:8080  ·  UI http://$UI_HOST:5173"; echo; echo "| Check | Result |"; echo "|---|---|"; } > "$OUT/run_report.md"
-for k in "Java 17" "Maven 3.9+" "Node.js 22.x / npm 10+" "Python venv packages" "PostgreSQL 15 (:5433 migrationdb)" "React build" "Spring Boot build" "Spring Boot API running (:8080)" "React UI running (:5173)" "BDD 11 scenarios" "API UserAdminIntegrationTest" "React UserAdminPages tests" "Database schema + data"; do
+for k in "Java 17" "Maven 3.9+" "Node.js 22.x / npm 10+" "Python venv packages" "PostgreSQL 15 (:5433 migrationdb)" "React build" "Spring Boot build" "Ports 8080/5173 free before launch" "Spring Boot API running (:8080)" "React UI running (:5173)" "BDD 11 scenarios" "API UserAdminIntegrationTest" "React UserAdminPages tests" "Database schema + data"; do
   v=${R[$k]:-SKIPPED}; echo "| $k | $v |" >> "$OUT/run_report.md"; [ "$v" = PASS ] && PASS=$((PASS+1)) || FAIL=$((FAIL+1)); printf '%-40s %s\n' "$k" "$v"; done
 { echo; echo "**Total: $PASS passed, $FAIL failed.**"; echo; echo "## CU00 job output (target)"; echo; echo '```'; cat "$OUT/cu00_job_transcript.txt"; echo '```'; echo; echo "## Validation details"; echo; echo '```'; cat "$OUT/api_tests.txt" "$OUT/ui_tests.txt" 2>/dev/null; echo "Database: $DBSTAT"; echo '```'; echo; echo "Artifacts: console.log, cu00_job_output.json, bdd_results.xml, api_tests.txt, ui_tests.txt, api.log, ui.log"; } >> "$OUT/run_report.md"
 printf '\n\033[1;%sm TOTAL: %d passed, %d failed \033[0m\n' "$([ $FAIL = 0 ] && echo 42 || echo 41)" $PASS $FAIL

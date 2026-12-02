@@ -1,6 +1,6 @@
 # CU00 (COUSR00C) Run Report
 
-Run: 2026-12-02 14:32:25 IST  ·  API http://localhost:8080  ·  UI http://127.0.0.1:5173
+Run: 2026-12-02 14:41:10 IST  ·  API http://localhost:8080  ·  UI http://127.0.0.1:5173
 
 | Check | Result |
 |---|---|
@@ -11,6 +11,7 @@ Run: 2026-12-02 14:32:25 IST  ·  API http://localhost:8080  ·  UI http://127.0
 | PostgreSQL 15 (:5433 migrationdb) | PASS |
 | React build | PASS |
 | Spring Boot build | PASS |
+| Ports 8080/5173 free before launch | PASS |
 | Spring Boot API running (:8080) | PASS |
 | React UI running (:5173) | PASS |
 | BDD 11 scenarios | PASS |
@@ -18,7 +19,7 @@ Run: 2026-12-02 14:32:25 IST  ·  API http://localhost:8080  ·  UI http://127.0
 | React UserAdminPages tests | PASS |
 | Database schema + data | PASS |
 
-**Total: 13 passed, 0 failed.**
+**Total: 14 passed, 0 failed.**
 
 ## CU00 job output (target)
 
@@ -51,7 +52,7 @@ Page rows: 0  firstKey=null  lastKey=null  hasNext=false  message=You are at the
 ## Validation details
 
 ```
-[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.29 s -- in com.carddemo.useradmin.UserAdminIntegrationTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.23 s -- in com.carddemo.useradmin.UserAdminIntegrationTest
 [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
  Test Files  1 passed (1)

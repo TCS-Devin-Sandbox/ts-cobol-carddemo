@@ -16,7 +16,7 @@ Python 3.12.16
 dist/index.html                  0.33 kB │ gzip:   0.24 kB
 dist/assets/index-BMgimfTK.js  407.01 kB │ gzip: 129.06 kB
 
-✓ built in 245ms
+✓ built in 323ms
 [1;32m[PASS][0m React build
 --- Spring Boot build (carddemo-online-api, Java 17) ---
 target/carddemo-online-api-1.0.0.jar
@@ -24,6 +24,7 @@ target/carddemo-online-api-1.0.0.jar
 
 [1;36m==================== 2. START TARGET APPLICATION ====================[0m
  Container carddemo-postgres Healthy 
+[1;32m[PASS][0m Ports 8080/5173 free before launch
 API  : http://localhost:8080  {"status":"UP"}
 [1;32m[PASS][0m Spring Boot API running (:8080)
 UI   : http://127.0.0.1:5173
@@ -67,10 +68,10 @@ test_steps.py::test_only_one_browse_cursor_is_accepted_ircu00001 PASSED  [ 72%]
 test_steps.py::test_unauthenticated_access_is_rejected_brcu00001_frcu00001 PASSED [ 81%]
 test_steps.py::test_nonadministrators_are_rejected_qcu0007_nfrcu00001 PASSED [ 90%]
 test_steps.py::test_response_time_nfrcu00002 PASSED                      [100%]
-============================== 11 passed in 2.80s ==============================
+============================== 11 passed in 2.64s ==============================
 [1;32m[PASS][0m BDD 11 scenarios
 --- 4b. Spring Boot integration tests (UserAdminIntegrationTest, Testcontainers) ---
-[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.29 s -- in com.carddemo.useradmin.UserAdminIntegrationTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.23 s -- in com.carddemo.useradmin.UserAdminIntegrationTest
 [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 [1;32m[PASS][0m API UserAdminIntegrationTest
@@ -91,6 +92,7 @@ Python venv packages                     PASS
 PostgreSQL 15 (:5433 migrationdb)        PASS
 React build                              PASS
 Spring Boot build                        PASS
+Ports 8080/5173 free before launch       PASS
 Spring Boot API running (:8080)          PASS
 React UI running (:5173)                 PASS
 BDD 11 scenarios                         PASS
@@ -98,6 +100,6 @@ API UserAdminIntegrationTest             PASS
 React UserAdminPages tests               PASS
 Database schema + data                   PASS
 
-[1;42m TOTAL: 13 passed, 0 failed [0m
+[1;42m TOTAL: 14 passed, 0 failed [0m
 Report: /home/ubuntu/repos/ts-cobol-carddemo/workbench/cics/COUSR00/run/run_report.md
 CU00-RUN-COMPLETE
