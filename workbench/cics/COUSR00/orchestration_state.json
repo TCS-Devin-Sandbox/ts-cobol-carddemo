@@ -1,17 +1,13 @@
 {
   "workload": "CU00/COUSR00C/COUSR00",
-  "current_stage": "Requirements Review Gate",
-  "last_approved_stage": "Discovery Review Gate",
+  "current_stage": "02-database-provisioning",
+  "last_approved_stage": "Requirements Review Gate",
   "completed_stages": [
     "02-environment-setup-skill-cics",
     "02-legacy-discovery-agent",
     "02-transaction-grouping",
     "02-requirement-specification-agent"
   ],
-  "status": "AWAITING_APPROVAL",
-  "expected_decision": [
-    "APPROVED_REQUIREMENTS",
-    "REJECTED_REQUIREMENTS"
-  ],
-  "timestamp": "2026-12-02T12:24:58+05:30"
+  "status": "APPROVED",
+  "timestamp": "2026-12-02T12:32:11+05:30"
 }

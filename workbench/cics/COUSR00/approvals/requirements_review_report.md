@@ -47,4 +47,4 @@ API contract IR-001 matches the existing port (`UserAdminController.list`), so t
 
 ## Decision
 
-Reply with **APPROVED_REQUIREMENTS** or **REJECTED_REQUIREMENTS** (with reasons). Database Provisioning will not start until approval.
+**APPROVED_REQUIREMENTS** by aruna.vs ("Approve", 2026-12-02T12:32:11+05:30). Approved artifacts are frozen.
