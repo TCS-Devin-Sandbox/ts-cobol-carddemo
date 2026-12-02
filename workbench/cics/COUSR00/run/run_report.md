@@ -1,6 +1,6 @@
 # CU00 (COUSR00C) Run Report
 
-Run: 2026-12-02 14:27:01 IST  ·  API http://localhost:8080  ·  UI http://localhost:5173
+Run: 2026-12-02 14:32:25 IST  ·  API http://localhost:8080  ·  UI http://127.0.0.1:5173
 
 | Check | Result |
 |---|---|
@@ -46,17 +46,17 @@ Page rows: 2  firstKey=ADMIN  lastKey=ADMIN001  hasNext=true  message=null
 Page rows: 0  firstKey=null  lastKey=null  hasNext=false  message=You are at the top of the page...
 --- Non-admin access (Q-CU00-07): HTTP 403
 --- No token: HTTP 401
-
 ```
 
 ## Validation details
 
 ```
-[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.60 s -- in com.carddemo.useradmin.UserAdminIntegrationTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.29 s -- in com.carddemo.useradmin.UserAdminIntegrationTest
 [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
  Test Files  1 passed (1)
       Tests  9 passed (9)
+Database: rows=10 admins=5 bcrypt=true
 ```
 
 Artifacts: console.log, cu00_job_output.json, bdd_results.xml, api_tests.txt, ui_tests.txt, api.log, ui.log

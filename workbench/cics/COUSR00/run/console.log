@@ -16,7 +16,7 @@ Python 3.12.16
 dist/index.html                  0.33 kB │ gzip:   0.24 kB
 dist/assets/index-BMgimfTK.js  407.01 kB │ gzip: 129.06 kB
 
-✓ built in 296ms
+✓ built in 245ms
 [1;32m[PASS][0m React build
 --- Spring Boot build (carddemo-online-api, Java 17) ---
 target/carddemo-online-api-1.0.0.jar
@@ -26,7 +26,7 @@ target/carddemo-online-api-1.0.0.jar
  Container carddemo-postgres Healthy 
 API  : http://localhost:8080  {"status":"UP"}
 [1;32m[PASS][0m Spring Boot API running (:8080)
-UI   : http://localhost:5173
+UI   : http://127.0.0.1:5173
 [1;32m[PASS][0m React UI running (:5173)
 
 [1;36m==================== 3. EXECUTE JOB CU00 / COUSR00C (List Users) ON TARGET ====================[0m
@@ -67,10 +67,10 @@ test_steps.py::test_only_one_browse_cursor_is_accepted_ircu00001 PASSED  [ 72%]
 test_steps.py::test_unauthenticated_access_is_rejected_brcu00001_frcu00001 PASSED [ 81%]
 test_steps.py::test_nonadministrators_are_rejected_qcu0007_nfrcu00001 PASSED [ 90%]
 test_steps.py::test_response_time_nfrcu00002 PASSED                      [100%]
-============================== 11 passed in 2.58s ==============================
+============================== 11 passed in 2.80s ==============================
 [1;32m[PASS][0m BDD 11 scenarios
 --- 4b. Spring Boot integration tests (UserAdminIntegrationTest, Testcontainers) ---
-[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.60 s -- in com.carddemo.useradmin.UserAdminIntegrationTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.29 s -- in com.carddemo.useradmin.UserAdminIntegrationTest
 [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 [1;32m[PASS][0m API UserAdminIntegrationTest
