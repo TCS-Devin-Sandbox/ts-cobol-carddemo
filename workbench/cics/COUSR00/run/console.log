@@ -1,0 +1,103 @@
+
+[1;36m==================== 1. ENVIRONMENT VALIDATION (02-environment-setup-skill-cics) ====================[0m
+Ubuntu 22.04.5 LTS
+Python 3.12.16
+openjdk version "17.0.20.1" 2026-08-18
+[1;32m[PASS][0m Java 17
+Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+[1;32m[PASS][0m Maven 3.9+
+node v22.23.5 / npm 10.9.9
+[1;32m[PASS][0m Node.js 22.x / npm 10+
+Python 3.12.16
+[1;32m[PASS][0m Python venv packages
+15  main    5433 online postgres /var/lib/postgresql/15/main /var/log/postgresql/postgresql-15-main.log
+[1;32m[PASS][0m PostgreSQL 15 (:5433 migrationdb)
+--- React build (carddemo-online-ui) ---
+dist/index.html                  0.33 kB │ gzip:   0.24 kB
+dist/assets/index-BMgimfTK.js  407.01 kB │ gzip: 129.06 kB
+
+✓ built in 296ms
+[1;32m[PASS][0m React build
+--- Spring Boot build (carddemo-online-api, Java 17) ---
+target/carddemo-online-api-1.0.0.jar
+[1;32m[PASS][0m Spring Boot build
+
+[1;36m==================== 2. START TARGET APPLICATION ====================[0m
+ Container carddemo-postgres Healthy 
+API  : http://localhost:8080  {"status":"UP"}
+[1;32m[PASS][0m Spring Boot API running (:8080)
+UI   : http://localhost:5173
+[1;32m[PASS][0m React UI running (:5173)
+
+[1;36m==================== 3. EXECUTE JOB CU00 / COUSR00C (List Users) ON TARGET ====================[0m
+Sign-on CC00 (admin) -> JWT acquired: eyJhbGciOiJIUzI1NiJ9.eyJ...
+--- ENTER (initial, blank search)  ->  GET /api/admin/users?startId=
+Page rows: 4  firstKey=ADMIN  lastKey=USER0001  hasNext=false  message=You have reached the bottom of the page...
+  ADMIN      A
+  ADMIN001      A
+  USER      U
+  USER0001      U
+--- ENTER search 'USER'  ->  GET /api/admin/users?startId=USER
+Page rows: 2  firstKey=USER  lastKey=USER0001  hasNext=false  message=You have reached the bottom of the page...
+  USER      U
+  USER0001      U
+--- PF8 forward after ADMIN001  ->  GET /api/admin/users?startId=&after=ADMIN001
+Page rows: 2  firstKey=USER  lastKey=USER0001  hasNext=false  message=You have reached the bottom of the page...
+  USER      U
+  USER0001      U
+--- PF7 backward before USER  ->  GET /api/admin/users?startId=&before=USER
+Page rows: 2  firstKey=ADMIN  lastKey=ADMIN001  hasNext=true  message=null
+  ADMIN      A
+  ADMIN001      A
+--- Search beyond last key  ->  GET /api/admin/users?startId=ZZZZZZZZ
+Page rows: 0  firstKey=null  lastKey=null  hasNext=false  message=You are at the top of the page...
+--- Non-admin access (Q-CU00-07): HTTP 403
+--- No token: HTTP 401
+
+[1;36m==================== 4. VALIDATION SUITES ====================[0m
+--- 4a. BDD (validation/features/generated.feature) against running API ---
+test_steps.py::test_initial_search_returns_the_first_page_of_10_brcu00009010017_frcu00002003 PASSED [  9%]
+test_steps.py::test_search_positions_at_the_first_key__the_entered_id_brcu00009_qcu0004 PASSED [ 18%]
+test_steps.py::test_pf8_forward_skips_the_current_last_key_brcu00015016018 PASSED [ 27%]
+test_steps.py::test_pf8_reaches_the_end_of_file_brcu00019025_frcu00007 PASSED [ 36%]
+test_steps.py::test_pf7_backward_returns_the_previous_page_in_ascending_order_brcu00013020 PASSED [ 45%]
+test_steps.py::test_search_beyond_the_last_key_brcu00024_ercu00002 PASSED [ 54%]
+test_steps.py::test_passwords_are_never_returned_brcu00023_brqcu00004 PASSED [ 63%]
+test_steps.py::test_only_one_browse_cursor_is_accepted_ircu00001 PASSED  [ 72%]
+test_steps.py::test_unauthenticated_access_is_rejected_brcu00001_frcu00001 PASSED [ 81%]
+test_steps.py::test_nonadministrators_are_rejected_qcu0007_nfrcu00001 PASSED [ 90%]
+test_steps.py::test_response_time_nfrcu00002 PASSED                      [100%]
+============================== 11 passed in 2.58s ==============================
+[1;32m[PASS][0m BDD 11 scenarios
+--- 4b. Spring Boot integration tests (UserAdminIntegrationTest, Testcontainers) ---
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.60 s -- in com.carddemo.useradmin.UserAdminIntegrationTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[1;32m[PASS][0m API UserAdminIntegrationTest
+--- 4c. React tests (UserAdminPages.test.tsx) + lint + typecheck ---
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+[1;32m[PASS][0m React UserAdminPages tests
+--- 4d. Database validation (workbench schema on PostgreSQL 15 :5433) ---
+rows=10 admins=5 bcrypt=true
+  ->  Index Only Scan using user_security_pkey on user_security  (cost=0.14..44.97 rows=47 width=36)
+[1;32m[PASS][0m Database schema + data
+
+[1;36m==================== 5. FINAL RESULT ====================[0m
+Java 17                                  PASS
+Maven 3.9+                               PASS
+Node.js 22.x / npm 10+                   PASS
+Python venv packages                     PASS
+PostgreSQL 15 (:5433 migrationdb)        PASS
+React build                              PASS
+Spring Boot build                        PASS
+Spring Boot API running (:8080)          PASS
+React UI running (:5173)                 PASS
+BDD 11 scenarios                         PASS
+API UserAdminIntegrationTest             PASS
+React UserAdminPages tests               PASS
+Database schema + data                   PASS
+
+[1;42m TOTAL: 13 passed, 0 failed [0m
+Report: /home/ubuntu/repos/ts-cobol-carddemo/workbench/cics/COUSR00/run/run_report.md
+CU00-RUN-COMPLETE
