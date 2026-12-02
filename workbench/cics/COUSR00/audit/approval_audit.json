@@ -127,6 +127,23 @@
       "stage": "Final Workbench Assembly",
       "event": "COMPLETED",
       "actor": "Devin"
+    },
+    {
+      "timestamp": "2026-12-02T14:00:54+05:30",
+      "stage": "Post-approval review fixes (PR #85 Devin Review)",
+      "event": "CHANGE_LOGGED",
+      "actor": "Devin",
+      "changes": [
+        {
+          "commit": "1a0ae4d",
+          "desc": "BDD teardown deletes only users the suite created"
+        },
+        {
+          "commit": "94facb1",
+          "desc": "Boundary message replaces invalid-selection message (single WS-MESSAGE); vitest 143/143, BDD 11/11"
+        }
+      ],
+      "note": "Approved artifacts left unchanged; change recorded here for traceability"
     }
   ]
 }
