@@ -1,0 +1,29 @@
+{
+  "domains": [
+    {
+      "id": "DOM-SEC-ADMIN",
+      "name": "Administration - User Security Management",
+      "capability": "Maintain application users and roles (A/U)",
+      "transactions": [
+        "CU00",
+        "CU01",
+        "CU02",
+        "CU03"
+      ],
+      "entity_owner": "UserSecurity",
+      "target_module": "React `admin/users` module + Spring `useradmin` service"
+    },
+    {
+      "id": "DOM-SECURITY",
+      "name": "Security - Authentication & Menus",
+      "capability": "Sign-on, role-based menu routing",
+      "transactions": [
+        "CC00",
+        "CA00",
+        "CM00"
+      ],
+      "entity_owner": "UserSecurity (read)",
+      "target_module": "Auth/JWT + menu module"
+    }
+  ]
+}

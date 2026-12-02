@@ -1,0 +1,69 @@
+{
+  "edges": [
+    {
+      "from": "CA00",
+      "to": "CU00",
+      "type": "XCTL",
+      "evidence": "app/cpy/COADM02Y.cpy:29, app/cbl/COADM01C.cbl:146"
+    },
+    {
+      "from": "CU00",
+      "to": "CA00",
+      "type": "XCTL",
+      "trigger": "PF3",
+      "evidence": "app/cbl/COUSR00C.cbl:125-127"
+    },
+    {
+      "from": "CU00",
+      "to": "CU02",
+      "type": "XCTL",
+      "trigger": "U",
+      "data": "CDEMO-CU00-USR-SELECTED",
+      "evidence": "app/cbl/COUSR00C.cbl:190-198"
+    },
+    {
+      "from": "CU00",
+      "to": "CU03",
+      "type": "XCTL",
+      "trigger": "D",
+      "data": "CDEMO-CU00-USR-SELECTED",
+      "evidence": "app/cbl/COUSR00C.cbl:200-208"
+    },
+    {
+      "from": "CU02",
+      "to": "CU00",
+      "type": "XCTL",
+      "trigger": "PF3 -> CDEMO-FROM-PROGRAM",
+      "evidence": "app/cbl/COUSR02C.cbl:113-117"
+    },
+    {
+      "from": "CU03",
+      "to": "CU00",
+      "type": "XCTL",
+      "trigger": "PF3 -> CDEMO-FROM-PROGRAM",
+      "evidence": "app/cbl/COUSR03C.cbl:112-116"
+    },
+    {
+      "from": "CU00",
+      "to": "CC00",
+      "type": "XCTL",
+      "trigger": "EIBCALEN=0",
+      "evidence": "app/cbl/COUSR00C.cbl:110-112"
+    },
+    {
+      "from": "CC00",
+      "to": "CA00",
+      "type": "XCTL",
+      "trigger": "admin user type",
+      "evidence": "app/cbl/COSGN00C.cbl:232"
+    }
+  ],
+  "coupling": {
+    "CU00-CU02": "tight (selected key in COMMAREA, round trip)",
+    "CU00-CU03": "tight (same)",
+    "CU00-CU01": "loose (shared entity/menu only)",
+    "CU00-CA00": "medium (menu entry/exit)"
+  },
+  "shared_programs": [],
+  "link_call": []
+}

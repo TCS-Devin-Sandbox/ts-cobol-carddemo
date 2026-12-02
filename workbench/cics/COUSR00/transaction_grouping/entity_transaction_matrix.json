@@ -1,0 +1,33 @@
+{
+  "entities": [
+    "UserSecurity (USRSEC)",
+    "CARDDEMO-COMMAREA"
+  ],
+  "matrix": {
+    "CU00": {
+      "UserSecurity (USRSEC)": "R (STARTBR/READNEXT/READPREV/ENDBR)",
+      "CARDDEMO-COMMAREA": "R/W (CDEMO-CU00-INFO)"
+    },
+    "CU01": {
+      "UserSecurity (USRSEC)": "C (WRITE)",
+      "CARDDEMO-COMMAREA": "R/W"
+    },
+    "CU02": {
+      "UserSecurity (USRSEC)": "R/U (READ UPDATE, REWRITE)",
+      "CARDDEMO-COMMAREA": "R (CDEMO-CU02-USR-SELECTED)"
+    },
+    "CU03": {
+      "UserSecurity (USRSEC)": "R/D (READ UPDATE, DELETE)",
+      "CARDDEMO-COMMAREA": "R (CDEMO-CU03-USR-SELECTED)"
+    },
+    "CC00": {
+      "UserSecurity (USRSEC)": "R (READ)",
+      "CARDDEMO-COMMAREA": "W"
+    },
+    "CA00": {
+      "UserSecurity (USRSEC)": "- (declared only)",
+      "CARDDEMO-COMMAREA": "R/W"
+    }
+  },
+  "master_detail": "CU00 (list/master) -> CU02/CU03 (detail actions) on key SEC-USR-ID"
+}

@@ -1,0 +1,41 @@
+{
+  "candidates": [
+    {
+      "id": "MB-01",
+      "name": "User Admin module",
+      "transactions": [
+        "CU00",
+        "CU01",
+        "CU02",
+        "CU03"
+      ],
+      "deployable_unit": "useradmin API + admin/users UI",
+      "joint_migration_required": [
+        "CU00",
+        "CU02",
+        "CU03"
+      ],
+      "reason": "CU00 row actions hand off the selected key to CU02/CU03 and they return to CU00"
+    },
+    {
+      "id": "MB-00",
+      "name": "Auth & menus (prerequisite)",
+      "transactions": [
+        "CC00",
+        "CA00"
+      ],
+      "deployable_unit": "auth/menu",
+      "reason": "CU00 requires an authenticated admin session (COMMAREA -> JWT)"
+    }
+  ],
+  "this_workbench_scope": {
+    "in_scope": [
+      "CU00 (COUSR00C, COUSR00.bms)"
+    ],
+    "interfaces_to_stub_or_reuse": [
+      "CA00 entry/PF3 target",
+      "CU02/CU03 action targets",
+      "CC00 session"
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "focus": "CU00",
+  "groups": [
+    {
+      "id": "TG-USRADM",
+      "name": "User Security Administration",
+      "domain": "DOM-SEC-ADMIN",
+      "transactions": [
+        "CU00",
+        "CU01",
+        "CU02",
+        "CU03"
+      ],
+      "anchor": "CU00",
+      "rationale": [
+        "CU00 is the hub: XCTL to CU02/CU03 with CDEMO-CU00-USR-SELECTED, they return via PF3",
+        "All four own USRSEC CRUD",
+        "Same admin-only audience from CA00 options 1-4",
+        "Shared COMMAREA layout pattern CDEMO-CUnn-INFO"
+      ],
+      "members": {
+        "CU00": {
+          "program": "COUSR00C",
+          "map": "COUSR00/COUSR0A",
+          "purpose": "List/browse users",
+          "crud": "Inquiry (R-browse)",
+          "in_scope": true
+        },
+        "CU01": {
+          "program": "COUSR01C",
+          "map": "COUSR01/COUSR1A",
+          "purpose": "Add user",
+          "crud": "Create",
+          "in_scope": false
+        },
+        "CU02": {
+          "program": "COUSR02C",
+          "map": "COUSR02/COUSR2A",
+          "purpose": "Update user",
+          "crud": "Update",
+          "in_scope": false
+        },
+        "CU03": {
+          "program": "COUSR03C",
+          "map": "COUSR03/COUSR3A",
+          "purpose": "Delete user",
+          "crud": "Delete",
+          "in_scope": false
+        }
+      }
+    },
+    {
+      "id": "TG-ACCESS",
+      "name": "Sign-on & Admin Navigation",
+      "domain": "DOM-SECURITY",
+      "transactions": [
+        "CC00",
+        "CA00"
+      ],
+      "rationale": [
+        "Entry path to CU00",
+        "CC00 reads USRSEC for authentication",
+        "CA00 dispatches to CU00..CU03"
+      ],
+      "members": {
+        "CC00": {
+          "program": "COSGN00C",
+          "map": "COSGN00/COSGN0A",
+          "purpose": "Sign-on",
+          "crud": "Read (auth)",
+          "in_scope": false
+        },
+        "CA00": {
+          "program": "COADM01C",
+          "map": "COADM01/COADM1A",
+          "purpose": "Admin menu",
+          "crud": "Navigation",
+          "in_scope": false
+        }
+      }
+    }
+  ]
+}

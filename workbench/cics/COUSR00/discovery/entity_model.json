@@ -1,0 +1,112 @@
+{
+  "entities": [
+    {
+      "name": "UserSecurity",
+      "vsam_file": "USRSEC",
+      "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+      "organization": "KSDS",
+      "key": {
+        "offset": 0,
+        "length": 8,
+        "field": "SEC-USR-ID"
+      },
+      "record_length": 80,
+      "copybook": "app/cpy/CSUSR01Y.cpy",
+      "defined_by": "app/jcl/DUSRSECJ.jcl (IDCAMS DEFINE CLUSTER KEYS(8,0) RECORDSIZE(80,80))",
+      "fields": [
+        {
+          "name": "SEC-USR-ID",
+          "pic": "X(08)",
+          "offset": 0,
+          "length": 8,
+          "key": true,
+          "used_by_cu00": "read/display"
+        },
+        {
+          "name": "SEC-USR-FNAME",
+          "pic": "X(20)",
+          "offset": 8,
+          "length": 20,
+          "used_by_cu00": "display"
+        },
+        {
+          "name": "SEC-USR-LNAME",
+          "pic": "X(20)",
+          "offset": 28,
+          "length": 20,
+          "used_by_cu00": "display"
+        },
+        {
+          "name": "SEC-USR-PWD",
+          "pic": "X(08)",
+          "offset": 48,
+          "length": 8,
+          "used_by_cu00": "not displayed (sensitive)"
+        },
+        {
+          "name": "SEC-USR-TYPE",
+          "pic": "X(01)",
+          "offset": 56,
+          "length": 1,
+          "domain": {
+            "A": "Admin",
+            "U": "User"
+          },
+          "used_by_cu00": "display"
+        },
+        {
+          "name": "SEC-USR-FILLER",
+          "pic": "X(23)",
+          "offset": 57,
+          "length": 23,
+          "used_by_cu00": "none"
+        }
+      ],
+      "access_by_cu00": [
+        "STARTBR",
+        "READNEXT",
+        "READPREV",
+        "ENDBR"
+      ],
+      "crud": "R",
+      "other_online_users": {
+        "COSGN00C": "READ (sign-on)",
+        "COUSR01C": "WRITE",
+        "COUSR02C": "READ UPDATE / REWRITE",
+        "COUSR03C": "READ UPDATE / DELETE",
+        "COADM01C/COMEN01C": "declared only"
+      },
+      "existing_target_mapping": "carddemo-online-api/src/main/resources/db/migration/V3__user_security.sql (table user_security)"
+    },
+    {
+      "name": "CardDemoCommarea",
+      "kind": "transient (navigation state)",
+      "copybook": "app/cpy/COCOM01Y.cpy + CDEMO-CU00-INFO",
+      "fields_used": [
+        "CDEMO-FROM-TRANID",
+        "CDEMO-FROM-PROGRAM",
+        "CDEMO-TO-PROGRAM",
+        "CDEMO-PGM-CONTEXT",
+        "CDEMO-CU00-USRID-FIRST",
+        "CDEMO-CU00-USRID-LAST",
+        "CDEMO-CU00-PAGE-NUM",
+        "CDEMO-CU00-NEXT-PAGE-FLG",
+        "CDEMO-CU00-USR-SEL-FLG",
+        "CDEMO-CU00-USR-SELECTED"
+      ]
+    }
+  ],
+  "copybooks": {
+    "COCOM01Y": "COMMAREA",
+    "COUSR00": "BMS symbolic map COUSR0AI/COUSR0AO",
+    "COTTL01Y": "screen titles",
+    "CSDAT01Y": "date/time work fields",
+    "CSMSG01Y": "common messages",
+    "CSUSR01Y": "USRSEC record",
+    "DFHAID": "AID keys",
+    "DFHBMSCA": "BMS attributes"
+  },
+  "db2": [],
+  "ims": [],
+  "mq": []
+}

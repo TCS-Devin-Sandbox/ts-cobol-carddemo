@@ -1,0 +1,42 @@
+{
+  "application": "CardDemo",
+  "workload": "CU00 List Users",
+  "sources": [
+    "app/cbl/COUSR00C.cbl",
+    "app/bms/COUSR00.bms",
+    "app/cpy-bms/COUSR00.CPY"
+  ],
+  "metrics": {
+    "cobol_loc": 695,
+    "bms_loc": 463,
+    "paragraphs": 16,
+    "cics_commands": 9,
+    "business_rules": 29,
+    "quirks": 9,
+    "screen_fields": 89,
+    "input_fields": 11
+  },
+  "complexity": "Low-Medium (single VSAM KSDS browse, no DB2/MQ/LINK, keyed paging state in COMMAREA)",
+  "target_mapping_hint": {
+    "ui": "React page /admin/users (table, search box, row actions, pager)",
+    "api": "GET /api/admin/users?startId|after|before (keyset paging, page size 10)",
+    "db": "PostgreSQL table user_security (PK user_id)",
+    "state": "COMMAREA -> JWT claims + client cursor state"
+  },
+  "existing_target_in_repo": {
+    "api": "carddemo-online-api/src/main/java/com/carddemo/useradmin/",
+    "ui": "carddemo-online-ui/src/pages/UserListPage.tsx",
+    "doc": "docs/online/CU00.md",
+    "migration_plan": "docs/MIGRATION-PLAN.md E3 (PR #59, merged)"
+  },
+  "readiness": {
+    "score": "HIGH",
+    "blockers": [],
+    "risks": [
+      "EBCDIC vs C collation ordering (Q-CU00-05)",
+      "Message quirk on PF8 with blank last key (Q-CU00-01)",
+      "Authorization must be enforced server-side (Q-CU00-07)",
+      "Stateless keyset paging must reproduce skip/look-ahead semantics (BR-CU00-016..021)"
+    ]
+  }
+}

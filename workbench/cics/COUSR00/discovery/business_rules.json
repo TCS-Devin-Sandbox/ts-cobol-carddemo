@@ -1,0 +1,323 @@
+{
+  "program": "COUSR00C",
+  "rules": [
+    {
+      "id": "BR-CU00-001",
+      "category": "Session",
+      "type": "rule",
+      "name": "No COMMAREA means not signed on",
+      "condition": "EIBCALEN = 0",
+      "action": "XCTL COSGN00C (sign-on)",
+      "source": "app/cbl/COUSR00C.cbl:110-112"
+    },
+    {
+      "id": "BR-CU00-002",
+      "category": "Session",
+      "type": "rule",
+      "name": "First entry vs re-entry",
+      "condition": "NOT CDEMO-PGM-REENTER",
+      "action": "Set REENTER, clear map, browse from beginning (PROCESS-ENTER-KEY) and SEND",
+      "source": "app/cbl/COUSR00C.cbl:115-119"
+    },
+    {
+      "id": "BR-CU00-003",
+      "category": "Navigation",
+      "type": "rule",
+      "name": "AID key dispatch",
+      "condition": "EIBAID",
+      "action": "ENTER->PROCESS-ENTER-KEY, PF3->COADM01C, PF7->backward, PF8->forward",
+      "source": "app/cbl/COUSR00C.cbl:122-131"
+    },
+    {
+      "id": "BR-CU00-004",
+      "category": "Validation",
+      "type": "rule",
+      "name": "Invalid AID key",
+      "condition": "EIBAID not ENTER/PF3/PF7/PF8",
+      "action": "WS-ERR-FLG='Y'; message CCDA-MSG-INVALID-KEY 'Invalid key pressed. Please see below...'; SEND",
+      "source": "app/cbl/COUSR00C.cbl:132-136"
+    },
+    {
+      "id": "BR-CU00-005",
+      "category": "Selection",
+      "type": "rule",
+      "name": "First selected row wins",
+      "condition": "SEL0001..SEL0010 scanned in screen order; first not SPACES/LOW-VALUES",
+      "action": "Save selection code and that row's USRIDnn into CDEMO-CU00-USR-SEL-FLG / -USR-SELECTED; none -> both SPACES",
+      "source": "app/cbl/COUSR00C.cbl:151-183"
+    },
+    {
+      "id": "BR-CU00-006",
+      "category": "Selection",
+      "type": "rule",
+      "name": "Update action",
+      "condition": "Selection code 'U' or 'u' with a non-blank user id",
+      "action": "XCTL COUSR02C with FROM-TRANID=CU00, FROM-PROGRAM=COUSR00C, PGM-CONTEXT=0",
+      "source": "app/cbl/COUSR00C.cbl:185-198"
+    },
+    {
+      "id": "BR-CU00-007",
+      "category": "Selection",
+      "type": "rule",
+      "name": "Delete action",
+      "condition": "Selection code 'D' or 'd' with a non-blank user id",
+      "action": "XCTL COUSR03C (same COMMAREA settings)",
+      "source": "app/cbl/COUSR00C.cbl:200-208"
+    },
+    {
+      "id": "BR-CU00-008",
+      "category": "Validation",
+      "type": "rule",
+      "name": "Invalid selection code",
+      "condition": "Selection code not U/u/D/d",
+      "action": "Message 'Invalid selection. Valid values are U and D'; browse still re-runs (message may be overwritten by a boundary message)",
+      "source": "app/cbl/COUSR00C.cbl:209-214"
+    },
+    {
+      "id": "BR-CU00-009",
+      "category": "Search",
+      "type": "rule",
+      "name": "Search start key",
+      "condition": "USRIDIN blank or LOW-VALUES",
+      "action": "Start key = LOW-VALUES (beginning of file); else start key = USRIDIN (GTEQ positioning)",
+      "source": "app/cbl/COUSR00C.cbl:218-222"
+    },
+    {
+      "id": "BR-CU00-010",
+      "category": "Paging",
+      "type": "rule",
+      "name": "ENTER restarts page counter",
+      "condition": "ENTER",
+      "action": "CDEMO-CU00-PAGE-NUM = 0 then PROCESS-PAGE-FORWARD (page becomes 1)",
+      "source": "app/cbl/COUSR00C.cbl:227-228"
+    },
+    {
+      "id": "BR-CU00-011",
+      "category": "Search",
+      "type": "rule",
+      "name": "Clear search on success",
+      "condition": "NOT ERR-FLG-ON after browse",
+      "action": "USRIDIN output cleared",
+      "source": "app/cbl/COUSR00C.cbl:229-231, 328"
+    },
+    {
+      "id": "BR-CU00-012",
+      "category": "Paging",
+      "type": "rule",
+      "name": "PF7 top-of-list guard",
+      "condition": "CDEMO-CU00-PAGE-NUM <= 1",
+      "action": "Message 'You are already at the top of the page...', SEND without ERASE",
+      "source": "app/cbl/COUSR00C.cbl:248-255"
+    },
+    {
+      "id": "BR-CU00-013",
+      "category": "Paging",
+      "type": "rule",
+      "name": "PF7 start key",
+      "condition": "PF7",
+      "action": "Start key = CDEMO-CU00-USRID-FIRST (LOW-VALUES if blank); NEXT-PAGE-FLG='Y'",
+      "source": "app/cbl/COUSR00C.cbl:239-245"
+    },
+    {
+      "id": "BR-CU00-014",
+      "category": "Paging",
+      "type": "rule",
+      "name": "PF8 bottom-of-list guard",
+      "condition": "NEXT-PAGE-NO",
+      "action": "Message 'You are already at the bottom of the page...', SEND without ERASE",
+      "source": "app/cbl/COUSR00C.cbl:268-277"
+    },
+    {
+      "id": "BR-CU00-015",
+      "category": "Paging",
+      "type": "rule",
+      "name": "PF8 start key",
+      "condition": "PF8",
+      "action": "Start key = CDEMO-CU00-USRID-LAST (HIGH-VALUES if blank)",
+      "source": "app/cbl/COUSR00C.cbl:262-266"
+    },
+    {
+      "id": "BR-CU00-016",
+      "category": "Paging",
+      "type": "rule",
+      "name": "Forward skip of current last key",
+      "condition": "Forward browse not triggered by ENTER/PF7/PF3 (i.e. PF8)",
+      "action": "One READNEXT discarded so the page starts after the previous last key (STARTBR positions at key GTEQ)",
+      "source": "app/cbl/COUSR00C.cbl:288-290"
+    },
+    {
+      "id": "BR-CU00-017",
+      "category": "Paging",
+      "type": "rule",
+      "name": "Page size",
+      "condition": "Browse",
+      "action": "At most 10 users per page; rows 1-10 cleared before refill when the first read succeeds",
+      "source": "app/cbl/COUSR00C.cbl:292-306, 346-350"
+    },
+    {
+      "id": "BR-CU00-018",
+      "category": "Paging",
+      "type": "calculation",
+      "name": "Forward look-ahead for next page",
+      "condition": "10 rows filled and not EOF",
+      "action": "PAGE-NUM+1; one extra READNEXT: found -> NEXT-PAGE-FLG='Y' else 'N'",
+      "source": "app/cbl/COUSR00C.cbl:308-316"
+    },
+    {
+      "id": "BR-CU00-019",
+      "category": "Paging",
+      "type": "calculation",
+      "name": "Forward partial page",
+      "condition": "EOF before 10 rows",
+      "action": "NEXT-PAGE-FLG='N'; PAGE-NUM+1 only if at least one row was read (WS-IDX > 1)",
+      "source": "app/cbl/COUSR00C.cbl:317-323"
+    },
+    {
+      "id": "BR-CU00-020",
+      "category": "Paging",
+      "type": "rule",
+      "name": "Backward skip and reverse fill",
+      "condition": "PF7",
+      "action": "One READPREV discarded (current first key), rows filled from 10 down to 1 via READPREV",
+      "source": "app/cbl/COUSR00C.cbl:342-360"
+    },
+    {
+      "id": "BR-CU00-021",
+      "category": "Paging",
+      "type": "calculation",
+      "name": "Backward page number",
+      "condition": "After backward fill, look-ahead READPREV",
+      "action": "If more records before and PAGE-NUM>1: PAGE-NUM-1; else PAGE-NUM=1",
+      "source": "app/cbl/COUSR00C.cbl:362-372"
+    },
+    {
+      "id": "BR-CU00-022",
+      "category": "Paging",
+      "type": "rule",
+      "name": "Page boundary keys",
+      "condition": "Row 1 / row 10 populated",
+      "action": "Row 1 user id -> CDEMO-CU00-USRID-FIRST; row 10 user id -> CDEMO-CU00-USRID-LAST",
+      "source": "app/cbl/COUSR00C.cbl:386-438"
+    },
+    {
+      "id": "BR-CU00-023",
+      "category": "Display",
+      "type": "rule",
+      "name": "Columns shown",
+      "condition": "Each USRSEC record",
+      "action": "Show SEC-USR-ID, SEC-USR-FNAME, SEC-USR-LNAME, SEC-USR-TYPE; password never displayed",
+      "source": "app/cbl/COUSR00C.cbl:386-438"
+    },
+    {
+      "id": "BR-CU00-024",
+      "category": "Data",
+      "type": "rule",
+      "name": "Browse boundary - start not found",
+      "condition": "STARTBR RESP NOTFND",
+      "action": "EOF; message 'You are at the top of the page...'; SEND",
+      "source": "app/cbl/COUSR00C.cbl:600-606"
+    },
+    {
+      "id": "BR-CU00-025",
+      "category": "Data",
+      "type": "rule",
+      "name": "Browse boundary - end of file",
+      "condition": "READNEXT RESP ENDFILE",
+      "action": "EOF; message 'You have reached the bottom of the page...'; SEND",
+      "source": "app/cbl/COUSR00C.cbl:634-640"
+    },
+    {
+      "id": "BR-CU00-026",
+      "category": "Data",
+      "type": "rule",
+      "name": "Browse boundary - start of file",
+      "condition": "READPREV RESP ENDFILE",
+      "action": "EOF; message 'You have reached the top of the page...'; SEND",
+      "source": "app/cbl/COUSR00C.cbl:668-674"
+    },
+    {
+      "id": "BR-CU00-027",
+      "category": "Error",
+      "type": "rule",
+      "name": "File error",
+      "condition": "STARTBR/READNEXT/READPREV RESP other",
+      "action": "DISPLAY RESP/REAS; WS-ERR-FLG='Y'; message 'Unable to lookup User...'; SEND",
+      "source": "app/cbl/COUSR00C.cbl:607-613, 641-647, 675-681"
+    },
+    {
+      "id": "BR-CU00-028",
+      "category": "Display",
+      "type": "rule",
+      "name": "Header",
+      "condition": "Every SEND",
+      "action": "Titles from COTTL01Y, TRNNAME=CU00, PGMNAME=COUSR00C, date mm/dd/yy, time hh:mm:ss",
+      "source": "app/cbl/COUSR00C.cbl:562-581"
+    },
+    {
+      "id": "BR-CU00-029",
+      "category": "Navigation",
+      "type": "rule",
+      "name": "Default back target",
+      "condition": "CDEMO-TO-PROGRAM blank on RETURN-TO-PREV-SCREEN",
+      "action": "Use COSGN00C; set FROM-TRANID/FROM-PROGRAM; PGM-CONTEXT=0; XCTL",
+      "source": "app/cbl/COUSR00C.cbl:506-517"
+    }
+  ],
+  "quirks": [
+    {
+      "id": "Q-CU00-01",
+      "desc": "PF8 with blank CDEMO-CU00-USRID-LAST starts at HIGH-VALUES -> STARTBR NOTFND -> message reads 'You are at the top of the page...' although the user paged forward.",
+      "source": "app/cbl/COUSR00C.cbl:262-264, 600-606"
+    },
+    {
+      "id": "Q-CU00-02",
+      "desc": "Boundary/error paragraphs PERFORM SEND-USRLST-SCREEN and the caller sends again; one task can issue two SEND MAP commands (last one wins on the terminal).",
+      "source": "app/cbl/COUSR00C.cbl:600-613, 325-329"
+    },
+    {
+      "id": "Q-CU00-03",
+      "desc": "CDEMO-CU00-USRID-FIRST/LAST are set only when row 1/row 10 are populated; a partial page keeps the previous boundary key.",
+      "source": "app/cbl/COUSR00C.cbl:386-438"
+    },
+    {
+      "id": "Q-CU00-04",
+      "desc": "STARTBR has GTEQ commented out; CICS default positioning is GTEQ, so a search key that does not exist starts at the next higher key.",
+      "source": "app/cbl/COUSR00C.cbl:588-595"
+    },
+    {
+      "id": "Q-CU00-05",
+      "desc": "Key ordering follows EBCDIC collation (letters sort before digits); an ASCII/UTF-8 target orders digits first.",
+      "source": "app/jcl/DUSRSECJ.jcl KEYS(8,0)"
+    },
+    {
+      "id": "Q-CU00-06",
+      "desc": "RECEIVE MAP RESP/RESP2 captured but never checked (MAPFAIL tolerated).",
+      "source": "app/cbl/COUSR00C.cbl:549-557"
+    },
+    {
+      "id": "Q-CU00-07",
+      "desc": "No user-type (admin) authorization check in COUSR00C itself; access control relies on reaching CU00 via the admin menu.",
+      "source": "app/cbl/COUSR00C.cbl:98-144"
+    },
+    {
+      "id": "Q-CU00-08",
+      "desc": "Dead working storage: WS-USER-DATA table (USER-NAME X25), WS-REC-COUNT, WS-PAGE-NUM are never referenced.",
+      "source": "app/cbl/COUSR00C.cbl:52-64"
+    },
+    {
+      "id": "Q-CU00-09",
+      "desc": "Invalid selection message is set but the browse still runs; a later boundary message can overwrite it.",
+      "source": "app/cbl/COUSR00C.cbl:209-228"
+    }
+  ],
+  "messages": [
+    "Invalid key pressed. Please see below...",
+    "Invalid selection. Valid values are U and D",
+    "Unable to lookup User...",
+    "You are already at the bottom of the page...",
+    "You are already at the top of the page...",
+    "You are at the top of the page...",
+    "You have reached the bottom of the page...",
+    "You have reached the top of the page..."
+  ]
+}

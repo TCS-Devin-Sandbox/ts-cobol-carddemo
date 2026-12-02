@@ -1,0 +1,59 @@
+{
+  "workflows": [
+    {
+      "id": "WF-01",
+      "name": "Find and update a user",
+      "path": [
+        "CC00",
+        "CA00",
+        "CU00",
+        "CU02",
+        "CU00"
+      ],
+      "journeys": [
+        "UJ-02",
+        "UJ-04"
+      ]
+    },
+    {
+      "id": "WF-02",
+      "name": "Find and delete a user",
+      "path": [
+        "CC00",
+        "CA00",
+        "CU00",
+        "CU03",
+        "CU00"
+      ],
+      "journeys": [
+        "UJ-02",
+        "UJ-05"
+      ]
+    },
+    {
+      "id": "WF-03",
+      "name": "Browse users",
+      "path": [
+        "CA00",
+        "CU00",
+        "CU00(PF7/PF8)",
+        "CA00"
+      ],
+      "journeys": [
+        "UJ-01",
+        "UJ-03",
+        "UJ-06"
+      ]
+    },
+    {
+      "id": "WF-04",
+      "name": "Add a user",
+      "path": [
+        "CA00",
+        "CU01",
+        "CA00"
+      ],
+      "note": "not reachable from CU00"
+    }
+  ]
+}

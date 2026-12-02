@@ -1,0 +1,9 @@
+{
+  "workload": "CU00/COUSR00C/COUSR00",
+  "current_stage": "Discovery Review Gate",
+  "last_approved_stage": null,
+  "completed_stages": ["02-environment-setup-skill-cics", "02-legacy-discovery-agent", "02-transaction-grouping"],
+  "status": "AWAITING_APPROVAL",
+  "expected_decision": ["APPROVED_DISCOVERY", "REJECTED_DISCOVERY"],
+  "timestamp": "2026-12-02T12:19:00+05:30"
+}
