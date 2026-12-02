@@ -34,4 +34,4 @@ Stages under review: 02-environment-setup-skill-cics (completed), 02-legacy-disc
 
 ## Decision
 
-Reply with **APPROVED_DISCOVERY** or **REJECTED_DISCOVERY** (with reasons). Requirements (02-requirement-specification-agent) will not start until approval.
+**APPROVED_DISCOVERY** by aruna.vs (2026-12-02T12:23:54+05:30). Approved artifacts are frozen.

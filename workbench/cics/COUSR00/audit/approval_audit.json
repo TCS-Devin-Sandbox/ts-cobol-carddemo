@@ -1,9 +1,37 @@
 {
   "workload": "CU00/COUSR00C/COUSR00",
   "events": [
-    {"timestamp": "2026-12-02T12:19:00+05:30", "stage": "02-environment-setup-skill-cics", "event": "COMPLETED", "actor": "Devin"},
-    {"timestamp": "2026-12-02T12:19:00+05:30", "stage": "02-legacy-discovery-agent", "event": "COMPLETED", "actor": "Devin"},
-    {"timestamp": "2026-12-02T12:19:00+05:30", "stage": "02-transaction-grouping", "event": "COMPLETED", "actor": "Devin"},
-    {"timestamp": "2026-12-02T12:19:00+05:30", "stage": "Discovery Review Gate", "event": "PENDING_APPROVAL", "actor": "aruna.vs", "report": "approvals/discovery_review_report.md"}
+    {
+      "timestamp": "2026-12-02T12:19:00+05:30",
+      "stage": "02-environment-setup-skill-cics",
+      "event": "COMPLETED",
+      "actor": "Devin"
+    },
+    {
+      "timestamp": "2026-12-02T12:19:00+05:30",
+      "stage": "02-legacy-discovery-agent",
+      "event": "COMPLETED",
+      "actor": "Devin"
+    },
+    {
+      "timestamp": "2026-12-02T12:19:00+05:30",
+      "stage": "02-transaction-grouping",
+      "event": "COMPLETED",
+      "actor": "Devin"
+    },
+    {
+      "timestamp": "2026-12-02T12:19:00+05:30",
+      "stage": "Discovery Review Gate",
+      "event": "PENDING_APPROVAL",
+      "actor": "aruna.vs",
+      "report": "approvals/discovery_review_report.md"
+    },
+    {
+      "timestamp": "2026-12-02T12:23:54+05:30",
+      "stage": "Discovery Review Gate",
+      "event": "APPROVED_DISCOVERY",
+      "actor": "aruna.vs",
+      "message_id": "event-01a23587e22b790cad2e053f90c55546"
+    }
   ]
 }
