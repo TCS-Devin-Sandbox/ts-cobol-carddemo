@@ -1,0 +1,37 @@
+== rollback (clean)
+psql:rollback_scripts.sql:2: ERROR:  relation "migration_status" does not exist
+LINE 1: DELETE FROM migration_status WHERE load_id = 'USRSEC-SEED';
+                    ^
+== schema
+ok
+== load
+psql:migration_scripts.sql:2: NOTICE:  extension "pgcrypto" already exists, skipping
+ok
+== rerun load (idempotent)
+psql:migration_scripts.sql:2: NOTICE:  extension "pgcrypto" already exists, skipping
+ok
+10|5|t
+USRSEC-SEED|DONE|10|USER0005
+== page1 ENTER blank
+ADMIN001,ADMIN002,ADMIN003,ADMIN004,ADMIN005,USER0001,USER0002,USER0003,USER0004,USER0005
+== search USER0003
+USER0003,USER0004,USER0005
+== PF8 after ADMIN005
+USER0001,USER0002,USER0003,USER0004,USER0005
+== PF7 before USER0001
+ADMIN001,ADMIN002,ADMIN003,ADMIN004,ADMIN005
+== search beyond last
+0
+== plan
+Limit  (cost=0.14..10.64 rows=11 width=36)
+  ->  Index Only Scan using user_security_pkey on user_security  (cost=0.14..44.97 rows=47 width=36)
+        Index Cond: (user_id > 'ADMIN005'::bpchar)
+== diff vs repo V3
+columns identical
+== rollback after load
+ok
+0
+== rollback on clean db (idempotent)
+ok
+== re-provision
+10
