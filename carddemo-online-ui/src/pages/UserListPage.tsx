@@ -38,6 +38,7 @@ export function UserListPage() {
     try {
       const result = await userAdmin.list(start, cursor);
       setInfo(result.message);
+      if (result.message) setError(null);
       if (cursor && !result.rows.length) {
         if (cursor.after) setPage(p => p && { ...p, hasNext: false });
         return;
