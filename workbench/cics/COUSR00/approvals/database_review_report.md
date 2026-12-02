@@ -21,4 +21,4 @@ logical_data_model.json, physical_data_model.json, database_schema.sql, migratio
 
 ## Decision
 
-Reply with **APPROVED_DATABASE** or **REJECTED_DATABASE** (with reasons). Target Build will not start until approval.
+**APPROVED_DATABASE** by aruna.vs ("approve", 2026-12-02T12:35:39+05:30). Approved artifacts are frozen.

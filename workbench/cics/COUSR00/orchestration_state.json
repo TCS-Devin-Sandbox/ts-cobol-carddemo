@@ -1,7 +1,7 @@
 {
   "workload": "CU00/COUSR00C/COUSR00",
-  "current_stage": "Database Review Gate",
-  "last_approved_stage": "Requirements Review Gate",
+  "current_stage": "02-target-build",
+  "last_approved_stage": "Database Review Gate",
   "completed_stages": [
     "02-environment-setup-skill-cics",
     "02-legacy-discovery-agent",
@@ -9,10 +9,6 @@
     "02-requirement-specification-agent",
     "02-database-provisioning"
   ],
-  "status": "AWAITING_APPROVAL",
-  "expected_decision": [
-    "APPROVED_DATABASE",
-    "REJECTED_DATABASE"
-  ],
-  "timestamp": "2026-12-02T12:33:27+05:30"
+  "status": "APPROVED",
+  "timestamp": "2026-12-02T12:35:39+05:30"
 }
