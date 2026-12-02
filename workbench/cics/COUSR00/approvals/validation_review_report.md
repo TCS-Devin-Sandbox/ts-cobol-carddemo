@@ -23,4 +23,4 @@ Open: VD-03 (medium) volume/concurrency; VD-02/04/05 (low).
 
 ## Decision
 
-Reply with **APPROVED_VALIDATION** or **REJECTED_VALIDATION** (with reasons). Final workbench assembly runs after approval.
+**APPROVED_VALIDATION** by aruna.vs ("approve", 2026-12-02T13:56:48+05:30). Approved artifacts are frozen.
