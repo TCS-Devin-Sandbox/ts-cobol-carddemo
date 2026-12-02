@@ -26,10 +26,10 @@ def admin_token():
 
 @pytest.fixture(scope="session", autouse=True)
 def test_users(admin_token):
-    for uid in IDS:
-        call("POST", "/api/admin/users", admin_token, {"userId": uid, "firstName": "Test", "lastName": uid, "password": "PASSWORD", "userType": "U"})
+    created = [uid for uid in IDS if call("POST", "/api/admin/users", admin_token,
+               {"userId": uid, "firstName": "Test", "lastName": uid, "password": "PASSWORD", "userType": "U"})[0] < 300]
     yield
-    for uid in IDS:
+    for uid in created:
         call("DELETE", f"/api/admin/users/record?userId={uid}", admin_token)
 
 @pytest.fixture
