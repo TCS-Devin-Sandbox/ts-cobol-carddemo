@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "filename": "BusinessR4_Job_business_rules.csv",
+      "category": "business",
+      "description": "Business / operational rules extracted per batch job (JCL): rule id, name, type (e.g. DATA_REBUILD), the JCL evidence and the source location (path:line + step).",
+      "grain": "one row per rule_id",
+      "key_columns": [
+        "rule_id"
+      ],
+      "column_notes": {
+        "rule_type": "Rule category, e.g. DATA_REBUILD",
+        "evidence": "JCL / control-card text the rule was derived from",
+        "reference_location": "Source path:line and JCL step"
+      },
+      "reviewed": true
+    },
+    {
+      "filename": "Master_KPI_Dashboard_Values.csv",
+      "category": "dashboard",
+      "description": "Master KPI dashboard: one row per KPI with its value, layer (e.g. L1_EXECUTIVE_SUMMARY), domain/subdomain, unit, grain, status and lineage back to the source report file and column.",
+      "grain": "one row per KPI_ID",
+      "key_columns": [
+        "KPI_ID"
+      ],
+      "column_notes": {
+        "KPI_Value": "KPI value as text; cast per KPI_Value_Type",
+        "KPI_Source_File": "Report CSV the KPI is computed from",
+        "KPI_Layer": "Dashboard layer, e.g. L1_EXECUTIVE_SUMMARY"
+      },
+      "reviewed": true
+    },
+    {
+      "filename": "ProgramR2_program_summary.csv",
+      "category": "program",
+      "description": "Extended program summary (one row per program): language, complexity rating, cyclomatic complexity, copybook/file/DB2/IMS/IDMS counts and flags, interface counts, checkpoint/restart and business-rule counts. Wider variant of ProgramR1_program_summary.",
+      "grain": "one row per Program_Name",
+      "key_columns": [
+        "Program_Name"
+      ],
+      "column_notes": {
+        "complexity_rating": "Overall complexity band",
+        "cyclomatic_complexity": "McCabe complexity of the program",
+        "business_rule_count": "Number of business rules extracted for the program"
+      },
+      "reviewed": true
+    }
+  ]
+}

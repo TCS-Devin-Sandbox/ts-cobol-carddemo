@@ -1,6 +1,6 @@
 {
-  "loaded_utc": "2026-11-30T06:58:47Z",
-  "input_hash": "c7fd48a68c31cc7a3f0416faf2ab1f6e69ad6af292b5dc4a6e5a4384ca206bc4",
+  "loaded_utc": "2026-12-03T11:33:28Z",
+  "input_hash": "a841d84fe2d83b785dbf517d98dea8c56d6ab738cc2307a7d1952592563b9b17",
   "csv_count": 72,
   "tables_loaded": 72,
   "catalog_files_missing": [],
@@ -81,10 +81,8 @@
       "missing_columns": [],
       "extra_columns": [],
       "sha256": "80bb2b0a9060727a929542b94e068d29eab4100c1de97763ca4a2d7e58406a8b",
-      "status": "warn",
-      "issues": [
-        "not in schema catalog"
-      ]
+      "status": "ok",
+      "issues": []
     },
     {
       "file": "DatabaseR1_Job_program_db2.csv",
@@ -359,10 +357,8 @@
       "missing_columns": [],
       "extra_columns": [],
       "sha256": "a1b80e2578e64ced2545b248a4feb390cb906f2c0d4c99052d0c3dc19b43f843",
-      "status": "warn",
-      "issues": [
-        "not in schema catalog"
-      ]
+      "status": "ok",
+      "issues": []
     },
     {
       "file": "Online ResourcesR1_Program_transaction_dependencies.csv",
@@ -457,10 +453,8 @@
       "missing_columns": [],
       "extra_columns": [],
       "sha256": "1940cff23e2e2baf45bae91af987312f6beb2165f55eb47d2dcd77ca2c6bba13",
-      "status": "warn",
-      "issues": [
-        "not in schema catalog"
-      ]
+      "status": "ok",
+      "issues": []
     },
     {
       "file": "ProgramR3_Program_copybook_dependencies.csv",

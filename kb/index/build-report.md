@@ -1,7 +1,7 @@
 # Knowledge base build report - CARDDEMO
 
 Customer TCS / Portfolio CardDemo / App CARDDEMO  
-Built 2026-11-30T06:58:50Z (kb 1.0.0)
+Built 2026-12-03T11:33:32Z (kb 1.2.0)
 
 ## Reports
 
@@ -11,9 +11,6 @@ Built 2026-11-30T06:58:50Z (kb 1.0.0)
 |---|---|---|
 | BusinessR1_Job_business_context.csv | warn | 1 column(s) not in catalog |
 | BusinessR2_Program_business_context.csv | warn | 1 column(s) not in catalog |
-| BusinessR4_Job_business_rules.csv | warn | not in schema catalog |
-| Master_KPI_Dashboard_Values.csv | warn | not in schema catalog |
-| ProgramR2_program_summary.csv | warn | not in schema catalog |
 | SeedFilesR16_All_Dataset_Inventory.csv | warn | 1 column(s) not in catalog |
 | SeedFilesR1_Potential_SeedFiles.csv | warn | 3 catalog column(s) missing |
 | UtilitiesrR1_Job_program_utility.csv | warn | 1 catalog column(s) missing |
@@ -29,7 +26,7 @@ Built 2026-11-30T06:58:50Z (kb 1.0.0)
 
 ## Source index
 
-245 files, 1046 references, roots ['app'], commit `282e30c9c20f0608ff4d7f6132a683afe431c233`.
+245 files, 1062 references, roots ['app'], commit `85843048845f2da9c169a91084557dab494404bc`.
 
 | Type | Files |
 |---|---|
@@ -52,6 +49,11 @@ Built 2026-11-30T06:58:50Z (kb 1.0.0)
 | PROC | 2 |
 | PSB | 4 |
 | SCHEDULER | 2 |
+
+Dynamic CALL/LINK/XCTL sites: 33 ({'single_candidate': 7, 'multiple_candidates': 25, 'unresolved': 1}). Scheduler: 45 job definitions, 40 dependencies. JCL symbol assignments: 9.
+
+Unresolved dynamic targets:
+- CBTRNDYN app/app-transaction-type-db2/cbl/CBTRNDYN.cbl:62 WS-PGM-NAME: assigned from PARM-VALUE at app/app-transaction-type-db2/cbl/CBTRNDYN.cbl:60
 
 ## Cross-check
 

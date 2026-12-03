@@ -1,6 +1,6 @@
 {
-  "kb_version": "1.0.0",
-  "built_utc": "2026-11-30T06:58:50Z",
+  "kb_version": "1.2.0",
+  "built_utc": "2026-12-03T11:33:32Z",
   "app": {
     "customer": "TCS",
     "portfolio": "CardDemo",
@@ -12,14 +12,11 @@
     "warnings": [
       "BusinessR1_Job_business_context.csv: 1 column(s) not in catalog",
       "BusinessR2_Program_business_context.csv: 1 column(s) not in catalog",
-      "BusinessR4_Job_business_rules.csv: not in schema catalog",
-      "Master_KPI_Dashboard_Values.csv: not in schema catalog",
-      "ProgramR2_program_summary.csv: not in schema catalog",
       "SeedFilesR16_All_Dataset_Inventory.csv: 1 column(s) not in catalog",
       "SeedFilesR1_Potential_SeedFiles.csv: 3 catalog column(s) missing",
       "UtilitiesrR1_Job_program_utility.csv: 1 catalog column(s) missing"
     ],
-    "loaded_utc": "2026-11-30T06:58:47Z"
+    "loaded_utc": "2026-12-03T11:33:28Z"
   },
   "brds": {
     "count": 65,
@@ -28,17 +25,17 @@
       "PROGRAM": 29
     },
     "sections": 687,
-    "loaded_utc": "2026-11-30T06:58:47Z"
+    "loaded_utc": "2026-12-03T11:33:29Z"
   },
   "source": {
     "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
-    "commit": "282e30c9c20f0608ff4d7f6132a683afe431c233",
+    "commit": "85843048845f2da9c169a91084557dab494404bc",
     "dirty": false,
     "roots": [
       "app"
     ],
     "file_count": 245,
-    "ref_count": 1046,
+    "ref_count": 1062,
     "files_by_type": {
       "ASM": 2,
       "BMS": 21,
@@ -60,7 +57,51 @@
       "PSB": 4,
       "SCHEDULER": 2
     },
-    "indexed_utc": "2026-11-30T06:58:49Z"
+    "indexed_utc": "2026-12-03T11:33:31Z",
+    "sources": [
+      {
+        "name": "main",
+        "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
+        "commit": "85843048845f2da9c169a91084557dab494404bc",
+        "dirty": false,
+        "roots": [
+          "app"
+        ],
+        "ref": null,
+        "file_count": 245
+      }
+    ],
+    "refs_by_kind": {
+      "CALL": 64,
+      "CALL_DYNAMIC": 2,
+      "CICS_FILE": 58,
+      "CICS_LINK_DYNAMIC": 1,
+      "CICS_MAPSET": 47,
+      "CICS_TRANSID": 24,
+      "CICS_XCTL": 2,
+      "CICS_XCTL_DYNAMIC": 30,
+      "COPY": 347,
+      "DSN": 235,
+      "EXEC_PGM": 121,
+      "EXEC_PROC": 4,
+      "FILE_ASSIGN": 57,
+      "PROC_DSN": 12,
+      "SQL_INCLUDE": 12,
+      "SQL_TABLE": 15,
+      "TRAN_PROGRAM": 25,
+      "USES_DBD": 6
+    },
+    "dynamic_sites": 33,
+    "dynamic_resolution": {
+      "single_candidate": 7,
+      "multiple_candidates": 25,
+      "unresolved": 1
+    },
+    "scheduler": {
+      "jobs": 45,
+      "edges": 40
+    },
+    "jcl_symbols": 9
   },
   "crosscheck": {
     "program_table": "ProgramR1_program_summary",
@@ -120,5 +161,5 @@
       "brd_not_in_reports": []
     }
   },
-  "fingerprint": "7fac967c93b921ca3d263260e47acace3ed1fa73fc31e601078001ebad6b2464"
+  "fingerprint": "13e58da81abf10319458ea802d8af5ee454950afc34fa14312d62ea3a6d5ba94"
 }

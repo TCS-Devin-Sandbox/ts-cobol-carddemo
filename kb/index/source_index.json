@@ -1,14 +1,27 @@
 {
-  "indexed_utc": "2026-11-30T06:58:49Z",
-  "input_hash": "280d764306331b6177db74d988a540a9699d0fd8cf6d847b5c2d3e66bc85f453",
+  "indexed_utc": "2026-12-03T11:33:31Z",
+  "input_hash": "b461a6bad26429a4940f3775849aa511679792f50c2cd41010aa09d6273f1d73",
   "roots": [
     "app"
   ],
   "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
-  "commit": "282e30c9c20f0608ff4d7f6132a683afe431c233",
+  "commit": "85843048845f2da9c169a91084557dab494404bc",
   "dirty": false,
+  "sources": [
+    {
+      "name": "main",
+      "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
+      "commit": "85843048845f2da9c169a91084557dab494404bc",
+      "dirty": false,
+      "roots": [
+        "app"
+      ],
+      "ref": null,
+      "file_count": 245
+    }
+  ],
   "file_count": 245,
-  "ref_count": 1046,
+  "ref_count": 1062,
   "files_by_type": {
     "ASM": 2,
     "BMS": 21,
@@ -32,21 +45,33 @@
   },
   "refs_by_kind": {
     "CALL": 64,
-    "CALL_DYNAMIC": 8,
+    "CALL_DYNAMIC": 2,
     "CICS_FILE": 58,
     "CICS_LINK_DYNAMIC": 1,
     "CICS_MAPSET": 47,
     "CICS_TRANSID": 24,
     "CICS_XCTL": 2,
-    "CICS_XCTL_DYNAMIC": 27,
-    "COPY": 340,
+    "CICS_XCTL_DYNAMIC": 30,
+    "COPY": 347,
     "DSN": 235,
     "EXEC_PGM": 121,
     "EXEC_PROC": 4,
     "FILE_ASSIGN": 57,
+    "PROC_DSN": 12,
     "SQL_INCLUDE": 12,
     "SQL_TABLE": 15,
     "TRAN_PROGRAM": 25,
     "USES_DBD": 6
-  }
+  },
+  "dynamic_sites": 33,
+  "dynamic_resolution": {
+    "single_candidate": 7,
+    "multiple_candidates": 25,
+    "unresolved": 1
+  },
+  "scheduler": {
+    "jobs": 45,
+    "edges": 40
+  },
+  "jcl_symbols": 9
 }
