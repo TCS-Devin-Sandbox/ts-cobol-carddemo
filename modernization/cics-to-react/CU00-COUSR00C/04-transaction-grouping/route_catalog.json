@@ -1,0 +1,28 @@
+{
+  "routes": [
+    {
+      "path": "/admin/users",
+      "transaction": "CU00",
+      "page": "UserListPage",
+      "guard": "RequireAdmin"
+    },
+    {
+      "path": "/admin/users/new",
+      "transaction": "CU01",
+      "page": "UserCreatePage",
+      "guard": "RequireAdmin"
+    },
+    {
+      "path": "/admin/users/edit/:userId",
+      "transaction": "CU02",
+      "page": "UserEditPage",
+      "guard": "RequireAdmin"
+    },
+    {
+      "path": "/admin/users/delete/:userId",
+      "transaction": "CU03",
+      "page": "UserDeletePage",
+      "guard": "RequireAdmin"
+    }
+  ]
+}

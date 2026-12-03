@@ -1,0 +1,15 @@
+{
+  "screens": [
+    {
+      "mapset": "COUSR00",
+      "map": "COUSR0A",
+      "title": "List Users",
+      "transaction": "CU00",
+      "program": "COUSR00C",
+      "react_page": "UserListPage",
+      "route": "/admin/users",
+      "layout": "header / search / table (10 rows) / instructions / message / function-key bar",
+      "instructions": "Type 'U' to Update or 'D' to Delete a User from the list"
+    }
+  ]
+}

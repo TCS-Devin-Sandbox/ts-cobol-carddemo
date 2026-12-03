@@ -1,0 +1,9 @@
+{
+  "program": "COUSR00C",
+  "schemas": [],
+  "tables": [],
+  "views": [],
+  "indexes": [],
+  "constraints": [],
+  "note": "COUSR00C contains no EXEC SQL statements."
+}

@@ -1,0 +1,28 @@
+{
+  "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+  "jobs": [
+    {
+      "job": "DUSRSECJ",
+      "steps": [
+        "PREDEL IEFBR14",
+        "STEP01 IEBGENER (in-stream seed -> USRSEC.PS)",
+        "STEP02 IDCAMS DEFINE KSDS",
+        "STEP03 IDCAMS REPRO PS -> KSDS"
+      ],
+      "relation": "Batch-to-Online: creates and loads the file CU00 browses"
+    },
+    {
+      "job": "CLOSEFIL",
+      "relation": "CEMT SET FIL(USRSEC) CLO before batch maintenance"
+    },
+    {
+      "job": "OPENFIL",
+      "relation": "CEMT SET FIL(USRSEC) OPE after batch maintenance"
+    },
+    {
+      "job": "ESDSRRDS",
+      "relation": "Builds USRSEC ESDS/RRDS variants from USRSEC.PS (not used by CU00)"
+    }
+  ],
+  "online_to_batch": []
+}

@@ -1,0 +1,70 @@
+{
+  "program": "COUSR00C",
+  "variables": [
+    {
+      "name": "WS-PGMNAME",
+      "type": "PIC X(08)",
+      "initial_value": "'COUSR00C'"
+    },
+    {
+      "name": "WS-TRANID",
+      "type": "PIC X(04)",
+      "initial_value": "'CU00'"
+    },
+    {
+      "name": "WS-MESSAGE",
+      "type": "PIC X(80)",
+      "initial_value": "SPACES"
+    },
+    {
+      "name": "WS-USRSEC-FILE",
+      "type": "PIC X(08)",
+      "initial_value": "'USRSEC  '"
+    },
+    {
+      "name": "WS-ERR-FLG",
+      "type": "PIC X(01)",
+      "initial_value": "'N' (88 ERR-FLG-ON 'Y', ERR-FLG-OFF 'N')"
+    },
+    {
+      "name": "WS-USER-SEC-EOF",
+      "type": "PIC X(01)",
+      "initial_value": "'N' (88 USER-SEC-EOF 'Y', USER-SEC-NOT-EOF 'N')"
+    },
+    {
+      "name": "WS-SEND-ERASE-FLG",
+      "type": "PIC X(01)",
+      "initial_value": "'Y' (88 SEND-ERASE-YES 'Y', SEND-ERASE-NO 'N')"
+    },
+    {
+      "name": "WS-RESP-CD",
+      "type": "PIC S9(09) COMP",
+      "initial_value": "ZEROS"
+    },
+    {
+      "name": "WS-REAS-CD",
+      "type": "PIC S9(09) COMP",
+      "initial_value": "ZEROS"
+    },
+    {
+      "name": "WS-REC-COUNT",
+      "type": "PIC S9(04) COMP",
+      "initial_value": "ZEROS (unused)"
+    },
+    {
+      "name": "WS-IDX",
+      "type": "PIC S9(04) COMP",
+      "initial_value": "ZEROS"
+    },
+    {
+      "name": "WS-PAGE-NUM",
+      "type": "PIC S9(04) COMP",
+      "initial_value": "ZEROS (unused)"
+    },
+    {
+      "name": "WS-USER-DATA.USER-REC OCCURS 10",
+      "type": "group (SEL X1, ID X8, NAME X25, TYPE X8)",
+      "initial_value": "unused - screen rows populated directly from SEC-USER-DATA"
+    }
+  ]
+}

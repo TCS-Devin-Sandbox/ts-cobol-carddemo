@@ -1,0 +1,31 @@
+{
+  "screen": "COUSR0A",
+  "navigation": [
+    {
+      "key": "ENTER",
+      "action": "Search from User ID / process U or D selection",
+      "target": "COUSR0A | COUSR02C | COUSR03C"
+    },
+    {
+      "key": "PF3",
+      "action": "Back",
+      "target": "COADM01C (admin menu)"
+    },
+    {
+      "key": "PF7",
+      "action": "Page backward",
+      "target": "COUSR0A"
+    },
+    {
+      "key": "PF8",
+      "action": "Page forward",
+      "target": "COUSR0A"
+    },
+    {
+      "key": "OTHER",
+      "action": "Error 'Invalid key pressed. Please see below...'",
+      "target": "COUSR0A"
+    }
+  ],
+  "diagram": "COADM01C (CA00)\n \u251c\u2500\u2500 option 1 -> COUSR0A (CU00)\nCOUSR0A\n \u251c\u2500\u2500 ENTER+U -> COUSR02C (CU02)\n \u251c\u2500\u2500 ENTER+D -> COUSR03C (CU03)\n \u251c\u2500\u2500 PF3 -> COADM01C\n \u251c\u2500\u2500 PF7 -> COUSR0A (prev page)\n \u2514\u2500\u2500 PF8 -> COUSR0A (next page)"
+}

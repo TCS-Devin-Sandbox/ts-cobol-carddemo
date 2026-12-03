@@ -1,0 +1,254 @@
+{
+  "program": "COUSR00C",
+  "transaction": "CU00",
+  "business_rules": [
+    {
+      "rule_id": "CU00-BR-01",
+      "name": "Session required",
+      "category": "WORKFLOW",
+      "description": "A request without a COMMAREA (EIBCALEN = 0) is not served; control returns to sign-on (COSGN00C).",
+      "source_reference": "app/cbl/COUSR00C.cbl:110",
+      "source_snippet": "     IF EIBCALEN = 0\n         MOVE 'COSGN00C' TO CDEMO-TO-PROGRAM\n         PERFORM RETURN-TO-PREV-SCREEN",
+      "acceptance_criteria": "Given no authenticated session, when /admin/users is opened, then the user is redirected to sign-on."
+    },
+    {
+      "rule_id": "CU00-BR-02",
+      "name": "Initial display lists from the start",
+      "category": "WORKFLOW",
+      "description": "On first entry (CDEMO-PGM-CONTEXT = 0) the program marks re-entry, clears the map and performs PROCESS-ENTER-KEY with a blank search, i.e. lists the first page of users from the lowest key.",
+      "source_reference": "app/cbl/COUSR00C.cbl:115",
+      "source_snippet": "         IF NOT CDEMO-PGM-REENTER\n             SET CDEMO-PGM-REENTER    TO TRUE\n             MOVE LOW-VALUES          TO COUSR0AO\n             PERFORM PROCESS-ENTER-KEY\n             PERFORM SEND-USRLST-SCREEN",
+      "acceptance_criteria": "Given an admin opens User List, then page 1 shows up to 10 users in ascending User ID order."
+    },
+    {
+      "rule_id": "CU00-BR-03",
+      "name": "Page size is ten",
+      "category": "CALCULATION",
+      "description": "Each page shows at most 10 users (WS-IDX 1..10).",
+      "source_reference": "app/cbl/COUSR00C.cbl:300",
+      "source_snippet": "         PERFORM UNTIL WS-IDX >= 11 OR USER-SEC-EOF OR ERR-FLG-ON",
+      "acceptance_criteria": "Given more than 10 users exist, then only 10 rows are shown per page."
+    },
+    {
+      "rule_id": "CU00-BR-04",
+      "name": "Search start key",
+      "category": "VALIDATION",
+      "description": "If Search User ID is blank the browse starts at LOW-VALUES (first record); otherwise it starts at the first user ID >= the entered value (STARTBR default GTEQ).",
+      "source_reference": "app/cbl/COUSR00C.cbl:218",
+      "source_snippet": "     IF USRIDINI OF COUSR0AI = SPACES OR LOW-VALUES\n         MOVE LOW-VALUES TO SEC-USR-ID\n     ELSE\n         MOVE USRIDINI  OF COUSR0AI TO SEC-USR-ID\n     END-IF",
+      "acceptance_criteria": "Given search 'USER' then the first row is the first user whose ID >= 'USER'."
+    },
+    {
+      "rule_id": "CU00-BR-05",
+      "name": "First selection wins",
+      "category": "VALIDATION",
+      "description": "Only the first non-blank selection field in screen order (row 1..10) is processed; others are ignored.",
+      "source_reference": "app/cbl/COUSR00C.cbl:151",
+      "source_snippet": "     EVALUATE TRUE\n         WHEN SEL0001I OF COUSR0AI NOT = SPACES AND LOW-VALUES\n             MOVE SEL0001I OF COUSR0AI TO CDEMO-CU00-USR-SEL-FLG\n             MOVE USRID01I OF COUSR0AI TO CDEMO-CU00-USR-SELECTED",
+      "acceptance_criteria": "Given rows 2 and 5 both have selections, then only row 2's selection is acted on."
+    },
+    {
+      "rule_id": "CU00-BR-06",
+      "name": "Selection U opens update",
+      "category": "WORKFLOW",
+      "description": "Selection 'U' or 'u' transfers to User Update (COUSR02C) with the selected user ID in CDEMO-CU00-USR-SELECTED.",
+      "source_reference": "app/cbl/COUSR00C.cbl:190",
+      "source_snippet": "             WHEN 'U'\n             WHEN 'u'\n                  MOVE 'COUSR02C'   TO CDEMO-TO-PROGRAM",
+      "acceptance_criteria": "Given 'U' on a row, when Enter, then User Update opens for that user ID."
+    },
+    {
+      "rule_id": "CU00-BR-07",
+      "name": "Selection D opens delete",
+      "category": "WORKFLOW",
+      "description": "Selection 'D' or 'd' transfers to User Delete (COUSR03C) with the selected user ID.",
+      "source_reference": "app/cbl/COUSR00C.cbl:200",
+      "source_snippet": "             WHEN 'D'\n             WHEN 'd'\n                  MOVE 'COUSR03C'   TO CDEMO-TO-PROGRAM",
+      "acceptance_criteria": "Given 'd' on a row, when Enter, then User Delete opens for that user ID."
+    },
+    {
+      "rule_id": "CU00-BR-08",
+      "name": "Invalid selection value",
+      "category": "VALIDATION",
+      "description": "Any other selection value shows 'Invalid selection. Valid values are U and D'; the list is still refreshed.",
+      "source_reference": "app/cbl/COUSR00C.cbl:212",
+      "source_snippet": "                 'Invalid selection. Valid values are U and D' TO",
+      "acceptance_criteria": "Given 'X' on a row, when Enter, then the message 'Invalid selection. Valid values are U and D' is shown."
+    },
+    {
+      "rule_id": "CU00-BR-09",
+      "name": "PF7 at first page",
+      "category": "VALIDATION",
+      "description": "PF7 when page number <= 1 shows 'You are already at the top of the page...' without re-reading.",
+      "source_reference": "app/cbl/COUSR00C.cbl:251",
+      "source_snippet": "         MOVE 'You are already at the top of the page...' TO",
+      "acceptance_criteria": "Given page 1, when Previous, then message 'You are already at the top of the page...' and rows unchanged."
+    },
+    {
+      "rule_id": "CU00-BR-10",
+      "name": "PF8 at last page",
+      "category": "VALIDATION",
+      "description": "PF8 when NEXT-PAGE-FLG = 'N' shows 'You are already at the bottom of the page...'.",
+      "source_reference": "app/cbl/COUSR00C.cbl:273",
+      "source_snippet": "         MOVE 'You are already at the bottom of the page...' TO",
+      "acceptance_criteria": "Given the last page, when Next, then message 'You are already at the bottom of the page...' and rows unchanged."
+    },
+    {
+      "rule_id": "CU00-BR-11",
+      "name": "Next-page detection",
+      "category": "CALCULATION",
+      "description": "After filling 10 rows one extra READNEXT decides if a next page exists; page number increments only when rows were read.",
+      "source_reference": "app/cbl/COUSR00C.cbl:309",
+      "source_snippet": "             COMPUTE CDEMO-CU00-PAGE-NUM =\n                     CDEMO-CU00-PAGE-NUM + 1\n             PERFORM READNEXT-USER-SEC-FILE\n             IF USER-SEC-NOT-EOF AND ERR-FLG-OFF\n                 SET NEXT-PAGE-YES TO TRUE\n             ELSE",
+      "acceptance_criteria": "Given exactly 10 users, then page 1 shows 10 rows and Next is not available."
+    },
+    {
+      "rule_id": "CU00-BR-12",
+      "name": "Bottom of file reached",
+      "category": "VALIDATION",
+      "description": "READNEXT ENDFILE sets EOF and shows 'You have reached the bottom of the page...'.",
+      "source_reference": "app/cbl/COUSR00C.cbl:637",
+      "source_snippet": "             MOVE 'You have reached the bottom of the page...' TO",
+      "acceptance_criteria": "Given the browse reaches the last user, then 'You have reached the bottom of the page...' is shown."
+    },
+    {
+      "rule_id": "CU00-BR-13",
+      "name": "Top of file reached",
+      "category": "VALIDATION",
+      "description": "READPREV ENDFILE shows 'You have reached the top of the page...'; STARTBR NOTFND shows 'You are at the top of the page...'.",
+      "source_reference": "app/cbl/COUSR00C.cbl:671",
+      "source_snippet": "             MOVE 'You have reached the top of the page...' TO",
+      "acceptance_criteria": "Given backward browsing passes the first user, then 'You have reached the top of the page...' is shown."
+    },
+    {
+      "rule_id": "CU00-BR-14",
+      "name": "File error",
+      "category": "VALIDATION",
+      "description": "Any other STARTBR/READNEXT/READPREV response sets the error flag and shows 'Unable to lookup User...'.",
+      "source_reference": "app/cbl/COUSR00C.cbl:610",
+      "source_snippet": "             MOVE 'Unable to lookup User...' TO",
+      "acceptance_criteria": "Given the user store is unavailable, then 'Unable to lookup User...' is shown."
+    },
+    {
+      "rule_id": "CU00-BR-15",
+      "name": "PF3 returns to admin menu",
+      "category": "WORKFLOW",
+      "description": "PF3 transfers back to the Admin Menu (COADM01C).",
+      "source_reference": "app/cbl/COUSR00C.cbl:125",
+      "source_snippet": "                 WHEN DFHPF3\n                     MOVE 'COADM01C' TO CDEMO-TO-PROGRAM\n                     PERFORM RETURN-TO-PREV-SCREEN",
+      "acceptance_criteria": "Given User List, when Back (F3), then the Admin Menu is displayed."
+    },
+    {
+      "rule_id": "CU00-BR-16",
+      "name": "Invalid key",
+      "category": "VALIDATION",
+      "description": "Any key other than ENTER/PF3/PF7/PF8 shows CCDA-MSG-INVALID-KEY 'Invalid key pressed. Please see below...'.",
+      "source_reference": "app/cbl/COUSR00C.cbl:135",
+      "source_snippet": "                     MOVE CCDA-MSG-INVALID-KEY      TO WS-MESSAGE",
+      "acceptance_criteria": "Given an unsupported key, then 'Invalid key pressed. Please see below...' is shown."
+    },
+    {
+      "rule_id": "CU00-BR-17",
+      "name": "Displayed columns",
+      "category": "WORKFLOW",
+      "description": "Each row shows User ID, First Name, Last Name and User Type; the password is never displayed.",
+      "source_reference": "app/cbl/COUSR00C.cbl:388",
+      "source_snippet": "             MOVE SEC-USR-ID    TO USRID01I OF COUSR0AI\n                                   CDEMO-CU00-USRID-FIRST\n             MOVE SEC-USR-FNAME TO FNAME01I OF COUSR0AI\n             MOVE SEC-USR-LNAME TO LNAME01I OF COUSR0AI",
+      "acceptance_criteria": "Given a listed user, then ID, first name, last name and type are shown and the password is not."
+    }
+  ],
+  "decision_table": [
+    {
+      "input": "EIBCALEN=0",
+      "action": "XCTL COSGN00C"
+    },
+    {
+      "input": "first entry",
+      "action": "list page 1 from start"
+    },
+    {
+      "input": "ENTER, selection U/u",
+      "action": "XCTL COUSR02C"
+    },
+    {
+      "input": "ENTER, selection D/d",
+      "action": "XCTL COUSR03C"
+    },
+    {
+      "input": "ENTER, selection other",
+      "action": "message + list from search key"
+    },
+    {
+      "input": "ENTER, no selection",
+      "action": "list from search key (blank = start)"
+    },
+    {
+      "input": "PF3",
+      "action": "XCTL COADM01C"
+    },
+    {
+      "input": "PF7, page > 1",
+      "action": "previous page"
+    },
+    {
+      "input": "PF7, page <= 1",
+      "action": "'You are already at the top of the page...'"
+    },
+    {
+      "input": "PF8, next page exists",
+      "action": "next page"
+    },
+    {
+      "input": "PF8, no next page",
+      "action": "'You are already at the bottom of the page...'"
+    },
+    {
+      "input": "other key",
+      "action": "'Invalid key pressed. Please see below...'"
+    }
+  ],
+  "business_entities": [
+    {
+      "entity": "User",
+      "source": "CSUSR01Y SEC-USER-DATA",
+      "attributes": [
+        "userId",
+        "firstName",
+        "lastName",
+        "userType"
+      ]
+    }
+  ],
+  "legacy_quirks": [
+    {
+      "id": "Q-01",
+      "description": "WS-USER-DATA (USER-REC OCCURS 10) is declared but never used.",
+      "source_reference": "app/cbl/COUSR00C.cbl:56"
+    },
+    {
+      "id": "Q-02",
+      "description": "COUSR00C does not check CDEMO-USER-TYPE; admin-only access is enforced only by the menu path.",
+      "source_reference": "app/cbl/COUSR00C.cbl:110"
+    },
+    {
+      "id": "Q-03",
+      "description": "On ENDFILE/NOTFND/error the screen is SENT inside the read paragraph and then again by the caller (double SEND in one task).",
+      "source_reference": "app/cbl/COUSR00C.cbl:640"
+    },
+    {
+      "id": "Q-04",
+      "description": "An invalid selection message is kept while the list is refreshed from the search key.",
+      "source_reference": "app/cbl/COUSR00C.cbl:212"
+    },
+    {
+      "id": "Q-05",
+      "description": "Browse order is the VSAM key order (EBCDIC collation: lowercase < uppercase < digits).",
+      "source_reference": "app/jcl/DUSRSECJ.jcl KEYS(8,0)"
+    }
+  ],
+  "traceability_summary": {
+    "total_rules": 17,
+    "validation": 9,
+    "calculation": 2,
+    "workflow": 6
+  }
+}

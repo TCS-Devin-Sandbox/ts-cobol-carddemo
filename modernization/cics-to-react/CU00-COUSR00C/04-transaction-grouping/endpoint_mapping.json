@@ -1,0 +1,24 @@
+{
+  "CU00": {
+    "endpoint": "GET /api/users",
+    "legacy_operations": {
+      "ENTER (no selection)": "GET /api/users?startId={USRIDIN}",
+      "PF8": "GET /api/users?after={lastKey}",
+      "PF7": "GET /api/users?before={firstKey}",
+      "first entry": "GET /api/users"
+    },
+    "response": {
+      "rows": "[{userId, firstName, lastName, userType}] (max 10)",
+      "firstKey": "CDEMO-CU00-USRID-FIRST",
+      "lastKey": "CDEMO-CU00-USRID-LAST",
+      "hasNext": "CDEMO-CU00-NEXT-PAGE-FLG",
+      "hasPrevious": "derived",
+      "message": "WS-MESSAGE (boundary messages)"
+    },
+    "errors": {
+      "500": "Unable to lookup User...",
+      "401": "redirect to sign-on (EIBCALEN=0)",
+      "403": "non-admin"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    "COADM01C",
+    "COUSR00C",
+    "COSGN00C",
+    "COUSR02C",
+    "COUSR03C"
+  ],
+  "edges": [
+    {
+      "from": "COADM01C",
+      "to": "COUSR00C",
+      "type": "XCTL",
+      "condition": "admin option 1",
+      "source_reference": "app/cpy/COADM02Y.cpy:26-29"
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COSGN00C",
+      "type": "XCTL",
+      "condition": "EIBCALEN = 0 or CDEMO-TO-PROGRAM blank",
+      "source_reference": "app/cbl/COUSR00C.cbl:111"
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COADM01C",
+      "type": "XCTL",
+      "condition": "PF3",
+      "source_reference": "app/cbl/COUSR00C.cbl:126"
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COUSR02C",
+      "type": "XCTL",
+      "condition": "ENTER with selection U/u",
+      "source_reference": "app/cbl/COUSR00C.cbl:192"
+    },
+    {
+      "from": "COUSR00C",
+      "to": "COUSR03C",
+      "type": "XCTL",
+      "condition": "ENTER with selection D/d",
+      "source_reference": "app/cbl/COUSR00C.cbl:202"
+    }
+  ]
+}

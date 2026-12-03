@@ -1,0 +1,23 @@
+{
+  "$ref": "../01-discovery/commarea_catalog.json",
+  "input_fields_read": [
+    "CDEMO-PGM-CONTEXT",
+    "CDEMO-CU00-USRID-FIRST",
+    "CDEMO-CU00-USRID-LAST",
+    "CDEMO-CU00-PAGE-NUM",
+    "CDEMO-CU00-NEXT-PAGE-FLG",
+    "CDEMO-TO-PROGRAM"
+  ],
+  "output_fields_written": [
+    "CDEMO-FROM-TRANID",
+    "CDEMO-FROM-PROGRAM",
+    "CDEMO-TO-PROGRAM",
+    "CDEMO-PGM-CONTEXT",
+    "CDEMO-CU00-USRID-FIRST",
+    "CDEMO-CU00-USRID-LAST",
+    "CDEMO-CU00-PAGE-NUM",
+    "CDEMO-CU00-NEXT-PAGE-FLG",
+    "CDEMO-CU00-USR-SEL-FLG",
+    "CDEMO-CU00-USR-SELECTED"
+  ]
+}

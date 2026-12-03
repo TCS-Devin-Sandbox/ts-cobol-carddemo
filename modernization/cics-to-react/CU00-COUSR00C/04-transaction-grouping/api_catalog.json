@@ -1,0 +1,42 @@
+{
+  "service": "user-admin-service (Node.js/Express)",
+  "base_path": "/api/users",
+  "auth": "JWT bearer, role ADMIN (user_type 'A')",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/users",
+      "transaction": "CU00",
+      "summary": "Browse a page of users",
+      "query": "startId, after, before, limit(=10)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/{userId}",
+      "transaction": "CU02/CU03",
+      "summary": "Read one user",
+      "query": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/users",
+      "transaction": "CU01",
+      "summary": "Create user",
+      "query": null
+    },
+    {
+      "method": "PUT",
+      "path": "/api/users/{userId}",
+      "transaction": "CU02",
+      "summary": "Update user",
+      "query": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/users/{userId}",
+      "transaction": "CU03",
+      "summary": "Delete user",
+      "query": null
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "keys": [
+    {
+      "legacy": "ENTER",
+      "modern": "Submit (Search button / Enter key)",
+      "behavior": "Act on first selection or search from User ID"
+    },
+    {
+      "legacy": "PF3",
+      "modern": "Back button (F3 hotkey)",
+      "behavior": "navigate('/admin')"
+    },
+    {
+      "legacy": "PF7",
+      "modern": "Previous Page button (F7 hotkey)",
+      "behavior": "GET /api/users?before=firstKey"
+    },
+    {
+      "legacy": "PF8",
+      "modern": "Next Page button (F8 hotkey)",
+      "behavior": "GET /api/users?after=lastKey"
+    },
+    {
+      "legacy": "OTHER AID",
+      "modern": "Ignored / 'Invalid key pressed. Please see below...'",
+      "behavior": "message only"
+    },
+    {
+      "legacy": "SEL=U",
+      "modern": "Update action",
+      "behavior": "navigate('/admin/users/edit/:userId')"
+    },
+    {
+      "legacy": "SEL=D",
+      "modern": "Delete action",
+      "behavior": "navigate('/admin/users/delete/:userId')"
+    }
+  ]
+}

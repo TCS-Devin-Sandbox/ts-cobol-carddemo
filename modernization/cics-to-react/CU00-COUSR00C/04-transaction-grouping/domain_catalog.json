@@ -1,0 +1,37 @@
+{
+  "domains": [
+    {
+      "domain": "UserSecurityAdministration",
+      "display_name": "User Administration",
+      "entities": [
+        "User"
+      ],
+      "datasets": [
+        "USRSEC"
+      ],
+      "transactions": [
+        "CU00",
+        "CU01",
+        "CU02",
+        "CU03"
+      ],
+      "programs": [
+        "COUSR00C",
+        "COUSR01C",
+        "COUSR02C",
+        "COUSR03C"
+      ],
+      "grouping_basis": [
+        "Shared data entity USRSEC (CSUSR01Y)",
+        "Shared admin-menu entry COADM01C options 1-4",
+        "CU00 XCTL to CU02/CU03 with selected user ID"
+      ],
+      "analysis_scope": {
+        "CU00": "full (this run)",
+        "CU01": "membership only",
+        "CU02": "membership only",
+        "CU03": "membership only"
+      }
+    }
+  ]
+}

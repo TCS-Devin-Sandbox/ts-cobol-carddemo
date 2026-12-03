@@ -1,0 +1,19 @@
+{
+  "routes": [
+    {
+      "path": "/admin/users",
+      "element": "<RequireAdmin><UserListPage/></RequireAdmin>",
+      "transaction": "CU00"
+    },
+    {
+      "path": "/admin/users/edit/:userId",
+      "element": "<RequireAdmin><UserEditPage/></RequireAdmin>",
+      "transaction": "CU02"
+    },
+    {
+      "path": "/admin/users/delete/:userId",
+      "element": "<RequireAdmin><UserDeletePage/></RequireAdmin>",
+      "transaction": "CU03"
+    }
+  ]
+}

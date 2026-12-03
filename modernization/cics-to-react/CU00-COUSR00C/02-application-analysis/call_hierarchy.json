@@ -1,0 +1,62 @@
+{
+  "root": "MAIN-PARA",
+  "perform_graph": {
+    "MAIN-PARA": [
+      "PROCESS-ENTER-KEY",
+      "PROCESS-PF7-KEY",
+      "PROCESS-PF8-KEY",
+      "RECEIVE-USRLST-SCREEN",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-USRLST-SCREEN"
+    ],
+    "PROCESS-ENTER-KEY": [
+      "PROCESS-PAGE-FORWARD"
+    ],
+    "PROCESS-PF7-KEY": [
+      "PROCESS-PAGE-BACKWARD",
+      "SEND-USRLST-SCREEN"
+    ],
+    "PROCESS-PF8-KEY": [
+      "PROCESS-PAGE-FORWARD",
+      "SEND-USRLST-SCREEN"
+    ],
+    "PROCESS-PAGE-FORWARD": [
+      "END-IF",
+      "ENDBR-USER-SEC-FILE",
+      "IF",
+      "INITIALIZE-USER-DATA",
+      "POPULATE-USER-DATA",
+      "READNEXT-USER-SEC-FILE",
+      "SEND-USRLST-SCREEN",
+      "STARTBR-USER-SEC-FILE"
+    ],
+    "PROCESS-PAGE-BACKWARD": [
+      "END-IF",
+      "ENDBR-USER-SEC-FILE",
+      "IF",
+      "INITIALIZE-USER-DATA",
+      "POPULATE-USER-DATA",
+      "READPREV-USER-SEC-FILE",
+      "SEND-USRLST-SCREEN",
+      "STARTBR-USER-SEC-FILE"
+    ],
+    "POPULATE-USER-DATA": [],
+    "INITIALIZE-USER-DATA": [],
+    "RETURN-TO-PREV-SCREEN": [],
+    "SEND-USRLST-SCREEN": [
+      "POPULATE-HEADER-INFO"
+    ],
+    "RECEIVE-USRLST-SCREEN": [],
+    "POPULATE-HEADER-INFO": [],
+    "STARTBR-USER-SEC-FILE": [
+      "SEND-USRLST-SCREEN"
+    ],
+    "READNEXT-USER-SEC-FILE": [
+      "SEND-USRLST-SCREEN"
+    ],
+    "READPREV-USER-SEC-FILE": [
+      "SEND-USRLST-SCREEN"
+    ],
+    "ENDBR-USER-SEC-FILE": []
+  }
+}

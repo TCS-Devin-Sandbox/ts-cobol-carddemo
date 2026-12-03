@@ -1,0 +1,66 @@
+{
+  "program": "COUSR00C",
+  "static_calls": [],
+  "dynamic_calls": [],
+  "cics_xctl": [
+    {
+      "target": "COSGN00C",
+      "resolved_from": "CDEMO-TO-PROGRAM literal MOVE",
+      "condition": "EIBCALEN = 0 or CDEMO-TO-PROGRAM blank",
+      "source_reference": "app/cbl/COUSR00C.cbl:111"
+    },
+    {
+      "target": "COADM01C",
+      "resolved_from": "CDEMO-TO-PROGRAM literal MOVE",
+      "condition": "PF3",
+      "source_reference": "app/cbl/COUSR00C.cbl:126"
+    },
+    {
+      "target": "COUSR02C",
+      "resolved_from": "CDEMO-TO-PROGRAM literal MOVE",
+      "condition": "ENTER with selection U/u",
+      "source_reference": "app/cbl/COUSR00C.cbl:192"
+    },
+    {
+      "target": "COUSR03C",
+      "resolved_from": "CDEMO-TO-PROGRAM literal MOVE",
+      "condition": "ENTER with selection D/d",
+      "source_reference": "app/cbl/COUSR00C.cbl:202"
+    }
+  ],
+  "cics_link": [],
+  "copy_statements": [
+    {
+      "copybook": "COCOM01Y",
+      "source_reference": "app/cbl/COUSR00C.cbl:66"
+    },
+    {
+      "copybook": "COUSR00",
+      "source_reference": "app/cbl/COUSR00C.cbl:76"
+    },
+    {
+      "copybook": "COTTL01Y",
+      "source_reference": "app/cbl/COUSR00C.cbl:78"
+    },
+    {
+      "copybook": "CSDAT01Y",
+      "source_reference": "app/cbl/COUSR00C.cbl:79"
+    },
+    {
+      "copybook": "CSMSG01Y",
+      "source_reference": "app/cbl/COUSR00C.cbl:80"
+    },
+    {
+      "copybook": "CSUSR01Y",
+      "source_reference": "app/cbl/COUSR00C.cbl:81"
+    },
+    {
+      "copybook": "DFHAID",
+      "source_reference": "app/cbl/COUSR00C.cbl:83"
+    },
+    {
+      "copybook": "DFHBMSCA",
+      "source_reference": "app/cbl/COUSR00C.cbl:84"
+    }
+  ]
+}

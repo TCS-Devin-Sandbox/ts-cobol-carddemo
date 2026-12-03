@@ -1,0 +1,53 @@
+{
+  "resolved": [
+    "COCOM01Y",
+    "COUSR00",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSUSR01Y",
+    "DFHAID",
+    "DFHBMSCA"
+  ],
+  "unresolved": [],
+  "record_definitions": {
+    "SEC-USER-DATA": [
+      {
+        "field": "SEC-USR-ID",
+        "type": "PIC X(08)",
+        "offset": 0,
+        "length": 8
+      },
+      {
+        "field": "SEC-USR-FNAME",
+        "type": "PIC X(20)",
+        "offset": 8,
+        "length": 20
+      },
+      {
+        "field": "SEC-USR-LNAME",
+        "type": "PIC X(20)",
+        "offset": 28,
+        "length": 20
+      },
+      {
+        "field": "SEC-USR-PWD",
+        "type": "PIC X(08)",
+        "offset": 48,
+        "length": 8
+      },
+      {
+        "field": "SEC-USR-TYPE",
+        "type": "PIC X(01)",
+        "offset": 56,
+        "length": 1
+      },
+      {
+        "field": "SEC-USR-FILLER",
+        "type": "PIC X(23)",
+        "offset": 57,
+        "length": 23
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "programs": [
+    {
+      "program": "COUSR00C",
+      "language": "COBOL",
+      "type": "CICS ONLINE (pseudo-conversational)",
+      "function": "List all users from USRSEC file",
+      "transaction": "CU00",
+      "source": "app/cbl/COUSR00C.cbl",
+      "csd_definition": "app/csd/CARDDEMO.CSD:278",
+      "copybooks": [
+        "COCOM01Y",
+        "COUSR00",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [
+        "USRSEC"
+      ],
+      "db2_tables": [],
+      "ts_queues": [],
+      "td_queues": [],
+      "xctl_targets": [
+        "COSGN00C",
+        "COADM01C",
+        "COUSR02C",
+        "COUSR03C"
+      ],
+      "link_targets": [],
+      "static_calls": [],
+      "dynamic_calls": [],
+      "called_by": [
+        "COADM01C"
+      ],
+      "traceability": {
+        "transactionId": "CU00",
+        "program": "COUSR00C",
+        "copybook": "CSUSR01Y",
+        "map": "COUSR0A",
+        "mapset": "COUSR00",
+        "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS"
+      }
+    }
+  ]
+}

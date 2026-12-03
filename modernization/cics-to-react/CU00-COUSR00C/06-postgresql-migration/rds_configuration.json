@@ -1,0 +1,47 @@
+{
+  "engine": "postgres",
+  "engine_version": "16",
+  "environments": {
+    "development": {
+      "instance_class": "db.t4g.micro",
+      "multi_az": false,
+      "storage_encrypted": true,
+      "backup_retention_days": 1,
+      "performance_insights": false,
+      "deletion_protection": false
+    },
+    "test": {
+      "instance_class": "db.t4g.small",
+      "multi_az": false,
+      "storage_encrypted": true,
+      "backup_retention_days": 1,
+      "performance_insights": false,
+      "deletion_protection": false
+    },
+    "uat": {
+      "instance_class": "db.t4g.medium",
+      "multi_az": false,
+      "storage_encrypted": true,
+      "backup_retention_days": 7,
+      "performance_insights": true,
+      "deletion_protection": false
+    },
+    "production": {
+      "instance_class": "db.r6g.large",
+      "multi_az": true,
+      "storage_encrypted": true,
+      "backup_retention_days": 30,
+      "performance_insights": true,
+      "deletion_protection": true
+    }
+  },
+  "parameter_group": {
+    "client_encoding": "UTF8",
+    "timezone": "UTC"
+  },
+  "connection_pool": {
+    "max": 20,
+    "idleTimeoutMillis": 30000,
+    "connectionTimeoutMillis": 2000
+  }
+}

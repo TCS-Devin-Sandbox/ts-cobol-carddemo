@@ -1,0 +1,22 @@
+{
+  "racf_profiles": [],
+  "racf_groups": [],
+  "application_security": [
+    {
+      "control": "Admin-only menu entry",
+      "detail": "CU00 is reached from COADM01C (admin menu, option 1). COADM01C is only routed to for CDEMO-USRTYP-ADMIN users by COSGN00C.",
+      "source_reference": "app/cpy/COADM02Y.cpy:26-29"
+    },
+    {
+      "control": "No in-program authorization",
+      "detail": "COUSR00C never tests CDEMO-USER-TYPE; it only rejects EIBCALEN=0 by XCTL to COSGN00C.",
+      "source_reference": "app/cbl/COUSR00C.cbl:110"
+    },
+    {
+      "control": "Sensitive field in record",
+      "detail": "SEC-USR-PWD (clear text, PIC X(08)) is read into SEC-USER-DATA by READNEXT/READPREV but never sent to the map.",
+      "source_reference": "app/cpy/CSUSR01Y.cpy"
+    }
+  ],
+  "finding": "No RACF/ESM definitions are present in the repository; transaction-level security cannot be derived from source."
+}

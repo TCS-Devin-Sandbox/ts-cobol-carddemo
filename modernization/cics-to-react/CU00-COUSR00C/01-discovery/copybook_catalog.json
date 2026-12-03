@@ -1,0 +1,92 @@
+{
+  "copybooks": [
+    {
+      "copybook": "COCOM01Y",
+      "path": "app/cpy/COCOM01Y.cpy",
+      "description": "CARDDEMO-COMMAREA - shared CardDemo communication area",
+      "category": "COMMAREA",
+      "nested_copybooks": [],
+      "used_by_programs": [
+        "COUSR00C"
+      ],
+      "shared_with": "all CardDemo online programs"
+    },
+    {
+      "copybook": "COUSR00",
+      "path": "app/cpy-bms/COUSR00.CPY",
+      "description": "Symbolic map COUSR0AI / COUSR0AO generated from COUSR00.bms",
+      "category": "BMS_SYMBOLIC_MAP",
+      "nested_copybooks": [],
+      "used_by_programs": [
+        "COUSR00C"
+      ],
+      "shared_with": null
+    },
+    {
+      "copybook": "COTTL01Y",
+      "path": "app/cpy/COTTL01Y.cpy",
+      "description": "Screen titles CCDA-TITLE01/02",
+      "category": "CONSTANTS",
+      "nested_copybooks": [],
+      "used_by_programs": [
+        "COUSR00C"
+      ],
+      "shared_with": null
+    },
+    {
+      "copybook": "CSDAT01Y",
+      "path": "app/cpy/CSDAT01Y.cpy",
+      "description": "Current date/time work areas WS-CURDATE-DATA",
+      "category": "WORK_AREA",
+      "nested_copybooks": [],
+      "used_by_programs": [
+        "COUSR00C"
+      ],
+      "shared_with": null
+    },
+    {
+      "copybook": "CSMSG01Y",
+      "path": "app/cpy/CSMSG01Y.cpy",
+      "description": "Common messages CCDA-MSG-INVALID-KEY",
+      "category": "CONSTANTS",
+      "nested_copybooks": [],
+      "used_by_programs": [
+        "COUSR00C"
+      ],
+      "shared_with": null
+    },
+    {
+      "copybook": "CSUSR01Y",
+      "path": "app/cpy/CSUSR01Y.cpy",
+      "description": "SEC-USER-DATA - USRSEC record layout (80 bytes)",
+      "category": "RECORD_LAYOUT",
+      "nested_copybooks": [],
+      "used_by_programs": [
+        "COUSR00C"
+      ],
+      "shared_with": "COSGN00C, COUSR00C, COUSR01C, COUSR02C, COUSR03C"
+    },
+    {
+      "copybook": "DFHAID",
+      "path": null,
+      "description": "IBM-supplied attention identifiers (DFHENTER, DFHPF3/7/8)",
+      "category": "IBM_SYSTEM",
+      "nested_copybooks": [],
+      "used_by_programs": [
+        "COUSR00C"
+      ],
+      "shared_with": null
+    },
+    {
+      "copybook": "DFHBMSCA",
+      "path": null,
+      "description": "IBM-supplied BMS attribute constants",
+      "category": "IBM_SYSTEM",
+      "nested_copybooks": [],
+      "used_by_programs": [
+        "COUSR00C"
+      ],
+      "shared_with": null
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "components": [
+    {
+      "name": "UserListPage",
+      "file": "src/features/users/UserListPage.tsx",
+      "kind": "page",
+      "state": [
+        "searchUserId",
+        "rows",
+        "firstKey",
+        "lastKey",
+        "hasNext",
+        "pageNumber",
+        "selections",
+        "message",
+        "error"
+      ],
+      "uses": [
+        "useUserList",
+        "ScreenHeader",
+        "UserSearchForm",
+        "UserTable",
+        "MessageLine",
+        "FunctionKeyBar"
+      ]
+    },
+    {
+      "name": "UserSearchForm",
+      "file": "src/features/users/UserSearchForm.tsx",
+      "kind": "component",
+      "props": [
+        "value",
+        "onChange",
+        "onSubmit"
+      ]
+    },
+    {
+      "name": "UserTable",
+      "file": "src/features/users/UserTable.tsx",
+      "kind": "component",
+      "props": [
+        "rows",
+        "selections",
+        "onSelect"
+      ],
+      "columns": [
+        "Sel",
+        "User ID",
+        "First Name",
+        "Last Name",
+        "Type"
+      ]
+    },
+    {
+      "name": "ScreenHeader",
+      "file": "src/components/ScreenHeader.tsx",
+      "kind": "shared",
+      "props": [
+        "tranId=CU00",
+        "programName=COUSR00C",
+        "title1",
+        "title2"
+      ]
+    },
+    {
+      "name": "MessageLine",
+      "file": "src/components/MessageLine.tsx",
+      "kind": "shared",
+      "props": [
+        "message",
+        "severity"
+      ]
+    },
+    {
+      "name": "FunctionKeyBar",
+      "file": "src/components/FunctionKeyBar.tsx",
+      "kind": "shared",
+      "props": [
+        "keys=[ENTER,F3,F7,F8]"
+      ]
+    },
+    {
+      "name": "useUserList",
+      "file": "src/features/users/useUserList.ts",
+      "kind": "hook",
+      "api": [
+        "GET /api/users"
+      ]
+    },
+    {
+      "name": "UserService",
+      "file": "src/features/users/UserService.ts",
+      "kind": "service"
+    },
+    {
+      "name": "User / UserPage",
+      "file": "src/features/users/types.ts",
+      "kind": "interface",
+      "definition": "interface User { userId: string; firstName: string; lastName: string; userType: 'A' | 'U' }\ninterface UserPage { rows: User[]; firstKey: string | null; lastKey: string | null; hasNext: boolean; message: string | null }"
+    }
+  ],
+  "accessibility": [
+    "WCAG 2.1 AA",
+    "table with <th scope=col>",
+    "aria-live=polite on MessageLine",
+    "F3/F7/F8 hotkeys plus visible buttons"
+  ]
+}

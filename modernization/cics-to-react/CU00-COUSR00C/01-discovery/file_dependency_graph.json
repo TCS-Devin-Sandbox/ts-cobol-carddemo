@@ -1,0 +1,34 @@
+{
+  "edges": [
+    {
+      "program": "COUSR00C",
+      "file": "USRSEC",
+      "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+      "operations": [
+        "STARTBR",
+        "READNEXT",
+        "READPREV",
+        "ENDBR"
+      ],
+      "crud": "R"
+    }
+  ],
+  "shared_with_programs": [
+    {
+      "program": "COSGN00C",
+      "file": "USRSEC"
+    },
+    {
+      "program": "COUSR01C",
+      "file": "USRSEC"
+    },
+    {
+      "program": "COUSR02C",
+      "file": "USRSEC"
+    },
+    {
+      "program": "COUSR03C",
+      "file": "USRSEC"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "commareas": [
+    {
+      "name": "CARDDEMO-COMMAREA",
+      "program": "COUSR00C",
+      "total_length": 194,
+      "linkage": "DFHCOMMAREA (LK-COMMAREA X(01) OCCURS 1 TO 32767 DEPENDING ON EIBCALEN)",
+      "receive": "app/cbl/COUSR00C.cbl:114",
+      "return": "app/cbl/COUSR00C.cbl:143",
+      "request_structure": "CARDDEMO-COMMAREA",
+      "response_structure": "CARDDEMO-COMMAREA",
+      "fields": [
+        {
+          "field": "CDEMO-FROM-TRANID",
+          "type": "PIC X(04)",
+          "offset": 0,
+          "length": 4,
+          "usage": "Set to 'CU00' before XCTL",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-FROM-PROGRAM",
+          "type": "PIC X(08)",
+          "offset": 4,
+          "length": 8,
+          "usage": "Set to 'COUSR00C' before XCTL",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-TO-TRANID",
+          "type": "PIC X(04)",
+          "offset": 12,
+          "length": 4,
+          "usage": "Not referenced",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-TO-PROGRAM",
+          "type": "PIC X(08)",
+          "offset": 16,
+          "length": 8,
+          "usage": "XCTL target; defaults to COSGN00C",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-USER-ID",
+          "type": "PIC X(08)",
+          "offset": 24,
+          "length": 8,
+          "usage": "Carried, not referenced",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-USER-TYPE",
+          "type": "PIC X(01)",
+          "offset": 32,
+          "length": 1,
+          "usage": "88 ADMIN='A', USER='U'; carried, not checked by COUSR00C",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-PGM-CONTEXT",
+          "type": "PIC 9(01)",
+          "offset": 33,
+          "length": 1,
+          "usage": "88 ENTER=0 / REENTER=1 pseudo-conversation state",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-CUST-ID",
+          "type": "PIC 9(09)",
+          "offset": 34,
+          "length": 9,
+          "usage": "Carried",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-CUST-FNAME",
+          "type": "PIC X(25)",
+          "offset": 43,
+          "length": 25,
+          "usage": "Carried",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-CUST-MNAME",
+          "type": "PIC X(25)",
+          "offset": 68,
+          "length": 25,
+          "usage": "Carried",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-CUST-LNAME",
+          "type": "PIC X(25)",
+          "offset": 93,
+          "length": 25,
+          "usage": "Carried",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-ACCT-ID",
+          "type": "PIC 9(11)",
+          "offset": 118,
+          "length": 11,
+          "usage": "Carried",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-ACCT-STATUS",
+          "type": "PIC X(01)",
+          "offset": 129,
+          "length": 1,
+          "usage": "Carried",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-CARD-NUM",
+          "type": "PIC 9(16)",
+          "offset": 130,
+          "length": 16,
+          "usage": "Carried",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-LAST-MAP",
+          "type": "PIC X(7)",
+          "offset": 146,
+          "length": 7,
+          "usage": "Carried",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-LAST-MAPSET",
+          "type": "PIC X(7)",
+          "offset": 153,
+          "length": 7,
+          "usage": "Carried",
+          "group": "CARDDEMO-COMMAREA (COCOM01Y)"
+        },
+        {
+          "field": "CDEMO-CU00-USRID-FIRST",
+          "type": "PIC X(08)",
+          "offset": 160,
+          "length": 8,
+          "usage": "First user ID on current page (PF7 browse key)",
+          "group": "CDEMO-CU00-INFO"
+        },
+        {
+          "field": "CDEMO-CU00-USRID-LAST",
+          "type": "PIC X(08)",
+          "offset": 168,
+          "length": 8,
+          "usage": "Last user ID on current page (PF8 browse key)",
+          "group": "CDEMO-CU00-INFO"
+        },
+        {
+          "field": "CDEMO-CU00-PAGE-NUM",
+          "type": "PIC 9(08)",
+          "offset": 176,
+          "length": 8,
+          "usage": "Current page number",
+          "group": "CDEMO-CU00-INFO"
+        },
+        {
+          "field": "CDEMO-CU00-NEXT-PAGE-FLG",
+          "type": "PIC X(01)",
+          "offset": 184,
+          "length": 1,
+          "usage": "88 NEXT-PAGE-YES='Y' / NO='N'",
+          "group": "CDEMO-CU00-INFO"
+        },
+        {
+          "field": "CDEMO-CU00-USR-SEL-FLG",
+          "type": "PIC X(01)",
+          "offset": 185,
+          "length": 1,
+          "usage": "Selection action U/D",
+          "group": "CDEMO-CU00-INFO"
+        },
+        {
+          "field": "CDEMO-CU00-USR-SELECTED",
+          "type": "PIC X(08)",
+          "offset": 186,
+          "length": 8,
+          "usage": "Selected user ID passed to COUSR02C/COUSR03C",
+          "group": "CDEMO-CU00-INFO"
+        }
+      ]
+    }
+  ]
+}

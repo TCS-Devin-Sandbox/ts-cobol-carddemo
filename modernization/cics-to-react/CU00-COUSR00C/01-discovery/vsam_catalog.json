@@ -1,0 +1,30 @@
+{
+  "datasets": [
+    {
+      "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+      "cics_file": "USRSEC",
+      "type": "KSDS",
+      "record_layout": "CSUSR01Y SEC-USER-DATA",
+      "record_length": 80,
+      "primary_key": "SEC-USR-ID",
+      "key_offset": 0,
+      "key_length": 8,
+      "alternate_indexes": [],
+      "define_source": "app/jcl/DUSRSECJ.jcl (STEP02 IDCAMS DEFINE CLUSTER KEYS(8,0) RECORDSIZE(80,80))",
+      "load_source": "app/jcl/DUSRSECJ.jcl STEP03 REPRO from AWS.M2.CARDDEMO.USRSEC.PS",
+      "csd_definition": "app/csd/CARDDEMO.CSD:88",
+      "csd_operations": [
+        "ADD",
+        "BROWSE",
+        "DELETE",
+        "READ",
+        "UPDATE"
+      ],
+      "record_format": "V (CSD)",
+      "related_datasets": [
+        "AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS",
+        "AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS"
+      ]
+    }
+  ]
+}

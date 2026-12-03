@@ -1,0 +1,24 @@
+{
+  "mappings": [
+    {
+      "transaction": "CU00",
+      "operation": "READ",
+      "http": "GET"
+    },
+    {
+      "transaction": "CU01",
+      "operation": "CREATE",
+      "http": "POST"
+    },
+    {
+      "transaction": "CU02",
+      "operation": "UPDATE",
+      "http": "PUT"
+    },
+    {
+      "transaction": "CU03",
+      "operation": "DELETE",
+      "http": "DELETE"
+    }
+  ]
+}

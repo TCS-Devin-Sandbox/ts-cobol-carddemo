@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "domain": "UserSecurityAdministration",
+      "transaction": "CU00",
+      "program": "COUSR00C",
+      "mapset": "COUSR00",
+      "operation": "READ",
+      "entity": "USER",
+      "description": "List/browse users"
+    },
+    {
+      "domain": "UserSecurityAdministration",
+      "transaction": "CU01",
+      "program": "COUSR01C",
+      "mapset": "COUSR01",
+      "operation": "CREATE",
+      "entity": "USER",
+      "description": "Add user"
+    },
+    {
+      "domain": "UserSecurityAdministration",
+      "transaction": "CU02",
+      "program": "COUSR02C",
+      "mapset": "COUSR02",
+      "operation": "UPDATE",
+      "entity": "USER",
+      "description": "Update user"
+    },
+    {
+      "domain": "UserSecurityAdministration",
+      "transaction": "CU03",
+      "program": "COUSR03C",
+      "mapset": "COUSR03",
+      "operation": "DELETE",
+      "entity": "USER",
+      "description": "Delete user"
+    }
+  ]
+}

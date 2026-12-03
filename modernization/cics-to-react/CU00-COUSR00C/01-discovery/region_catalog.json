@@ -1,0 +1,17 @@
+{
+  "regions": [
+    {
+      "region": "CICSAWSA",
+      "type": "CICS TS",
+      "csd_group": "CARDDEMO",
+      "transactions_hosted": [
+        "CU00"
+      ],
+      "shared_resources": [
+        "USRSEC"
+      ],
+      "connected_systems": [],
+      "source_reference": "app/jcl/OPENFIL.jcl:30, app/jcl/CLOSEFIL.jcl:30 (/F CICSAWSA,'CEMT SET FIL(USRSEC ) ...')"
+    }
+  ]
+}

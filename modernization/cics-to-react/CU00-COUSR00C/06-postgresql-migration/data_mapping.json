@@ -1,0 +1,89 @@
+{
+  "source": {
+    "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+    "type": "KSDS",
+    "layout": "CSUSR01Y",
+    "record_length": 80,
+    "key": "SEC-USR-ID (offset 0, length 8)"
+  },
+  "target": {
+    "database": "PostgreSQL 16",
+    "table": "carddemo.user_security"
+  },
+  "columns": [
+    {
+      "source": "SEC-USR-ID",
+      "pic": "X(08)",
+      "offset": 0,
+      "length": 8,
+      "target": "user_id",
+      "type": "VARCHAR(8) COLLATE \"C\"",
+      "transform": "EBCDIC->UTF-8, right-trim",
+      "key": "PRIMARY KEY"
+    },
+    {
+      "source": "SEC-USR-FNAME",
+      "pic": "X(20)",
+      "offset": 8,
+      "length": 20,
+      "target": "first_name",
+      "type": "VARCHAR(20)",
+      "transform": "EBCDIC->UTF-8, right-trim"
+    },
+    {
+      "source": "SEC-USR-LNAME",
+      "pic": "X(20)",
+      "offset": 28,
+      "length": 20,
+      "target": "last_name",
+      "type": "VARCHAR(20)",
+      "transform": "EBCDIC->UTF-8, right-trim"
+    },
+    {
+      "source": "SEC-USR-PWD",
+      "pic": "X(08)",
+      "offset": 48,
+      "length": 8,
+      "target": "password_hash",
+      "type": "VARCHAR(100)",
+      "transform": "right-trim, uppercase, bcrypt (pgcrypto crypt/gen_salt('bf'))"
+    },
+    {
+      "source": "SEC-USR-TYPE",
+      "pic": "X(01)",
+      "offset": 56,
+      "length": 1,
+      "target": "user_type",
+      "type": "CHAR(1)",
+      "transform": "none; CHECK IN ('A','U')"
+    },
+    {
+      "source": "SEC-USR-FILLER",
+      "pic": "X(23)",
+      "offset": 57,
+      "length": 23,
+      "target": "filler",
+      "type": "VARCHAR(23)",
+      "transform": "right-trim"
+    },
+    {
+      "source": null,
+      "target": "created_at",
+      "type": "TIMESTAMP",
+      "transform": "load time"
+    },
+    {
+      "source": null,
+      "target": "updated_at",
+      "type": "TIMESTAMP",
+      "transform": "trigger on update"
+    }
+  ],
+  "derived": [
+    {
+      "target": "carddemo.ebcdic_sort_key(user_id)",
+      "purpose": "reproduce VSAM EBCDIC key order for STARTBR/READNEXT/READPREV"
+    }
+  ],
+  "unsupported_types": []
+}

@@ -1,0 +1,595 @@
+{
+  "map": "COUSR0A",
+  "fields": [
+    {
+      "bms_field": "TRNNAME",
+      "row": 1,
+      "col": 7,
+      "length": 4,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "ScreenHeader.tranId"
+    },
+    {
+      "bms_field": "TITLE01",
+      "row": 1,
+      "col": 21,
+      "length": 40,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "ScreenHeader.title1"
+    },
+    {
+      "bms_field": "CURDATE",
+      "row": 1,
+      "col": 71,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "ScreenHeader.date"
+    },
+    {
+      "bms_field": "PGMNAME",
+      "row": 2,
+      "col": 7,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "ScreenHeader.programName"
+    },
+    {
+      "bms_field": "TITLE02",
+      "row": 2,
+      "col": 21,
+      "length": 40,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "ScreenHeader.title2"
+    },
+    {
+      "bms_field": "CURTIME",
+      "row": 2,
+      "col": 71,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "ScreenHeader.time"
+    },
+    {
+      "bms_field": "PAGENUM",
+      "row": 4,
+      "col": 71,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserListPage.pageNumber"
+    },
+    {
+      "bms_field": "USRIDIN",
+      "row": 6,
+      "col": 21,
+      "length": 8,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput",
+      "react_binding": "UserSearchForm.searchUserId"
+    },
+    {
+      "bms_field": "SEL0001",
+      "row": 10,
+      "col": 6,
+      "length": 1,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput (single char, U/D)",
+      "react_binding": "UserTable.rows[0].selection"
+    },
+    {
+      "bms_field": "USRID01",
+      "row": 10,
+      "col": 12,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[0].userId"
+    },
+    {
+      "bms_field": "FNAME01",
+      "row": 10,
+      "col": 24,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[0].firstName"
+    },
+    {
+      "bms_field": "LNAME01",
+      "row": 10,
+      "col": 48,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[0].lastName"
+    },
+    {
+      "bms_field": "UTYPE01",
+      "row": 10,
+      "col": 73,
+      "length": 1,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField (A=Admin, U=User)",
+      "react_binding": "UserTable.rows[0].userType"
+    },
+    {
+      "bms_field": "SEL0002",
+      "row": 11,
+      "col": 6,
+      "length": 1,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput (single char, U/D)",
+      "react_binding": "UserTable.rows[1].selection"
+    },
+    {
+      "bms_field": "USRID02",
+      "row": 11,
+      "col": 12,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[1].userId"
+    },
+    {
+      "bms_field": "FNAME02",
+      "row": 11,
+      "col": 24,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[1].firstName"
+    },
+    {
+      "bms_field": "LNAME02",
+      "row": 11,
+      "col": 48,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[1].lastName"
+    },
+    {
+      "bms_field": "UTYPE02",
+      "row": 11,
+      "col": 73,
+      "length": 1,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField (A=Admin, U=User)",
+      "react_binding": "UserTable.rows[1].userType"
+    },
+    {
+      "bms_field": "SEL0003",
+      "row": 12,
+      "col": 6,
+      "length": 1,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput (single char, U/D)",
+      "react_binding": "UserTable.rows[2].selection"
+    },
+    {
+      "bms_field": "USRID03",
+      "row": 12,
+      "col": 12,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[2].userId"
+    },
+    {
+      "bms_field": "FNAME03",
+      "row": 12,
+      "col": 24,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[2].firstName"
+    },
+    {
+      "bms_field": "LNAME03",
+      "row": 12,
+      "col": 48,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[2].lastName"
+    },
+    {
+      "bms_field": "UTYPE03",
+      "row": 12,
+      "col": 73,
+      "length": 1,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField (A=Admin, U=User)",
+      "react_binding": "UserTable.rows[2].userType"
+    },
+    {
+      "bms_field": "SEL0004",
+      "row": 13,
+      "col": 6,
+      "length": 1,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput (single char, U/D)",
+      "react_binding": "UserTable.rows[3].selection"
+    },
+    {
+      "bms_field": "USRID04",
+      "row": 13,
+      "col": 12,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[3].userId"
+    },
+    {
+      "bms_field": "FNAME04",
+      "row": 13,
+      "col": 24,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[3].firstName"
+    },
+    {
+      "bms_field": "LNAME04",
+      "row": 13,
+      "col": 48,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[3].lastName"
+    },
+    {
+      "bms_field": "UTYPE04",
+      "row": 13,
+      "col": 73,
+      "length": 1,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField (A=Admin, U=User)",
+      "react_binding": "UserTable.rows[3].userType"
+    },
+    {
+      "bms_field": "SEL0005",
+      "row": 14,
+      "col": 6,
+      "length": 1,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput (single char, U/D)",
+      "react_binding": "UserTable.rows[4].selection"
+    },
+    {
+      "bms_field": "USRID05",
+      "row": 14,
+      "col": 12,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[4].userId"
+    },
+    {
+      "bms_field": "FNAME05",
+      "row": 14,
+      "col": 24,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[4].firstName"
+    },
+    {
+      "bms_field": "LNAME05",
+      "row": 14,
+      "col": 48,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[4].lastName"
+    },
+    {
+      "bms_field": "UTYPE05",
+      "row": 14,
+      "col": 73,
+      "length": 1,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField (A=Admin, U=User)",
+      "react_binding": "UserTable.rows[4].userType"
+    },
+    {
+      "bms_field": "SEL0006",
+      "row": 15,
+      "col": 6,
+      "length": 1,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput (single char, U/D)",
+      "react_binding": "UserTable.rows[5].selection"
+    },
+    {
+      "bms_field": "USRID06",
+      "row": 15,
+      "col": 12,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[5].userId"
+    },
+    {
+      "bms_field": "FNAME06",
+      "row": 15,
+      "col": 24,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[5].firstName"
+    },
+    {
+      "bms_field": "LNAME06",
+      "row": 15,
+      "col": 48,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[5].lastName"
+    },
+    {
+      "bms_field": "UTYPE06",
+      "row": 15,
+      "col": 73,
+      "length": 1,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField (A=Admin, U=User)",
+      "react_binding": "UserTable.rows[5].userType"
+    },
+    {
+      "bms_field": "SEL0007",
+      "row": 16,
+      "col": 6,
+      "length": 1,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput (single char, U/D)",
+      "react_binding": "UserTable.rows[6].selection"
+    },
+    {
+      "bms_field": "USRID07",
+      "row": 16,
+      "col": 12,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[6].userId"
+    },
+    {
+      "bms_field": "FNAME07",
+      "row": 16,
+      "col": 24,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[6].firstName"
+    },
+    {
+      "bms_field": "LNAME07",
+      "row": 16,
+      "col": 48,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[6].lastName"
+    },
+    {
+      "bms_field": "UTYPE07",
+      "row": 16,
+      "col": 73,
+      "length": 1,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField (A=Admin, U=User)",
+      "react_binding": "UserTable.rows[6].userType"
+    },
+    {
+      "bms_field": "SEL0008",
+      "row": 17,
+      "col": 6,
+      "length": 1,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput (single char, U/D)",
+      "react_binding": "UserTable.rows[7].selection"
+    },
+    {
+      "bms_field": "USRID08",
+      "row": 17,
+      "col": 12,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[7].userId"
+    },
+    {
+      "bms_field": "FNAME08",
+      "row": 17,
+      "col": 24,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[7].firstName"
+    },
+    {
+      "bms_field": "LNAME08",
+      "row": 17,
+      "col": 48,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[7].lastName"
+    },
+    {
+      "bms_field": "UTYPE08",
+      "row": 17,
+      "col": 73,
+      "length": 1,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField (A=Admin, U=User)",
+      "react_binding": "UserTable.rows[7].userType"
+    },
+    {
+      "bms_field": "SEL0009",
+      "row": 18,
+      "col": 6,
+      "length": 1,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput (single char, U/D)",
+      "react_binding": "UserTable.rows[8].selection"
+    },
+    {
+      "bms_field": "USRID09",
+      "row": 18,
+      "col": 12,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[8].userId"
+    },
+    {
+      "bms_field": "FNAME09",
+      "row": 18,
+      "col": 24,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[8].firstName"
+    },
+    {
+      "bms_field": "LNAME09",
+      "row": 18,
+      "col": 48,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[8].lastName"
+    },
+    {
+      "bms_field": "UTYPE09",
+      "row": 18,
+      "col": 73,
+      "length": 1,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField (A=Admin, U=User)",
+      "react_binding": "UserTable.rows[8].userType"
+    },
+    {
+      "bms_field": "SEL0010",
+      "row": 19,
+      "col": 6,
+      "length": 1,
+      "bms_type": "INPUT",
+      "protected": false,
+      "react_control": "TextInput (single char, U/D)",
+      "react_binding": "UserTable.rows[9].selection"
+    },
+    {
+      "bms_field": "USRID10",
+      "row": 19,
+      "col": 12,
+      "length": 8,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[9].userId"
+    },
+    {
+      "bms_field": "FNAME10",
+      "row": 19,
+      "col": 24,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[9].firstName"
+    },
+    {
+      "bms_field": "LNAME10",
+      "row": 19,
+      "col": 48,
+      "length": 20,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField",
+      "react_binding": "UserTable.rows[9].lastName"
+    },
+    {
+      "bms_field": "UTYPE10",
+      "row": 19,
+      "col": 73,
+      "length": 1,
+      "bms_type": "OUTPUT",
+      "protected": true,
+      "react_control": "ReadOnlyField (A=Admin, U=User)",
+      "react_binding": "UserTable.rows[9].userType"
+    },
+    {
+      "bms_field": "ERRMSG",
+      "row": 23,
+      "col": 1,
+      "length": 78,
+      "bms_type": "ERROR",
+      "protected": true,
+      "react_control": "Alert",
+      "react_binding": "MessageLine.message"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "map": "COUSR0A",
+  "mapset": "COUSR00",
+  "send": [
+    {
+      "command": "SEND",
+      "paragraph": "SEND-USRLST-SCREEN",
+      "source_reference": "app/cbl/COUSR00C.cbl:529"
+    },
+    {
+      "command": "SEND",
+      "paragraph": "SEND-USRLST-SCREEN",
+      "source_reference": "app/cbl/COUSR00C.cbl:537"
+    }
+  ],
+  "receive": [
+    {
+      "command": "RECEIVE",
+      "paragraph": "RECEIVE-USRLST-SCREEN",
+      "source_reference": "app/cbl/COUSR00C.cbl:551"
+    }
+  ],
+  "input_fields": [
+    "USRIDIN",
+    "SEL0001",
+    "SEL0002",
+    "SEL0003",
+    "SEL0004",
+    "SEL0005",
+    "SEL0006",
+    "SEL0007",
+    "SEL0008",
+    "SEL0009",
+    "SEL0010"
+  ],
+  "output_fields": [
+    "TRNNAME",
+    "TITLE01",
+    "CURDATE",
+    "PGMNAME",
+    "TITLE02",
+    "CURTIME",
+    "PAGENUM",
+    "USRID01",
+    "FNAME01",
+    "LNAME01",
+    "UTYPE01",
+    "USRID02",
+    "FNAME02",
+    "LNAME02",
+    "UTYPE02",
+    "USRID03",
+    "FNAME03",
+    "LNAME03",
+    "UTYPE03",
+    "USRID04",
+    "FNAME04",
+    "LNAME04",
+    "UTYPE04",
+    "USRID05",
+    "FNAME05",
+    "LNAME05",
+    "UTYPE05",
+    "USRID06",
+    "FNAME06",
+    "LNAME06",
+    "UTYPE06",
+    "USRID07",
+    "FNAME07",
+    "LNAME07",
+    "UTYPE07",
+    "USRID08",
+    "FNAME08",
+    "LNAME08",
+    "UTYPE08",
+    "USRID09",
+    "FNAME09",
+    "LNAME09",
+    "UTYPE09",
+    "USRID10",
+    "FNAME10",
+    "LNAME10",
+    "UTYPE10"
+  ],
+  "error_fields": [
+    "ERRMSG"
+  ],
+  "cursor_positioning": "USRIDINL = -1 (cursor on Search User ID)"
+}

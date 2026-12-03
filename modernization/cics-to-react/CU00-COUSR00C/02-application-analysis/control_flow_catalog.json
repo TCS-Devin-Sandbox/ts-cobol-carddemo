@@ -1,0 +1,168 @@
+{
+  "program": "COUSR00C",
+  "entry": "MAIN-PARA",
+  "decision_points": [
+    {
+      "id": "DP-01",
+      "paragraph": "MAIN-PARA",
+      "condition": "EIBCALEN = 0",
+      "true": "XCTL COSGN00C",
+      "false": "restore COMMAREA",
+      "source_reference": "app/cbl/COUSR00C.cbl:110"
+    },
+    {
+      "id": "DP-02",
+      "paragraph": "MAIN-PARA",
+      "condition": "NOT CDEMO-PGM-REENTER",
+      "true": "first display: PROCESS-ENTER-KEY + SEND",
+      "false": "RECEIVE + EVALUATE EIBAID",
+      "source_reference": "app/cbl/COUSR00C.cbl:115"
+    },
+    {
+      "id": "DP-03",
+      "paragraph": "MAIN-PARA",
+      "condition": "EVALUATE EIBAID",
+      "branches": {
+        "DFHENTER": "PROCESS-ENTER-KEY",
+        "DFHPF3": "XCTL COADM01C",
+        "DFHPF7": "PROCESS-PF7-KEY",
+        "DFHPF8": "PROCESS-PF8-KEY",
+        "OTHER": "CCDA-MSG-INVALID-KEY"
+      },
+      "source_reference": "app/cbl/COUSR00C.cbl:122"
+    },
+    {
+      "id": "DP-04",
+      "paragraph": "PROCESS-ENTER-KEY",
+      "condition": "first SELnnnn not SPACES/LOW-VALUES (rows 1..10)",
+      "source_reference": "app/cbl/COUSR00C.cbl:152"
+    },
+    {
+      "id": "DP-05",
+      "paragraph": "PROCESS-ENTER-KEY",
+      "condition": "EVALUATE CDEMO-CU00-USR-SEL-FLG",
+      "branches": {
+        "U/u": "XCTL COUSR02C",
+        "D/d": "XCTL COUSR03C",
+        "OTHER": "'Invalid selection. Valid values are U and D'"
+      },
+      "source_reference": "app/cbl/COUSR00C.cbl:189"
+    },
+    {
+      "id": "DP-06",
+      "paragraph": "PROCESS-ENTER-KEY",
+      "condition": "USRIDINI = SPACES OR LOW-VALUES",
+      "true": "SEC-USR-ID = LOW-VALUES (browse from start)",
+      "false": "SEC-USR-ID = USRIDINI",
+      "source_reference": "app/cbl/COUSR00C.cbl:218"
+    },
+    {
+      "id": "DP-07",
+      "paragraph": "PROCESS-PF7-KEY",
+      "condition": "CDEMO-CU00-PAGE-NUM > 1",
+      "true": "PROCESS-PAGE-BACKWARD",
+      "false": "'You are already at the top of the page...'",
+      "source_reference": "app/cbl/COUSR00C.cbl:248"
+    },
+    {
+      "id": "DP-08",
+      "paragraph": "PROCESS-PF8-KEY",
+      "condition": "NEXT-PAGE-YES",
+      "true": "PROCESS-PAGE-FORWARD",
+      "false": "'You are already at the bottom of the page...'",
+      "source_reference": "app/cbl/COUSR00C.cbl:270"
+    },
+    {
+      "id": "DP-09",
+      "paragraph": "PROCESS-PAGE-FORWARD",
+      "condition": "EIBAID NOT = DFHENTER AND DFHPF7 AND DFHPF3",
+      "true": "skip one record (re-positioned key)",
+      "source_reference": "app/cbl/COUSR00C.cbl:288"
+    },
+    {
+      "id": "DP-10",
+      "paragraph": "PROCESS-PAGE-FORWARD",
+      "condition": "lookahead READNEXT after 10 rows",
+      "true": "NEXT-PAGE-YES",
+      "false": "NEXT-PAGE-NO",
+      "source_reference": "app/cbl/COUSR00C.cbl:309"
+    },
+    {
+      "id": "DP-11",
+      "paragraph": "PROCESS-PAGE-BACKWARD",
+      "condition": "EIBAID NOT = DFHENTER AND DFHPF8",
+      "true": "skip one record backward",
+      "source_reference": "app/cbl/COUSR00C.cbl:342"
+    }
+  ],
+  "execution_flow": [
+    "MAIN-PARA",
+    "RECEIVE-USRLST-SCREEN",
+    "PROCESS-ENTER-KEY | PROCESS-PF7-KEY | PROCESS-PF8-KEY",
+    "PROCESS-PAGE-FORWARD | PROCESS-PAGE-BACKWARD",
+    "STARTBR -> READNEXT/READPREV x10 (+1 lookahead) -> ENDBR",
+    "POPULATE-USER-DATA / INITIALIZE-USER-DATA",
+    "SEND-USRLST-SCREEN (POPULATE-HEADER-INFO)",
+    "EXEC CICS RETURN TRANSID(CU00) COMMAREA"
+  ],
+  "go_to": [],
+  "perform_graph": {
+    "MAIN-PARA": [
+      "PROCESS-ENTER-KEY",
+      "PROCESS-PF7-KEY",
+      "PROCESS-PF8-KEY",
+      "RECEIVE-USRLST-SCREEN",
+      "RETURN-TO-PREV-SCREEN",
+      "SEND-USRLST-SCREEN"
+    ],
+    "PROCESS-ENTER-KEY": [
+      "PROCESS-PAGE-FORWARD"
+    ],
+    "PROCESS-PF7-KEY": [
+      "PROCESS-PAGE-BACKWARD",
+      "SEND-USRLST-SCREEN"
+    ],
+    "PROCESS-PF8-KEY": [
+      "PROCESS-PAGE-FORWARD",
+      "SEND-USRLST-SCREEN"
+    ],
+    "PROCESS-PAGE-FORWARD": [
+      "END-IF",
+      "ENDBR-USER-SEC-FILE",
+      "IF",
+      "INITIALIZE-USER-DATA",
+      "POPULATE-USER-DATA",
+      "READNEXT-USER-SEC-FILE",
+      "SEND-USRLST-SCREEN",
+      "STARTBR-USER-SEC-FILE"
+    ],
+    "PROCESS-PAGE-BACKWARD": [
+      "END-IF",
+      "ENDBR-USER-SEC-FILE",
+      "IF",
+      "INITIALIZE-USER-DATA",
+      "POPULATE-USER-DATA",
+      "READPREV-USER-SEC-FILE",
+      "SEND-USRLST-SCREEN",
+      "STARTBR-USER-SEC-FILE"
+    ],
+    "POPULATE-USER-DATA": [],
+    "INITIALIZE-USER-DATA": [],
+    "RETURN-TO-PREV-SCREEN": [],
+    "SEND-USRLST-SCREEN": [
+      "POPULATE-HEADER-INFO"
+    ],
+    "RECEIVE-USRLST-SCREEN": [],
+    "POPULATE-HEADER-INFO": [],
+    "STARTBR-USER-SEC-FILE": [
+      "SEND-USRLST-SCREEN"
+    ],
+    "READNEXT-USER-SEC-FILE": [
+      "SEND-USRLST-SCREEN"
+    ],
+    "READPREV-USER-SEC-FILE": [
+      "SEND-USRLST-SCREEN"
+    ],
+    "ENDBR-USER-SEC-FILE": []
+  }
+}

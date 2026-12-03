@@ -1,0 +1,70 @@
+{
+  "program": "COUSR00C",
+  "commands": [
+    {
+      "command": "RETURN",
+      "paragraph": "MAIN-PARA",
+      "source_reference": "app/cbl/COUSR00C.cbl:141"
+    },
+    {
+      "command": "XCTL",
+      "paragraph": "PROCESS-ENTER-KEY",
+      "source_reference": "app/cbl/COUSR00C.cbl:196"
+    },
+    {
+      "command": "XCTL",
+      "paragraph": "PROCESS-ENTER-KEY",
+      "source_reference": "app/cbl/COUSR00C.cbl:206"
+    },
+    {
+      "command": "XCTL",
+      "paragraph": "RETURN-TO-PREV-SCREEN",
+      "source_reference": "app/cbl/COUSR00C.cbl:514"
+    },
+    {
+      "command": "SEND",
+      "paragraph": "SEND-USRLST-SCREEN",
+      "source_reference": "app/cbl/COUSR00C.cbl:529"
+    },
+    {
+      "command": "SEND",
+      "paragraph": "SEND-USRLST-SCREEN",
+      "source_reference": "app/cbl/COUSR00C.cbl:537"
+    },
+    {
+      "command": "RECEIVE",
+      "paragraph": "RECEIVE-USRLST-SCREEN",
+      "source_reference": "app/cbl/COUSR00C.cbl:551"
+    },
+    {
+      "command": "STARTBR",
+      "paragraph": "STARTBR-USER-SEC-FILE",
+      "source_reference": "app/cbl/COUSR00C.cbl:588"
+    },
+    {
+      "command": "READNEXT",
+      "paragraph": "READNEXT-USER-SEC-FILE",
+      "source_reference": "app/cbl/COUSR00C.cbl:621"
+    },
+    {
+      "command": "READPREV",
+      "paragraph": "READPREV-USER-SEC-FILE",
+      "source_reference": "app/cbl/COUSR00C.cbl:655"
+    },
+    {
+      "command": "ENDBR",
+      "paragraph": "ENDBR-USER-SEC-FILE",
+      "source_reference": "app/cbl/COUSR00C.cbl:689"
+    }
+  ],
+  "summary": {
+    "ENDBR": 1,
+    "READNEXT": 1,
+    "READPREV": 1,
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "SEND": 2,
+    "STARTBR": 1,
+    "XCTL": 3
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "transaction": "CU00",
+  "parents": [
+    {
+      "transaction": "CA00",
+      "program": "COADM01C",
+      "via": "XCTL (admin menu option 1)"
+    }
+  ],
+  "children": [
+    {
+      "transaction": "CU02",
+      "program": "COUSR02C",
+      "via": "XCTL on selection U/u"
+    },
+    {
+      "transaction": "CU03",
+      "program": "COUSR03C",
+      "via": "XCTL on selection D/d"
+    }
+  ],
+  "returns_to": [
+    {
+      "transaction": "CA00",
+      "program": "COADM01C",
+      "via": "PF3"
+    },
+    {
+      "transaction": "CC00",
+      "program": "COSGN00C",
+      "via": "EIBCALEN=0"
+    }
+  ],
+  "self": {
+    "transaction": "CU00",
+    "via": "EXEC CICS RETURN TRANSID('CU00') COMMAREA (pseudo-conversation)"
+  }
+}

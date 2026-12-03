@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "cics_file": "USRSEC",
+      "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+      "crud": [
+        "READ"
+      ],
+      "key": "SEC-USR-ID X(08)",
+      "browse": true,
+      "operations": [
+        {
+          "command": "STARTBR",
+          "paragraph": "STARTBR-USER-SEC-FILE",
+          "source_reference": "app/cbl/COUSR00C.cbl:588"
+        },
+        {
+          "command": "READNEXT",
+          "paragraph": "READNEXT-USER-SEC-FILE",
+          "source_reference": "app/cbl/COUSR00C.cbl:621"
+        },
+        {
+          "command": "READPREV",
+          "paragraph": "READPREV-USER-SEC-FILE",
+          "source_reference": "app/cbl/COUSR00C.cbl:655"
+        },
+        {
+          "command": "ENDBR",
+          "paragraph": "ENDBR-USER-SEC-FILE",
+          "source_reference": "app/cbl/COUSR00C.cbl:689"
+        }
+      ],
+      "startbr_mode": "GTEQ (CICS default; explicit GTEQ is commented out at app/cbl/COUSR00C.cbl:592)",
+      "page_size": 10,
+      "responses_handled": {
+        "STARTBR": [
+          "NORMAL",
+          "NOTFND",
+          "OTHER"
+        ],
+        "READNEXT": [
+          "NORMAL",
+          "ENDFILE",
+          "OTHER"
+        ],
+        "READPREV": [
+          "NORMAL",
+          "ENDFILE",
+          "OTHER"
+        ]
+      }
+    }
+  ]
+}

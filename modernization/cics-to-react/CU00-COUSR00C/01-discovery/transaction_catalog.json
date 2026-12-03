@@ -1,0 +1,34 @@
+{
+  "transactions": [
+    {
+      "transaction": "CU00",
+      "description": "List Users (Security)",
+      "program": "COUSR00C",
+      "mapset": "COUSR00",
+      "map": "COUSR0A",
+      "type": "INQUIRY/BROWSE",
+      "commarea": "CARDDEMO-COMMAREA + CDEMO-CU00-INFO",
+      "csd_group": "CARDDEMO",
+      "profile": "DFHCICST",
+      "tranclass": "DFHTCL00",
+      "source_reference": [
+        "app/csd/CARDDEMO.CSD:449",
+        "app/cbl/COUSR00C.cbl:37"
+      ],
+      "entry_points": [
+        {
+          "from": "COADM01C (CA00) option 1 'User List (Security)'",
+          "source_reference": "app/cpy/COADM02Y.cpy:26-29"
+        }
+      ],
+      "traceability": {
+        "transactionId": "CU00",
+        "program": "COUSR00C",
+        "copybook": "CSUSR01Y",
+        "map": "COUSR0A",
+        "mapset": "COUSR00",
+        "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS"
+      }
+    }
+  ]
+}

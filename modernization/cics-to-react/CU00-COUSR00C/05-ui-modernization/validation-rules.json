@@ -1,0 +1,28 @@
+{
+  "form": "UserListForm",
+  "rules": [
+    {
+      "field": "searchUserId",
+      "bms": "USRIDIN",
+      "source_pic": "SEC-USR-ID PIC X(08)",
+      "required": false,
+      "maxLength": 8,
+      "trim": "right"
+    },
+    {
+      "field": "rows[].selection",
+      "bms": "SEL0001..SEL0010",
+      "maxLength": 1,
+      "allowed": [
+        "U",
+        "u",
+        "D",
+        "d",
+        ""
+      ],
+      "firstNonBlankWins": true,
+      "message": "Invalid selection. Valid values are U and D",
+      "rule_id": "CU00-BR-08"
+    }
+  ]
+}

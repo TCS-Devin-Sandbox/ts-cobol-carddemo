@@ -1,0 +1,96 @@
+{
+  "program": "COUSR00C",
+  "transaction": "CU00",
+  "type": "ONLINE",
+  "entry_point": "MAIN-PARA",
+  "divisions": {
+    "IDENTIFICATION": "app/cbl/COUSR00C.cbl:22",
+    "DATA": "app/cbl/COUSR00C.cbl:29",
+    "WORKING-STORAGE": "app/cbl/COUSR00C.cbl:33",
+    "LINKAGE": "app/cbl/COUSR00C.cbl:87",
+    "PROCEDURE": "app/cbl/COUSR00C.cbl:95"
+  },
+  "paragraphs": [
+    {
+      "name": "MAIN-PARA",
+      "line": 98
+    },
+    {
+      "name": "PROCESS-ENTER-KEY",
+      "line": 149
+    },
+    {
+      "name": "PROCESS-PF7-KEY",
+      "line": 237
+    },
+    {
+      "name": "PROCESS-PF8-KEY",
+      "line": 260
+    },
+    {
+      "name": "PROCESS-PAGE-FORWARD",
+      "line": 282
+    },
+    {
+      "name": "PROCESS-PAGE-BACKWARD",
+      "line": 336
+    },
+    {
+      "name": "POPULATE-USER-DATA",
+      "line": 384
+    },
+    {
+      "name": "INITIALIZE-USER-DATA",
+      "line": 446
+    },
+    {
+      "name": "RETURN-TO-PREV-SCREEN",
+      "line": 506
+    },
+    {
+      "name": "SEND-USRLST-SCREEN",
+      "line": 522
+    },
+    {
+      "name": "RECEIVE-USRLST-SCREEN",
+      "line": 549
+    },
+    {
+      "name": "POPULATE-HEADER-INFO",
+      "line": 562
+    },
+    {
+      "name": "STARTBR-USER-SEC-FILE",
+      "line": 586
+    },
+    {
+      "name": "READNEXT-USER-SEC-FILE",
+      "line": 619
+    },
+    {
+      "name": "READPREV-USER-SEC-FILE",
+      "line": 653
+    },
+    {
+      "name": "ENDBR-USER-SEC-FILE",
+      "line": 687
+    }
+  ],
+  "loc": 695,
+  "referenced_programs": [
+    "COSGN00C",
+    "COADM01C",
+    "COUSR02C",
+    "COUSR03C"
+  ],
+  "referenced_copybooks": [
+    "COCOM01Y",
+    "COUSR00",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSUSR01Y",
+    "DFHAID",
+    "DFHBMSCA"
+  ]
+}

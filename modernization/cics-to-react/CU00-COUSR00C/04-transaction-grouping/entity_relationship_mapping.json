@@ -1,0 +1,17 @@
+{
+  "entities": [
+    {
+      "entity": "User",
+      "table": "carddemo.user_security",
+      "source": "USRSEC / CSUSR01Y",
+      "key": "user_id",
+      "relationships": []
+    }
+  ],
+  "transaction_entity_map": {
+    "CU00": "USER",
+    "CU01": "USER",
+    "CU02": "USER",
+    "CU03": "USER"
+  }
+}

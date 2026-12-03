@@ -1,0 +1,26 @@
+{
+  "forms": [
+    {
+      "name": "UserListForm",
+      "page": "UserListPage",
+      "fields": [
+        {
+          "name": "searchUserId",
+          "control": "TextField",
+          "maxLength": 8,
+          "label": "Search User ID",
+          "aria-label": "Search User ID"
+        },
+        {
+          "name": "selection[userId]",
+          "control": "TextField",
+          "maxLength": 1,
+          "label": "Sel",
+          "repeat": "per row (max 10)"
+        }
+      ],
+      "submit": "ENTER",
+      "reset": null
+    }
+  ]
+}

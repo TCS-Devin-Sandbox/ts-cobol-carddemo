@@ -1,0 +1,33 @@
+{
+  "domain": "UserSecurityAdministration",
+  "react_module": "features/users",
+  "components": [
+    {
+      "transaction": "CU00",
+      "map": "COUSR0A",
+      "page": "UserListPage",
+      "children": [
+        "ScreenHeader",
+        "UserSearchForm",
+        "UserTable",
+        "MessageLine",
+        "FunctionKeyBar"
+      ]
+    },
+    {
+      "transaction": "CU01",
+      "map": "COUSR1A",
+      "page": "UserCreatePage"
+    },
+    {
+      "transaction": "CU02",
+      "map": "COUSR2A",
+      "page": "UserEditPage"
+    },
+    {
+      "transaction": "CU03",
+      "map": "COUSR3A",
+      "page": "UserDeletePage"
+    }
+  ]
+}

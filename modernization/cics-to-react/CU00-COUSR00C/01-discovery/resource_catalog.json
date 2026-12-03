@@ -1,0 +1,35 @@
+{
+  "pct": [
+    {
+      "transaction": "CU00",
+      "program": "COUSR00C",
+      "group": "CARDDEMO",
+      "source_reference": "app/csd/CARDDEMO.CSD:449"
+    }
+  ],
+  "ppt": [
+    {
+      "program": "COUSR00C",
+      "language": "COBOL",
+      "group": "CARDDEMO",
+      "source_reference": "app/csd/CARDDEMO.CSD:278"
+    },
+    {
+      "mapset": "COUSR00",
+      "group": "CARDDEMO",
+      "source_reference": "app/csd/CARDDEMO.CSD:157"
+    }
+  ],
+  "fct": [
+    {
+      "file": "USRSEC",
+      "dsname": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+      "group": "CARDDEMO",
+      "source_reference": "app/csd/CARDDEMO.CSD:88"
+    }
+  ],
+  "dct": [],
+  "tst": [],
+  "channels": [],
+  "containers": []
+}

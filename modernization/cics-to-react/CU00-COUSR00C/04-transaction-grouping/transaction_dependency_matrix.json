@@ -1,0 +1,27 @@
+{
+  "rows": [
+    "CA00",
+    "CU00",
+    "CU01",
+    "CU02",
+    "CU03"
+  ],
+  "matrix": {
+    "CA00": {
+      "CU00": "XCTL",
+      "CU01": "XCTL",
+      "CU02": "XCTL",
+      "CU03": "XCTL"
+    },
+    "CU00": {
+      "CA00": "XCTL (PF3)",
+      "CU02": "XCTL (U)",
+      "CU03": "XCTL (D)",
+      "CC00": "XCTL (no COMMAREA)"
+    }
+  },
+  "cross_domain": [
+    "CA00 (Admin Menu domain)",
+    "CC00 (Sign-on domain)"
+  ]
+}
