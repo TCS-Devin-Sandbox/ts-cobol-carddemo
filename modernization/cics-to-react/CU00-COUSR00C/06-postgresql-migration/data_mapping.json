@@ -55,7 +55,7 @@
       "length": 1,
       "target": "user_type",
       "type": "CHAR(1)",
-      "transform": "none; CHECK IN ('A','U')"
+      "transform": "none; CHECK nonblank (COUSR01C accepts any nonblank type; 'A' = admin, else regular)"
     },
     {
       "source": "SEC-USR-FILLER",

@@ -2,6 +2,6 @@
 ALTER TABLE carddemo.user_security
     ADD CONSTRAINT pk_user_security PRIMARY KEY (user_id);
 ALTER TABLE carddemo.user_security
-    ADD CONSTRAINT ck_user_security_user_type CHECK (user_type IN ('A', 'U'));
+    ADD CONSTRAINT ck_user_security_user_type CHECK (btrim(user_type) <> '');
 ALTER TABLE carddemo.user_security
     ADD CONSTRAINT ck_user_security_user_id CHECK (user_id <> '' AND user_id = rtrim(user_id));
