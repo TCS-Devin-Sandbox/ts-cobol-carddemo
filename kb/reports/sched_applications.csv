@@ -1,0 +1,14 @@
+app_id,frequency,frequency_raw,description,calendar_name,run_days,window_start,window_end,timezone,trigger_type,trigger_resource,owner_group,source_ref
+CARDDLYCLS,DAILY,DAILY,Close CICS files,,,,,,,,,SchedulerData.txt#L3
+CARDDLYBAT,DAILY,DAILY,Nightly posting,,,,,,,,,SchedulerData.txt#L12
+CARDDLYRPT,DAILY,DAILY,Daily reports,,,,,,,,,SchedulerData.txt#L27
+CARDDLYOPN,DAILY,DAILY,Reopen CICS files,,,,,,,,,SchedulerData.txt#L32
+CARDWEEKLY1,WEEKLY,WEEKLY,Backup and file audit extracts,,,,,,,,,SchedulerData.txt#L37
+CARDMTHINT,MONTHLY,MONTHLY,Month-start category balance,,,,,,,,,SchedulerData.txt#L48
+CARDMTHSTMT,MONTHLY,MONTHLY,Month-end statements,,,,,,,,,SchedulerData.txt#L54
+CARDMTHREF,MONTHLY,MONTHLY,Mid-month reference data refresh,,,,,,,,,SchedulerData.txt#L60
+CARDYEARLY1,YEARLY,YEARLY,GDG/VSAM base re-definition,,,,,,,,,SchedulerData.txt#L66
+CARDADHOC1,ADHOC,ADHOC,Manual admin/setup,,,,,,,,,SchedulerData.txt#L72
+CARDTRGFTP,TRIGGER,TRIGGER,Dataset trigger: AWS.M2.CARDDEMO.FTP.TEST,,,,,,DATASET,AWS.M2.CARDDEMO.FTP.TEST,,SchedulerData.txt#L78
+CARDCALFYE,CALENDAR,CALENDAR DATE,"31-Mar fiscal year end, calendar CARDFYCAL",CARDFYCAL,,,,,,,,SchedulerData.txt#L83
+CARDCALHOL,CALENDAR,CALENDAR DATE,Holiday calendar CARDHOLCAL,CARDHOLCAL,,,,,,,,SchedulerData.txt#L87

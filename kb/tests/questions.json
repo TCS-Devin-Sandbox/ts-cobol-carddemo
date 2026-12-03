@@ -102,6 +102,54 @@
       "expect": {
         "min_rows": 1
       }
+    },
+    {
+      "id": "sched-dlybat-order",
+      "question": "Which jobs run in CARDDLYBAT, in order?",
+      "sql": "SELECT op_no, job_name FROM sched_jobs WHERE app_id='CARDDLYBAT' ORDER BY op_no",
+      "expect": {
+        "rows": 8,
+        "contains": [
+          "POSTTRAN",
+          "INTCALC"
+        ]
+      }
+    },
+    {
+      "id": "sched-posttran-preds",
+      "question": "What must finish before POSTTRAN?",
+      "sql": "SELECT from_job FROM sched_dependencies WHERE to_job='POSTTRAN' ORDER BY 1",
+      "expect": {
+        "rows": 4,
+        "contains": [
+          "ACCTFILE",
+          "XREFFILE"
+        ]
+      }
+    },
+    {
+      "id": "sched-exceptions",
+      "question": "How many scheduler extract exceptions are there?",
+      "sql": "SELECT count(*) AS n FROM sched_exceptions",
+      "expect": {
+        "equals": 5
+      }
+    },
+    {
+      "id": "field-acct-curr-bal-writers",
+      "question": "How many programs update ACCT-CURR-BAL?",
+      "sql": "SELECT count(DISTINCT asset_id) AS n FROM field_refs WHERE field='ACCT-CURR-BAL' AND mode='write'",
+      "expect": {
+        "equals": 13
+      }
+    },
+    {
+      "id": "field-cvact01y-layout",
+      "question": "What is the record length of ACCOUNT-RECORD in CVACT01Y?",
+      "sql": "SELECT bytes FROM fields WHERE asset_id='cvact01y' AND name='ACCOUNT-RECORD'",
+      "expect": {
+        "equals": 300
+      }
     }
   ]
 }

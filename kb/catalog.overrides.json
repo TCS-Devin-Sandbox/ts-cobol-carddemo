@@ -44,6 +44,803 @@
         "business_rule_count": "Number of business rules extracted for the program"
       },
       "reviewed": true
+    },
+    {
+      "filename": "field_flows.csv",
+      "category": "",
+      "description": "Field-to-field data flow inside each program (MOVE, COMPUTE, STRING, UNSTRING, WRITE FROM ...), with line numbers.",
+      "grain": "one row per asset_id + from_field + to_field + stmt + line",
+      "key_columns": [
+        "asset_id",
+        "from_field",
+        "to_field",
+        "stmt",
+        "line"
+      ],
+      "column_notes": {
+        "from_field": "source field",
+        "to_field": "target field",
+        "stmt": "MOVE, STRING, WRITE-FROM, COMPUTE, UNSTRING, ADD, DIVIDE, REWRITE-FROM",
+        "line": "line number in path"
+      },
+      "reviewed": true,
+      "_evidence": {
+        "rows": 2700,
+        "types": {
+          "asset_id": "VARCHAR",
+          "from_field": "VARCHAR",
+          "to_field": "VARCHAR",
+          "stmt": "VARCHAR",
+          "line": "BIGINT",
+          "via": "VARCHAR",
+          "path": "VARCHAR"
+        },
+        "distinct": {
+          "asset_id": 46,
+          "from_field": 792,
+          "to_field": 1016,
+          "stmt": 9,
+          "line": 1288,
+          "via": 2,
+          "path": 48
+        },
+        "candidate_keys": [],
+        "sample": [
+          {
+            "asset_id": "cbact01c",
+            "from_field": "ACCTFILE-STATUS",
+            "to_field": "IO-STATUS",
+            "stmt": "MOVE",
+            "line": "193",
+            "via": null,
+            "path": "app/cbl/CBACT01C.cbl"
+          },
+          {
+            "asset_id": "cbact01c",
+            "from_field": "ACCT-ID",
+            "to_field": "OUT-ACCT-ID",
+            "stmt": "MOVE",
+            "line": "216",
+            "via": null,
+            "path": "app/cbl/CBACT01C.cbl"
+          },
+          {
+            "asset_id": "cbact01c",
+            "from_field": "ACCT-ACTIVE-STATUS",
+            "to_field": "OUT-ACCT-ACTIVE-STATUS",
+            "stmt": "MOVE",
+            "line": "217",
+            "via": null,
+            "path": "app/cbl/CBACT01C.cbl"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "field_refs.csv",
+      "category": "",
+      "description": "Field usage per program: how often each field is read, written or passed, and how (move, condition, arithmetic, cics, call).",
+      "grain": "one row per asset_id + field + mode + via + path",
+      "key_columns": [
+        "asset_id",
+        "field",
+        "mode",
+        "via",
+        "path"
+      ],
+      "column_notes": {
+        "asset_id": "lower-case program name",
+        "mode": "read, write or passed",
+        "uses": "statement kinds (move, condition, arithmetic, cics, call, text)",
+        "defined_in": "asset that defines the field",
+        "via": "group:<name> when used through its parent group, copy:<book> through a copybook"
+      },
+      "reviewed": true,
+      "_evidence": {
+        "rows": 18431,
+        "types": {
+          "asset_id": "VARCHAR",
+          "field": "VARCHAR",
+          "mode": "VARCHAR",
+          "count": "BIGINT",
+          "first_line": "BIGINT",
+          "defined_in": "VARCHAR",
+          "via": "VARCHAR",
+          "path": "VARCHAR",
+          "uses": "VARCHAR"
+        },
+        "distinct": {
+          "asset_id": 46,
+          "field": 5178,
+          "mode": 3,
+          "count": 32,
+          "first_line": 1714,
+          "defined_in": 105,
+          "via": 323,
+          "path": 50,
+          "uses": 52
+        },
+        "candidate_keys": [],
+        "sample": [
+          {
+            "asset_id": "cbact01c",
+            "field": "ABCODE",
+            "mode": "passed",
+            "count": "1",
+            "first_line": "410",
+            "defined_in": "cbact01c",
+            "via": null,
+            "path": "app/cbl/CBACT01C.cbl",
+            "uses": "call"
+          },
+          {
+            "asset_id": "cbact01c",
+            "field": "ABCODE",
+            "mode": "write",
+            "count": "1",
+            "first_line": "409",
+            "defined_in": "cbact01c",
+            "via": null,
+            "path": "app/cbl/CBACT01C.cbl",
+            "uses": "move"
+          },
+          {
+            "asset_id": "cbact01c",
+            "field": "ACCOUNT-RECORD",
+            "mode": "read",
+            "count": "1",
+            "first_line": "151",
+            "defined_in": "cvact01y",
+            "via": null,
+            "path": "app/cbl/CBACT01C.cbl",
+            "uses": "display"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "fields.csv",
+      "category": "",
+      "description": "Field-level record layouts: every data item of every program, copybook, DCLGEN and BMS map, with level, PIC, type, length, usage, offset, REDEFINES and OCCURS.",
+      "grain": "one row per asset_id + seq",
+      "key_columns": [
+        "asset_id",
+        "seq"
+      ],
+      "column_notes": {
+        "asset_id": "lower-case member name (program, copybook, dcl)",
+        "seq": "order of the item inside the asset",
+        "pic_type": "ALPHANUMERIC, NUMERIC, NUMERIC_EDITED, UNKNOWN (group)",
+        "bytes": "storage length in bytes",
+        "offset": "byte offset within the 01 record",
+        "copy_of": "copybook the item comes from, when expanded into a program"
+      },
+      "reviewed": true,
+      "_evidence": {
+        "rows": 11301,
+        "types": {
+          "asset_id": "VARCHAR",
+          "seq": "BIGINT",
+          "level": "VARCHAR",
+          "name": "VARCHAR",
+          "section": "VARCHAR",
+          "pic": "VARCHAR",
+          "pic_type": "VARCHAR",
+          "length": "BIGINT",
+          "decimals": "BIGINT",
+          "signed": "BOOLEAN",
+          "usage": "VARCHAR",
+          "redefines": "VARCHAR",
+          "occurs": "BIGINT",
+          "is_group": "BOOLEAN",
+          "parent": "VARCHAR",
+          "path": "VARCHAR",
+          "bytes": "BIGINT",
+          "offset": "BIGINT",
+          "copy_of": "VARCHAR",
+          "value": "VARCHAR"
+        },
+        "distinct": {
+          "asset_id": 107,
+          "seq": 748,
+          "level": 16,
+          "name": 5533,
+          "section": 3,
+          "pic": 163,
+          "pic_type": 4,
+          "length": 91,
+          "decimals": 2,
+          "signed": 2,
+          "usage": 6,
+          "redefines": 447,
+          "occurs": 12,
+          "is_group": 2,
+          "parent": 559,
+          "path": 107,
+          "bytes": 197,
+          "offset": 1100,
+          "copy_of": 0,
+          "value": 408
+        },
+        "candidate_keys": [
+          [
+            "asset_id",
+            "seq"
+          ]
+        ],
+        "sample": [
+          {
+            "asset_id": "authfrds",
+            "seq": "1",
+            "level": "01",
+            "name": "DCLAUTHFRDS",
+            "section": null,
+            "pic": null,
+            "pic_type": "UNKNOWN",
+            "length": null,
+            "decimals": null,
+            "signed": false,
+            "usage": "DISPLAY",
+            "redefines": null,
+            "occurs": null,
+            "is_group": true,
+            "parent": null,
+            "path": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl",
+            "bytes": "204",
+            "offset": "0",
+            "copy_of": null,
+            "value": null
+          },
+          {
+            "asset_id": "authfrds",
+            "seq": "2",
+            "level": "10",
+            "name": "CARD-NUM",
+            "section": null,
+            "pic": "X(16)",
+            "pic_type": "ALPHANUMERIC",
+            "length": "16",
+            "decimals": "0",
+            "signed": false,
+            "usage": "DISPLAY",
+            "redefines": null,
+            "occurs": null,
+            "is_group": false,
+            "parent": "DCLAUTHFRDS",
+            "path": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl",
+            "bytes": "16",
+            "offset": "0",
+            "copy_of": null,
+            "value": null
+          },
+          {
+            "asset_id": "authfrds",
+            "seq": "3",
+            "level": "10",
+            "name": "AUTH-TS",
+            "section": null,
+            "pic": "X(26)",
+            "pic_type": "ALPHANUMERIC",
+            "length": "26",
+            "decimals": "0",
+            "signed": false,
+            "usage": "DISPLAY",
+            "redefines": null,
+            "occurs": null,
+            "is_group": false,
+            "parent": "DCLAUTHFRDS",
+            "path": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl",
+            "bytes": "26",
+            "offset": "16",
+            "copy_of": null,
+            "value": null
+          }
+        ]
+      }
+    },
+    {
+      "filename": "sched_applications.csv",
+      "category": "",
+      "description": "Scheduler applications (OPC/TWS) from the CARDDEMO_SCHED_01 extract: one batch stream each, with frequency, run days, time window and trigger.",
+      "grain": "one row per app_id",
+      "key_columns": [
+        "app_id"
+      ],
+      "column_notes": {
+        "app_id": "scheduler application / stream name (e.g. CARDDLYBAT)",
+        "frequency": "DAILY, WEEKLY, MONTHLY, YEARLY, ADHOC, TRIGGER or CALENDAR",
+        "trigger_resource": "dataset or resource that triggers the application"
+      },
+      "reviewed": true,
+      "_evidence": {
+        "rows": 13,
+        "types": {
+          "app_id": "VARCHAR",
+          "frequency": "VARCHAR",
+          "frequency_raw": "VARCHAR",
+          "description": "VARCHAR",
+          "calendar_name": "VARCHAR",
+          "run_days": "VARCHAR",
+          "window_start": "VARCHAR",
+          "window_end": "VARCHAR",
+          "timezone": "VARCHAR",
+          "trigger_type": "VARCHAR",
+          "trigger_resource": "VARCHAR",
+          "owner_group": "VARCHAR",
+          "source_ref": "VARCHAR"
+        },
+        "distinct": {
+          "app_id": 13,
+          "frequency": 7,
+          "frequency_raw": 7,
+          "description": 13,
+          "calendar_name": 2,
+          "run_days": 0,
+          "window_start": 0,
+          "window_end": 0,
+          "timezone": 0,
+          "trigger_type": 1,
+          "trigger_resource": 1,
+          "owner_group": 0,
+          "source_ref": 13
+        },
+        "candidate_keys": [
+          [
+            "app_id"
+          ],
+          [
+            "description"
+          ],
+          [
+            "source_ref"
+          ]
+        ],
+        "sample": [
+          {
+            "app_id": "CARDDLYCLS",
+            "frequency": "DAILY",
+            "frequency_raw": "DAILY",
+            "description": "Close CICS files",
+            "calendar_name": null,
+            "run_days": null,
+            "window_start": null,
+            "window_end": null,
+            "timezone": null,
+            "trigger_type": null,
+            "trigger_resource": null,
+            "owner_group": null,
+            "source_ref": "SchedulerData.txt#L3"
+          },
+          {
+            "app_id": "CARDDLYBAT",
+            "frequency": "DAILY",
+            "frequency_raw": "DAILY",
+            "description": "Nightly posting",
+            "calendar_name": null,
+            "run_days": null,
+            "window_start": null,
+            "window_end": null,
+            "timezone": null,
+            "trigger_type": null,
+            "trigger_resource": null,
+            "owner_group": null,
+            "source_ref": "SchedulerData.txt#L12"
+          },
+          {
+            "app_id": "CARDDLYRPT",
+            "frequency": "DAILY",
+            "frequency_raw": "DAILY",
+            "description": "Daily reports",
+            "calendar_name": null,
+            "run_days": null,
+            "window_start": null,
+            "window_end": null,
+            "timezone": null,
+            "trigger_type": null,
+            "trigger_resource": null,
+            "owner_group": null,
+            "source_ref": "SchedulerData.txt#L27"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "sched_dependencies.csv",
+      "category": "",
+      "description": "Scheduler job dependencies (predecessor -> successor), within and across applications.",
+      "grain": "one row per dep_id",
+      "key_columns": [
+        "dep_id"
+      ],
+      "column_notes": {
+        "from_job": "predecessor job",
+        "to_job": "successor job",
+        "from_app": "predecessor application",
+        "to_app": "successor application",
+        "declared_in": "PRED, SUCC or BOTH: which listing section declared the dependency"
+      },
+      "reviewed": true,
+      "_evidence": {
+        "rows": 43,
+        "types": {
+          "dep_id": "VARCHAR",
+          "from_app": "VARCHAR",
+          "from_op": "VARCHAR",
+          "from_job": "VARCHAR",
+          "to_app": "VARCHAR",
+          "to_op": "VARCHAR",
+          "to_job": "VARCHAR",
+          "declared_in": "VARCHAR",
+          "dep_type": "VARCHAR",
+          "condition_expr": "VARCHAR",
+          "dep_flag_raw": "VARCHAR",
+          "source_ref": "VARCHAR"
+        },
+        "distinct": {
+          "dep_id": 43,
+          "from_app": 12,
+          "from_op": 9,
+          "from_job": 26,
+          "to_app": 13,
+          "to_op": 8,
+          "to_job": 36,
+          "declared_in": 3,
+          "dep_type": 1,
+          "condition_expr": 0,
+          "dep_flag_raw": 1,
+          "source_ref": 42
+        },
+        "candidate_keys": [
+          [
+            "dep_id"
+          ]
+        ],
+        "sample": [
+          {
+            "dep_id": "D00001",
+            "from_app": "CARDDLYCLS",
+            "from_op": "001",
+            "from_job": "*DUMMY*",
+            "to_app": "CARDDLYCLS",
+            "to_op": "010",
+            "to_job": "CLOSEFIL",
+            "declared_in": "PRED",
+            "dep_type": "NORMAL",
+            "condition_expr": null,
+            "dep_flag_raw": "A",
+            "source_ref": "SchedulerData.txt#L6"
+          },
+          {
+            "dep_id": "D00002",
+            "from_app": "CARDDLYCLS",
+            "from_op": "010",
+            "from_job": "CLOSEFIL",
+            "to_app": "CARDDLYCLS",
+            "to_op": "020",
+            "to_job": "WAITSTEP",
+            "declared_in": "BOTH",
+            "dep_type": "NORMAL",
+            "condition_expr": null,
+            "dep_flag_raw": "A",
+            "source_ref": "SchedulerData.txt#L6;SchedulerData.txt#L7"
+          },
+          {
+            "dep_id": "D00003",
+            "from_app": "CARDDLYCLS",
+            "from_op": "020",
+            "from_job": "WAITSTEP",
+            "to_app": "CARDDLYBAT",
+            "to_op": "010",
+            "to_job": "ACCTFILE",
+            "declared_in": "BOTH",
+            "dep_type": "NORMAL",
+            "condition_expr": null,
+            "dep_flag_raw": "A",
+            "source_ref": "SchedulerData.txt#L7;SchedulerData.txt#L14"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "sched_exceptions.csv",
+      "category": "",
+      "description": "Scheduler extract exceptions: orphan lines, single-sided dependencies, missing jobs.",
+      "grain": "one row per exc_id",
+      "key_columns": [
+        "exc_id"
+      ],
+      "column_notes": {
+        "exc_type": "ORPHAN_LINE, SINGLE_SIDED_DEPENDENCY, MISSING_JOB",
+        "object_name": "job or dependency id the exception is about"
+      },
+      "reviewed": true,
+      "_evidence": {
+        "rows": 5,
+        "types": {
+          "exc_id": "VARCHAR",
+          "severity": "VARCHAR",
+          "exc_type": "VARCHAR",
+          "app_id": "VARCHAR",
+          "object_name": "VARCHAR",
+          "message": "VARCHAR",
+          "source_ref": "VARCHAR"
+        },
+        "distinct": {
+          "exc_id": 5,
+          "severity": 2,
+          "exc_type": 3,
+          "app_id": 4,
+          "object_name": 5,
+          "message": 5,
+          "source_ref": 4
+        },
+        "candidate_keys": [
+          [
+            "exc_id"
+          ],
+          [
+            "object_name"
+          ],
+          [
+            "message"
+          ]
+        ],
+        "sample": [
+          {
+            "exc_id": "E00001",
+            "severity": "INFO",
+            "exc_type": "ORPHAN_LINE",
+            "app_id": "CARDDLYCLS",
+            "object_name": "CLOSEFIL",
+            "message": "Successor-only line 010 CLOSEFIL with no current operation in CARDDLYCLS",
+            "source_ref": "SchedulerData.txt#L5"
+          },
+          {
+            "exc_id": "E00002",
+            "severity": "INFO",
+            "exc_type": "SINGLE_SIDED_DEPENDENCY",
+            "app_id": "CARDMTHSTMT",
+            "object_name": "D00026",
+            "message": "TRANIDX -> CREASTMT declared only as PRED",
+            "source_ref": "SchedulerData.txt#L56"
+          },
+          {
+            "exc_id": "E00003",
+            "severity": "INFO",
+            "exc_type": "SINGLE_SIDED_DEPENDENCY",
+            "app_id": "CARDCALFYE",
+            "object_name": "D00040",
+            "message": "TRANIDX -> TRANFILE declared only as PRED",
+            "source_ref": "SchedulerData.txt#L85"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "sched_jobs.csv",
+      "category": "",
+      "description": "Scheduler operations: each job in each scheduler application, with operation number, workstation, anchor flags, JCL member and timing.",
+      "grain": "one row per job_key (app_id.op_no)",
+      "key_columns": [
+        "job_key"
+      ],
+      "column_notes": {
+        "job_key": "app_id.op_no",
+        "op_no": "operation number inside the application",
+        "job_name": "JCL job name; *DUMMY* = start/end anchor",
+        "is_anchor": "Y for START/END dummy operations",
+        "workstation": "OPC workstation (SYSA, NOEX ...)"
+      },
+      "reviewed": true,
+      "_evidence": {
+        "rows": 46,
+        "types": {
+          "job_key": "VARCHAR",
+          "app_id": "VARCHAR",
+          "op_no": "VARCHAR",
+          "job_name": "VARCHAR",
+          "workstation": "VARCHAR",
+          "is_anchor": "VARCHAR",
+          "anchor_type": "VARCHAR",
+          "jcl_member": "VARCHAR",
+          "job_description": "VARCHAR",
+          "earliest_start": "VARCHAR",
+          "deadline": "VARCHAR",
+          "avg_duration_min": "VARCHAR",
+          "max_duration_min": "VARCHAR",
+          "calendar_override": "VARCHAR",
+          "source_ref": "VARCHAR"
+        },
+        "distinct": {
+          "job_key": 46,
+          "app_id": 13,
+          "op_no": 9,
+          "job_name": 38,
+          "workstation": 3,
+          "is_anchor": 2,
+          "anchor_type": 2,
+          "jcl_member": 0,
+          "job_description": 0,
+          "earliest_start": 0,
+          "deadline": 0,
+          "avg_duration_min": 0,
+          "max_duration_min": 0,
+          "calendar_override": 0,
+          "source_ref": 43
+        },
+        "candidate_keys": [
+          [
+            "job_key"
+          ]
+        ],
+        "sample": [
+          {
+            "job_key": "CARDDLYCLS.001",
+            "app_id": "CARDDLYCLS",
+            "op_no": "001",
+            "job_name": "*DUMMY*",
+            "workstation": "NOEX",
+            "is_anchor": "Y",
+            "anchor_type": "START",
+            "jcl_member": null,
+            "job_description": null,
+            "earliest_start": null,
+            "deadline": null,
+            "avg_duration_min": null,
+            "max_duration_min": null,
+            "calendar_override": null,
+            "source_ref": "SchedulerData.txt#L6"
+          },
+          {
+            "job_key": "CARDDLYCLS.010",
+            "app_id": "CARDDLYCLS",
+            "op_no": "010",
+            "job_name": "CLOSEFIL",
+            "workstation": "SYSA",
+            "is_anchor": "N",
+            "anchor_type": null,
+            "jcl_member": null,
+            "job_description": null,
+            "earliest_start": null,
+            "deadline": null,
+            "avg_duration_min": null,
+            "max_duration_min": null,
+            "calendar_override": null,
+            "source_ref": "SchedulerData.txt#L5;SchedulerData.txt#L6;SchedulerData.txt#L7"
+          },
+          {
+            "job_key": "CARDDLYCLS.020",
+            "app_id": "CARDDLYCLS",
+            "op_no": "020",
+            "job_name": "WAITSTEP",
+            "workstation": "SYSA",
+            "is_anchor": "N",
+            "anchor_type": null,
+            "jcl_member": null,
+            "job_description": null,
+            "earliest_start": null,
+            "deadline": null,
+            "avg_duration_min": null,
+            "max_duration_min": null,
+            "calendar_override": null,
+            "source_ref": "SchedulerData.txt#L6;SchedulerData.txt#L7;SchedulerData.txt#L14;SchedulerData.txt#L15;SchedulerData.txt#L16;SchedulerData.txt#L17"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "sched_run_manifest.csv",
+      "category": "",
+      "description": "Extract manifest of the scheduler pack: product, layout, line counts and coverage check.",
+      "grain": "one row per extract run",
+      "key_columns": [
+        "run_id"
+      ],
+      "column_notes": {
+        "scheduler_product": "OPC_TWS for CardDemo",
+        "line_coverage_check": "PASS when every source line was classified"
+      },
+      "reviewed": true,
+      "_evidence": {
+        "rows": 1,
+        "types": {
+          "schema_version": "DOUBLE",
+          "adapter_version": "DOUBLE",
+          "run_id": "VARCHAR",
+          "portfolio": "VARCHAR",
+          "scheduler_product": "VARCHAR",
+          "layout_profile": "VARCHAR",
+          "source_files": "VARCHAR",
+          "extract_timestamp": "VARCHAR",
+          "total_source_lines": "BIGINT",
+          "lines_header": "BIGINT",
+          "lines_separator": "BIGINT",
+          "lines_blank": "BIGINT",
+          "lines_section": "BIGINT",
+          "lines_data": "BIGINT",
+          "lines_message": "BIGINT",
+          "lines_unparseable": "BIGINT",
+          "application_count": "BIGINT",
+          "job_count": "BIGINT",
+          "anchor_count": "BIGINT",
+          "dependency_count": "BIGINT",
+          "resource_count": "BIGINT",
+          "exception_count": "BIGINT",
+          "line_coverage_check": "VARCHAR",
+          "optional_fields_populated": "VARCHAR"
+        },
+        "distinct": {
+          "schema_version": 1,
+          "adapter_version": 1,
+          "run_id": 1,
+          "portfolio": 1,
+          "scheduler_product": 1,
+          "layout_profile": 1,
+          "source_files": 1,
+          "extract_timestamp": 0,
+          "total_source_lines": 1,
+          "lines_header": 1,
+          "lines_separator": 1,
+          "lines_blank": 1,
+          "lines_section": 1,
+          "lines_data": 1,
+          "lines_message": 1,
+          "lines_unparseable": 1,
+          "application_count": 1,
+          "job_count": 1,
+          "anchor_count": 1,
+          "dependency_count": 1,
+          "resource_count": 1,
+          "exception_count": 1,
+          "line_coverage_check": 1,
+          "optional_fields_populated": 1
+        },
+        "candidate_keys": [
+          [
+            "schema_version"
+          ],
+          [
+            "adapter_version"
+          ],
+          [
+            "run_id"
+          ],
+          [
+            "portfolio"
+          ],
+          [
+            "scheduler_product"
+          ]
+        ],
+        "sample": [
+          {
+            "schema_version": 1,
+            "adapter_version": 1,
+            "run_id": "CARDDEMO_SCHED_01",
+            "portfolio": "CARDDEMO",
+            "scheduler_product": "OPC_TWS",
+            "layout_profile": "PRED_APP_SUCC_COLUMNAR_V1",
+            "source_files": "SchedulerData.txt",
+            "extract_timestamp": null,
+            "total_source_lines": "93",
+            "lines_header": "1",
+            "lines_separator": "28",
+            "lines_blank": "0",
+            "lines_section": "13",
+            "lines_data": "50",
+            "lines_message": "1",
+            "lines_unparseable": "0",
+            "application_count": "13",
+            "job_count": "46",
+            "anchor_count": "8",
+            "dependency_count": "43",
+            "resource_count": "0",
+            "exception_count": "5",
+            "line_coverage_check": "PASS",
+            "optional_fields_populated": "sched_run_manifest.portfolio;sched_applications.description;sched_applications.calendar_name;sched_applications.trigger_type;sched_applications.trigger_resource;sched_jobs.workstation;sched_jobs.anchor_type;sched_dependencies.dep_flag_raw;sched_exceptions.app_id;sched_exceptions.object_name"
+          }
+        ]
+      }
     }
   ]
 }
