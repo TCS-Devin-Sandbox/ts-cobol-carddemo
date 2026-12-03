@@ -17,9 +17,9 @@
   },
   "known_gaps": [
     "Report CSVs cover the core app only (29 programs, 36 jobs). The source index also covers app/app-transaction-type-db2, app/app-authorization-ims-db2-mq and app/app-vsam-mq (20 programs and 14 jobs not in the reports, see index/build-report.md), so Db2/IMS/MQ facts for those come only from kb_source_files / kb_source_refs and their source, not from the report tables.",
-    "No scheduler data in the report CSVs: job order there comes only from dataset lineage. CA-7 and Control-M definitions exist in source (app/scheduler/CardDemo.ca7, CardDemo.controlm) but are not parsed.",
+    "Scheduler definitions are parsed from source (app/scheduler/CardDemo.ca7 and CardDemo.controlm) into kb_sched_jobs / kb_sched_edges; the report CSVs have no scheduler data, so job order questions use those tables (or kb_v_job).",
     "COCRDSEC (transaction CDV1) is defined in app/csd/CARDDEMO.CSD but has no program source.",
-    "Menu XCTL targets in COMEN01C/COADM01C are table-driven (CICS_XCTL_DYNAMIC in kb_source_refs; candidates in InventoryR6_Program_unresolved_references).",
+    "Dynamic CALL/LINK/XCTL targets are listed in kb_dynamic_targets / kb_v_call_graph as candidates found in the code (VALUE, MOVE literal, menu tables in COMEN02Y/COADM02Y), each with its evidence line; which candidate runs depends on run-time data. CBTRNDYN's CALL WS-PGM-NAME comes from PARM and stays unresolved.",
     "Business rules in the reports and BRDs are code-extracted, not business-validated."
   ],
   "sql_hints": [

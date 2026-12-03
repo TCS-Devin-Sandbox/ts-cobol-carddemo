@@ -1,8 +1,8 @@
 {
-  "loaded_utc": "2026-11-30T06:58:47Z",
-  "input_hash": "c7fd48a68c31cc7a3f0416faf2ab1f6e69ad6af292b5dc4a6e5a4384ca206bc4",
-  "csv_count": 72,
-  "tables_loaded": 72,
+  "loaded_utc": "2026-12-03T16:04:02Z",
+  "input_hash": "44c46f7ef5caf4257f3a18dc8534c1853e022d37c01fabb538e1a52e20a1126a",
+  "csv_count": 80,
+  "tables_loaded": 80,
   "catalog_files_missing": [],
   "scope_check": {
     "Customer_Name": {
@@ -81,10 +81,8 @@
       "missing_columns": [],
       "extra_columns": [],
       "sha256": "80bb2b0a9060727a929542b94e068d29eab4100c1de97763ca4a2d7e58406a8b",
-      "status": "warn",
-      "issues": [
-        "not in schema catalog"
-      ]
+      "status": "ok",
+      "issues": []
     },
     {
       "file": "DatabaseR1_Job_program_db2.csv",
@@ -359,10 +357,8 @@
       "missing_columns": [],
       "extra_columns": [],
       "sha256": "a1b80e2578e64ced2545b248a4feb390cb906f2c0d4c99052d0c3dc19b43f843",
-      "status": "warn",
-      "issues": [
-        "not in schema catalog"
-      ]
+      "status": "ok",
+      "issues": []
     },
     {
       "file": "Online ResourcesR1_Program_transaction_dependencies.csv",
@@ -457,10 +453,8 @@
       "missing_columns": [],
       "extra_columns": [],
       "sha256": "1940cff23e2e2baf45bae91af987312f6beb2165f55eb47d2dcd77ca2c6bba13",
-      "status": "warn",
-      "issues": [
-        "not in schema catalog"
-      ]
+      "status": "ok",
+      "issues": []
     },
     {
       "file": "ProgramR3_Program_copybook_dependencies.csv",
@@ -885,6 +879,42 @@
       "issues": []
     },
     {
+      "file": "field_flows.csv",
+      "table": "field_flows",
+      "in_catalog": false,
+      "csv_rows": 2700,
+      "db_rows": 2700,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "be1850776303c73d2a8bd5a912e463c571d1da5d4d2d22d5bc27ff01f7393cba",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "field_refs.csv",
+      "table": "field_refs",
+      "in_catalog": false,
+      "csv_rows": 18431,
+      "db_rows": 18431,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "969de73ef9bb85b8ecb599a297f39b80beb900da7be11699083a3af52abebc30",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "fields.csv",
+      "table": "fields",
+      "in_catalog": false,
+      "csv_rows": 11301,
+      "db_rows": 11301,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "cb7157325c9adadc76a3a5f618164d002c2c0f6e0cf93cab47217c1ff75ae431",
+      "status": "ok",
+      "issues": []
+    },
+    {
       "file": "mf_inventory_report.csv",
       "table": "mf_inventory_report",
       "in_catalog": true,
@@ -917,6 +947,66 @@
       "missing_columns": [],
       "extra_columns": [],
       "sha256": "be9bf957aa7ef35750afb0eb1a26834585ae7d29e8484179c427dd22686eac4e",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "sched_applications.csv",
+      "table": "sched_applications",
+      "in_catalog": false,
+      "csv_rows": 13,
+      "db_rows": 13,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "a1bd6263bf45f6fe3dfc1aefde16de8588a8f0aae730045e03115bcabce7d753",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "sched_dependencies.csv",
+      "table": "sched_dependencies",
+      "in_catalog": false,
+      "csv_rows": 43,
+      "db_rows": 43,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "d2956c2f82066f8a4e8d57595d510ac995656e3346aa3d56c870392b9753d91a",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "sched_exceptions.csv",
+      "table": "sched_exceptions",
+      "in_catalog": false,
+      "csv_rows": 5,
+      "db_rows": 5,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "9de2b818b55c63a66ed4fda3d2197254f12cc90f72865f30cc491b499c2bbd66",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "sched_jobs.csv",
+      "table": "sched_jobs",
+      "in_catalog": false,
+      "csv_rows": 46,
+      "db_rows": 46,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "db1a15f77a12015b11620493daf578ab2936072dc6b84399449583138bc02b9c",
+      "status": "ok",
+      "issues": []
+    },
+    {
+      "file": "sched_run_manifest.csv",
+      "table": "sched_run_manifest",
+      "in_catalog": false,
+      "csv_rows": 1,
+      "db_rows": 1,
+      "missing_columns": [],
+      "extra_columns": [],
+      "sha256": "e78359f4e07eb21e1bf31805ddd63ca8ea2cfd967b277be3f77402962b24392c",
       "status": "ok",
       "issues": []
     }

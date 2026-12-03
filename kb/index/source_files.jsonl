@@ -1,245 +1,245 @@
-{"path": "app/app-authorization-ims-db2-mq/README.md", "member": "README", "type": "DOC", "lines": 358, "sha256": "6e36d62967a592c6", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/bms/COPAU00.bms", "member": "COPAU00", "type": "BMS", "lines": 515, "sha256": "402516c3203e3940", "defines": ["MAP:COPAU0A", "MAPSET:COPAU00"]}
-{"path": "app/app-authorization-ims-db2-mq/bms/COPAU01.bms", "member": "COPAU01", "type": "BMS", "lines": 294, "sha256": "35b86cd8d764c831", "defines": ["MAP:COPAU1A", "MAPSET:COPAU01"]}
-{"path": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl", "member": "CBPAUP0C", "type": "COBOL", "lines": 386, "sha256": "309468a5c4745f92", "defines": ["PROGRAM:CBPAUP0C"]}
-{"path": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl", "member": "COPAUA0C", "type": "COBOL", "lines": 1026, "sha256": "224856ce6ef1b741", "defines": ["PROGRAM:COPAUA0C"]}
-{"path": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl", "member": "COPAUS0C", "type": "COBOL", "lines": 1032, "sha256": "7ab6dadad6d9d738", "defines": ["PROGRAM:COPAUS0C"]}
-{"path": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl", "member": "COPAUS1C", "type": "COBOL", "lines": 604, "sha256": "27a969cbee69426f", "defines": ["PROGRAM:COPAUS1C"]}
-{"path": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl", "member": "COPAUS2C", "type": "COBOL", "lines": 244, "sha256": "57232060f8bdaecc", "defines": ["PROGRAM:COPAUS2C"]}
-{"path": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL", "member": "DBUNLDGS", "type": "COBOL", "lines": 366, "sha256": "13c409d1b14b52c4", "defines": ["PROGRAM:DBUNLDGS"]}
-{"path": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL", "member": "PAUDBLOD", "type": "COBOL", "lines": 369, "sha256": "5694a2ed8a12dd4d", "defines": ["PROGRAM:PAUDBLOD"]}
-{"path": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL", "member": "PAUDBUNL", "type": "COBOL", "lines": 317, "sha256": "cf174417cd833193", "defines": ["PROGRAM:PAUDBUNL"]}
-{"path": "app/app-authorization-ims-db2-mq/cpy-bms/COPAU00.cpy", "member": "COPAU00", "type": "BMS_COPYBOOK", "lines": 764, "sha256": "7bd332d0966e4b0a", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/cpy-bms/COPAU01.cpy", "member": "COPAU01", "type": "BMS_COPYBOOK", "lines": 344, "sha256": "bee60b3bfeb37d5d", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/cpy/CCPAUERY.cpy", "member": "CCPAUERY", "type": "COPYBOOK", "lines": 40, "sha256": "df7164d2732832f1", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/cpy/CCPAURLY.cpy", "member": "CCPAURLY", "type": "COPYBOOK", "lines": 24, "sha256": "8d661ea459eff6c2", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/cpy/CCPAURQY.cpy", "member": "CCPAURQY", "type": "COPYBOOK", "lines": 36, "sha256": "f51a28f11413bde1", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy", "member": "CIPAUDTY", "type": "COPYBOOK", "lines": 54, "sha256": "5d67c37c828dc227", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy", "member": "CIPAUSMY", "type": "COPYBOOK", "lines": 31, "sha256": "bb6eea3270e29ba4", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy", "member": "IMSFUNCS", "type": "COPYBOOK", "lines": 27, "sha256": "5ea447d14d95fd60", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/cpy/PADFLPCB.CPY", "member": "PADFLPCB", "type": "COPYBOOK", "lines": 26, "sha256": "616e5d500d4a4c8e", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/cpy/PASFLPCB.CPY", "member": "PASFLPCB", "type": "COPYBOOK", "lines": 26, "sha256": "5bb13aa1fe948ba7", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY", "member": "PAUTBPCB", "type": "COPYBOOK", "lines": 26, "sha256": "a8fa31077ee1c72e", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd", "member": "CRDDEMO2", "type": "CSD", "lines": 79, "sha256": "cbad07ddd49ec385", "defines": ["MAPSET:COPAU00", "MAPSET:COPAU01", "PROGRAM:COPAUA0C", "PROGRAM:COPAUS0C", "PROGRAM:COPAUS1C", "PROGRAM:COPAUS2C", "TRANSACTION:CP00", "TRANSACTION:CPVD", "TRANSACTION:CPVS"]}
-{"path": "app/app-authorization-ims-db2-mq/data/EBCDIC/AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0.dat", "member": "AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0", "type": "DATA", "lines": 0, "sha256": "cce00a6c86b3e02e", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl", "member": "AUTHFRDS", "type": "DCLGEN", "lines": 89, "sha256": "737c2bb757ef2569", "defines": ["TABLE:CARDDEMO.AUTHFRDS"]}
-{"path": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl", "member": "AUTHFRDS", "type": "DDL", "lines": 28, "sha256": "1634f898360955f3", "defines": ["TABLE:CARDDEMO.AUTHFRDS"]}
-{"path": "app/app-authorization-ims-db2-mq/ddl/XAUTHFRD.ddl", "member": "XAUTHFRD", "type": "DDL", "lines": 4, "sha256": "880bb53afed368bd", "defines": []}
-{"path": "app/app-authorization-ims-db2-mq/ims/DBPAUTP0.dbd", "member": "DBPAUTP0", "type": "DBD", "lines": 41, "sha256": "ff82e8b3c1ab201d", "defines": ["DBD:DBPAUTP0"]}
-{"path": "app/app-authorization-ims-db2-mq/ims/DBPAUTX0.dbd", "member": "DBPAUTX0", "type": "DBD", "lines": 34, "sha256": "1d3b9ee54df4b194", "defines": ["DBD:DBPAUTX0"]}
-{"path": "app/app-authorization-ims-db2-mq/ims/DLIGSAMP.PSB", "member": "DLIGSAMP", "type": "PSB", "lines": 24, "sha256": "91364b8470713d9a", "defines": ["PSB:DLIGSAMP"]}
-{"path": "app/app-authorization-ims-db2-mq/ims/PADFLDBD.DBD", "member": "PADFLDBD", "type": "DBD", "lines": 30, "sha256": "e6c92f519226c515", "defines": ["DBD:PADFLDBD"]}
-{"path": "app/app-authorization-ims-db2-mq/ims/PASFLDBD.DBD", "member": "PASFLDBD", "type": "DBD", "lines": 30, "sha256": "5f60cacbb75e831e", "defines": ["DBD:PASFLDBD"]}
-{"path": "app/app-authorization-ims-db2-mq/ims/PAUTBUNL.PSB", "member": "PAUTBUNL", "type": "PSB", "lines": 22, "sha256": "7158d35332de8321", "defines": ["PSB:PAUTBUNL"]}
-{"path": "app/app-authorization-ims-db2-mq/ims/PSBPAUTB.psb", "member": "PSBPAUTB", "type": "PSB", "lines": 21, "sha256": "d88a628f8d2c9491", "defines": ["PSB:PSBPAUTB"]}
-{"path": "app/app-authorization-ims-db2-mq/ims/PSBPAUTL.psb", "member": "PSBPAUTL", "type": "PSB", "lines": 21, "sha256": "8b08e5d0a33bff94", "defines": ["PSB:PSBPAUTL"]}
-{"path": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl", "member": "CBPAUP0J", "type": "JCL", "lines": 47, "sha256": "99e84914708d330f", "defines": ["JOB:CBPAUP0J"]}
-{"path": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl", "member": "DBPAUTP0", "type": "JCL", "lines": 47, "sha256": "58539078f5e86b3a", "defines": ["JOB:DBPAUTP0"]}
-{"path": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL", "member": "LOADPADB", "type": "JCL", "lines": 51, "sha256": "39148453bd6d2970", "defines": ["JOB:LOADPADB"]}
-{"path": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL", "member": "UNLDGSAM", "type": "JCL", "lines": 53, "sha256": "d1e6a1d45659be1d", "defines": ["JOB:UNLDGSAM"]}
-{"path": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL", "member": "UNLDPADB", "type": "JCL", "lines": 69, "sha256": "3fa6ee3e8f1fb868", "defines": ["JOB:UNLDPADB"]}
-{"path": "app/app-transaction-type-db2/README.md", "member": "README", "type": "DOC", "lines": 149, "sha256": "bce4004c83814888", "defines": []}
-{"path": "app/app-transaction-type-db2/bms/COTRTLI.bms", "member": "COTRTLI", "type": "BMS", "lines": 338, "sha256": "5867235e382d6fc5", "defines": ["MAP:CTRTLIA", "MAPSET:COTRTLI"]}
-{"path": "app/app-transaction-type-db2/bms/COTRTUP.bms", "member": "COTRTUP", "type": "BMS", "lines": 137, "sha256": "1496a35f219e92b5", "defines": ["MAP:CTRTUPA", "MAPSET:COTRTUP"]}
-{"path": "app/app-transaction-type-db2/cbl/CBTRNDYN.cbl", "member": "CBTRNDYN", "type": "COBOL", "lines": 103, "sha256": "b7ffcf07ab20bc80", "defines": ["PROGRAM:CBTRNDYN"]}
-{"path": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "member": "COBTUPDT", "type": "COBOL", "lines": 237, "sha256": "0213fd5718c6aadd", "defines": ["PROGRAM:COBTUPDT"]}
-{"path": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl", "member": "COTRTLIC", "type": "COBOL", "lines": 2098, "sha256": "916a5fe2279ad626", "defines": []}
-{"path": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "member": "COTRTUPC", "type": "COBOL", "lines": 1702, "sha256": "c16e40c391c0ad2d", "defines": []}
-{"path": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy", "member": "COTRTLI", "type": "BMS_COPYBOOK", "lines": 500, "sha256": "ece821940dafaf82", "defines": []}
-{"path": "app/app-transaction-type-db2/cpy-bms/COTRTUP.cpy", "member": "COTRTUP", "type": "BMS_COPYBOOK", "lines": 200, "sha256": "36f1acf35569976b", "defines": []}
-{"path": "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy", "member": "CSDB2RPY", "type": "COPYBOOK", "lines": 89, "sha256": "6f7d0bd7de7d860e", "defines": []}
-{"path": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy", "member": "CSDB2RWY", "type": "COPYBOOK", "lines": 46, "sha256": "ba1e08f4f6ab8505", "defines": []}
-{"path": "app/app-transaction-type-db2/csd/CRDDEMOD.csd", "member": "CRDDEMOD", "type": "CSD", "lines": 60, "sha256": "d9f1bd3b2a9bf546", "defines": ["MAPSET:COTRTLI", "MAPSET:COTRTUP", "PROGRAM:COTRTLIC", "PROGRAM:COTRTUPC", "TRANSACTION:CTLI", "TRANSACTION:CTTU"]}
-{"path": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl", "member": "DB2CREAT", "type": "CONTROL", "lines": 106, "sha256": "e6f3b60dc712f29f", "defines": []}
-{"path": "app/app-transaction-type-db2/ctl/DB2FREE.ctl", "member": "DB2FREE", "type": "CONTROL", "lines": 19, "sha256": "042337a66816194c", "defines": []}
-{"path": "app/app-transaction-type-db2/ctl/DB2LTCAT.ctl", "member": "DB2LTCAT", "type": "CONTROL", "lines": 39, "sha256": "1e0d56c17d52a71b", "defines": []}
-{"path": "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl", "member": "DB2LTTYP", "type": "CONTROL", "lines": 24, "sha256": "65d7c9b86b82d6b8", "defines": []}
-{"path": "app/app-transaction-type-db2/ctl/DB2TEP41.ctl", "member": "DB2TEP41", "type": "CONTROL", "lines": 18, "sha256": "703636f7e6e5781f", "defines": []}
-{"path": "app/app-transaction-type-db2/ctl/DB2TIAD1.ctl", "member": "DB2TIAD1", "type": "CONTROL", "lines": 17, "sha256": "4fcd0636295fded6", "defines": []}
-{"path": "app/app-transaction-type-db2/ctl/REPROCT.ctl", "member": "REPROCT", "type": "CONTROL", "lines": 15, "sha256": "5c6b8f26aa53c231", "defines": []}
-{"path": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl", "member": "DCLTRCAT", "type": "DCLGEN", "lines": 54, "sha256": "54bc32fd11e1d01b", "defines": ["TABLE:CARDDEMO.TRANSACTION_TYPE_CATEGORY"]}
-{"path": "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl", "member": "DCLTRTYP", "type": "DCLGEN", "lines": 49, "sha256": "4c61f60bdf03ba3c", "defines": ["TABLE:CARDDEMO.TRANSACTION_TYPE"]}
-{"path": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl", "member": "TRNTYCAT", "type": "DDL", "lines": 7, "sha256": "705282e92ca4476f", "defines": ["TABLE:CARDDEMO.TRANSACTION_TYPE_CATEGORY"]}
-{"path": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl", "member": "TRNTYPE", "type": "DDL", "lines": 4, "sha256": "a30d00de6818c0fd", "defines": ["TABLE:CARDDEMO.TRANSACTION_TYPE"]}
-{"path": "app/app-transaction-type-db2/ddl/XTRNTYCAT.ddl", "member": "XTRNTYCAT", "type": "DDL", "lines": 5, "sha256": "da6bf619058d5161", "defines": []}
-{"path": "app/app-transaction-type-db2/ddl/XTRNTYPE.ddl", "member": "XTRNTYPE", "type": "DDL", "lines": 5, "sha256": "794f587eb2f32ce2", "defines": []}
-{"path": "app/app-transaction-type-db2/jcl/CREADB21.jcl", "member": "CREADB21", "type": "JCL", "lines": 84, "sha256": "9ca64a0007f94cee", "defines": ["JOB:CREADB2"]}
-{"path": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "member": "MNTTRDB2", "type": "JCL", "lines": 30, "sha256": "9e8a11746c47ea76", "defines": ["JOB:MNTTRDB2"]}
-{"path": "app/app-transaction-type-db2/jcl/MNTTRDYN.jcl", "member": "MNTTRDYN", "type": "JCL", "lines": 39, "sha256": "c5d3fe671e0fe70e", "defines": ["JOB:MNTTRDYN"]}
-{"path": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl", "member": "TRANEXTR", "type": "JCL", "lines": 122, "sha256": "11649702d1a495e5", "defines": ["JOB:TRANEXTR"]}
-{"path": "app/app-vsam-mq/README.md", "member": "README", "type": "DOC", "lines": 144, "sha256": "9b778769f36676fb", "defines": []}
-{"path": "app/app-vsam-mq/cbl/COACCT01.cbl", "member": "COACCT01", "type": "COBOL", "lines": 620, "sha256": "92776ed2801da114", "defines": ["PROGRAM:COACCT01"]}
-{"path": "app/app-vsam-mq/cbl/CODATE01.cbl", "member": "CODATE01", "type": "COBOL", "lines": 524, "sha256": "97fcba3faa272c98", "defines": ["PROGRAM:CODATE01"]}
-{"path": "app/app-vsam-mq/csd/CRDDEMOM.csd", "member": "CRDDEMOM", "type": "CSD", "lines": 41, "sha256": "791321f5d1da93bd", "defines": ["LIBRARY:CARDDLIB", "PROGRAM:COACCT01", "PROGRAM:CODATE01", "TRANSACTION:CDRA", "TRANSACTION:CDRD"]}
-{"path": "app/asm/COBDATFT.asm", "member": "COBDATFT", "type": "ASM", "lines": 84, "sha256": "f0f69d4e8a3cd5b3", "defines": ["CSECT:COBDATFT"]}
-{"path": "app/asm/MVSWAIT.asm", "member": "MVSWAIT", "type": "ASM", "lines": 30, "sha256": "7ce0239ae81d44e6", "defines": []}
-{"path": "app/bms/COACTUP.bms", "member": "COACTUP", "type": "BMS", "lines": 512, "sha256": "60b261bd2d0c6c85", "defines": ["MAP:CACTUPA", "MAPSET:COACTUP"]}
-{"path": "app/bms/COACTVW.bms", "member": "COACTVW", "type": "BMS", "lines": 378, "sha256": "e229c1b4c9d3f52a", "defines": ["MAP:CACTVWA", "MAPSET:COACTVW"]}
-{"path": "app/bms/COADM01.bms", "member": "COADM01", "type": "BMS", "lines": 167, "sha256": "44a3f209e7fa8445", "defines": ["MAP:COADM1A", "MAPSET:COADM01"]}
-{"path": "app/bms/COBIL00.bms", "member": "COBIL00", "type": "BMS", "lines": 141, "sha256": "f2101ff2143cd474", "defines": ["MAP:COBIL0A", "MAPSET:COBIL00"]}
-{"path": "app/bms/COCRDLI.bms", "member": "COCRDLI", "type": "BMS", "lines": 344, "sha256": "b73a1ebb2ec327db", "defines": ["MAP:CCRDLIA", "MAPSET:COCRDLI"]}
-{"path": "app/bms/COCRDSL.bms", "member": "COCRDSL", "type": "BMS", "lines": 157, "sha256": "93feec4d134e991a", "defines": ["MAP:CCRDSLA", "MAPSET:COCRDSL"]}
-{"path": "app/bms/COCRDUP.bms", "member": "COCRDUP", "type": "BMS", "lines": 172, "sha256": "e82235cab015fc38", "defines": ["MAP:CCRDUPA", "MAPSET:COCRDUP"]}
-{"path": "app/bms/COMEN01.bms", "member": "COMEN01", "type": "BMS", "lines": 167, "sha256": "f87af09e6f60ab19", "defines": ["MAP:COMEN1A", "MAPSET:COMEN01"]}
-{"path": "app/bms/CORPT00.bms", "member": "CORPT00", "type": "BMS", "lines": 231, "sha256": "3ae6f0a2db62f64c", "defines": ["MAP:CORPT0A", "MAPSET:CORPT00"]}
-{"path": "app/bms/COSGN00.bms", "member": "COSGN00", "type": "BMS", "lines": 210, "sha256": "6747ba57e45fed7e", "defines": ["MAP:COSGN0A", "MAPSET:COSGN00"]}
-{"path": "app/bms/COTRN00.bms", "member": "COTRN00", "type": "BMS", "lines": 464, "sha256": "6f914caf567937cd", "defines": ["MAP:COTRN0A", "MAPSET:COTRN00"]}
-{"path": "app/bms/COTRN01.bms", "member": "COTRN01", "type": "BMS", "lines": 273, "sha256": "be0749c98ec7d60a", "defines": ["MAP:COTRN1A", "MAPSET:COTRN01"]}
-{"path": "app/bms/COTRN02.bms", "member": "COTRN02", "type": "BMS", "lines": 307, "sha256": "8b46b5ae879119b9", "defines": ["MAP:COTRN2A", "MAPSET:COTRN02"]}
-{"path": "app/bms/COUSR00.bms", "member": "COUSR00", "type": "BMS", "lines": 463, "sha256": "82a453530e4457e4", "defines": ["MAP:COUSR0A", "MAPSET:COUSR00"]}
-{"path": "app/bms/COUSR01.bms", "member": "COUSR01", "type": "BMS", "lines": 164, "sha256": "f79efda027a728fa", "defines": ["MAP:COUSR1A", "MAPSET:COUSR01"]}
-{"path": "app/bms/COUSR02.bms", "member": "COUSR02", "type": "BMS", "lines": 169, "sha256": "324ff2e74f580d06", "defines": ["MAP:COUSR2A", "MAPSET:COUSR02"]}
-{"path": "app/bms/COUSR03.bms", "member": "COUSR03", "type": "BMS", "lines": 153, "sha256": "95f557d76cb48275", "defines": ["MAP:COUSR3A", "MAPSET:COUSR03"]}
-{"path": "app/catlg/LISTCAT.txt", "member": "LISTCAT", "type": "OTHER", "lines": 3956, "sha256": "d207911955e1198e", "defines": []}
-{"path": "app/cbl/CBACT01C.cbl", "member": "CBACT01C", "type": "COBOL", "lines": 430, "sha256": "f8eb6e3a561ff96a", "defines": ["PROGRAM:CBACT01C"]}
-{"path": "app/cbl/CBACT02C.cbl", "member": "CBACT02C", "type": "COBOL", "lines": 178, "sha256": "d290cbbbec1e2585", "defines": ["PROGRAM:CBACT02C"]}
-{"path": "app/cbl/CBACT03C.cbl", "member": "CBACT03C", "type": "COBOL", "lines": 178, "sha256": "ee1019bc3ef7bc4e", "defines": ["PROGRAM:CBACT03C"]}
-{"path": "app/cbl/CBACT04C.cbl", "member": "CBACT04C", "type": "COBOL", "lines": 652, "sha256": "5084bb8b0c9a0f01", "defines": ["PROGRAM:CBACT04C"]}
-{"path": "app/cbl/CBCUS01C.cbl", "member": "CBCUS01C", "type": "COBOL", "lines": 178, "sha256": "233dbc3bc33a3b9a", "defines": ["PROGRAM:CBCUS01C"]}
-{"path": "app/cbl/CBEXPORT.cbl", "member": "CBEXPORT", "type": "COBOL", "lines": 582, "sha256": "598e3c9055b96b79", "defines": ["PROGRAM:CBEXPORT"]}
-{"path": "app/cbl/CBFEEDRV.cbl", "member": "CBFEEDRV", "type": "COBOL", "lines": 108, "sha256": "9c5c9c35dfd98210", "defines": ["PROGRAM:CBFEEDRV"]}
-{"path": "app/cbl/CBIMPORT.cbl", "member": "CBIMPORT", "type": "COBOL", "lines": 487, "sha256": "0eccb28695cb3a8e", "defines": ["PROGRAM:CBIMPORT"]}
-{"path": "app/cbl/CBSTM03A.CBL", "member": "CBSTM03A", "type": "COBOL", "lines": 924, "sha256": "23c8753b6b4e0c24", "defines": ["PROGRAM:CBSTM03A"]}
-{"path": "app/cbl/CBSTM03B.CBL", "member": "CBSTM03B", "type": "COBOL", "lines": 230, "sha256": "ac004f7f40dcb3f2", "defines": ["PROGRAM:CBSTM03B"]}
-{"path": "app/cbl/CBTRN01C.cbl", "member": "CBTRN01C", "type": "COBOL", "lines": 494, "sha256": "55c2aebd59528aa4", "defines": ["PROGRAM:CBTRN01C"]}
-{"path": "app/cbl/CBTRN02C.cbl", "member": "CBTRN02C", "type": "COBOL", "lines": 731, "sha256": "708f3cadc555acab", "defines": ["PROGRAM:CBTRN02C"]}
-{"path": "app/cbl/CBTRN03C.cbl", "member": "CBTRN03C", "type": "COBOL", "lines": 649, "sha256": "8691e625502b7efc", "defines": ["PROGRAM:CBTRN03C"]}
-{"path": "app/cbl/COACTUPC.cbl", "member": "COACTUPC", "type": "COBOL", "lines": 4236, "sha256": "b5bb7d6ccad022e0", "defines": []}
-{"path": "app/cbl/COACTVWC.cbl", "member": "COACTVWC", "type": "COBOL", "lines": 941, "sha256": "4f1e55176f69edfb", "defines": []}
-{"path": "app/cbl/COADM01C.cbl", "member": "COADM01C", "type": "COBOL", "lines": 288, "sha256": "4e49afda5f685f3e", "defines": ["PROGRAM:COADM01C"]}
-{"path": "app/cbl/COBIL00C.cbl", "member": "COBIL00C", "type": "COBOL", "lines": 572, "sha256": "b5c46039eb8fd2f7", "defines": ["PROGRAM:COBIL00C"]}
-{"path": "app/cbl/COBSWAIT.cbl", "member": "COBSWAIT", "type": "COBOL", "lines": 41, "sha256": "38a8d28235e58509", "defines": ["PROGRAM:COBSWAIT"]}
-{"path": "app/cbl/COCRDLIC.cbl", "member": "COCRDLIC", "type": "COBOL", "lines": 1459, "sha256": "d6a9210ad3062bd6", "defines": []}
-{"path": "app/cbl/COCRDSLC.cbl", "member": "COCRDSLC", "type": "COBOL", "lines": 887, "sha256": "d5af307fb4b1a155", "defines": []}
-{"path": "app/cbl/COCRDUPC.cbl", "member": "COCRDUPC", "type": "COBOL", "lines": 1560, "sha256": "c245cf383a4a3f72", "defines": []}
-{"path": "app/cbl/COMEN01C.cbl", "member": "COMEN01C", "type": "COBOL", "lines": 308, "sha256": "c77747b4caaf00b4", "defines": ["PROGRAM:COMEN01C"]}
-{"path": "app/cbl/CORPT00C.cbl", "member": "CORPT00C", "type": "COBOL", "lines": 649, "sha256": "0b06bd5d4f38f178", "defines": ["PROGRAM:CORPT00C"]}
-{"path": "app/cbl/COSGN00C.cbl", "member": "COSGN00C", "type": "COBOL", "lines": 260, "sha256": "4f901ae6b113eeba", "defines": ["PROGRAM:COSGN00C"]}
-{"path": "app/cbl/COTRN00C.cbl", "member": "COTRN00C", "type": "COBOL", "lines": 699, "sha256": "51479f131b4fb300", "defines": ["PROGRAM:COTRN00C"]}
-{"path": "app/cbl/COTRN01C.cbl", "member": "COTRN01C", "type": "COBOL", "lines": 330, "sha256": "fc24ff879ac6ae12", "defines": ["PROGRAM:COTRN01C"]}
-{"path": "app/cbl/COTRN02C.cbl", "member": "COTRN02C", "type": "COBOL", "lines": 783, "sha256": "dc33b4c797a98d27", "defines": ["PROGRAM:COTRN02C"]}
-{"path": "app/cbl/COUSR00C.cbl", "member": "COUSR00C", "type": "COBOL", "lines": 695, "sha256": "831433c6ec830603", "defines": ["PROGRAM:COUSR00C"]}
-{"path": "app/cbl/COUSR01C.cbl", "member": "COUSR01C", "type": "COBOL", "lines": 299, "sha256": "aa131b1e3382dc6d", "defines": ["PROGRAM:COUSR01C"]}
-{"path": "app/cbl/COUSR02C.cbl", "member": "COUSR02C", "type": "COBOL", "lines": 414, "sha256": "85d36699cbd30793", "defines": ["PROGRAM:COUSR02C"]}
-{"path": "app/cbl/COUSR03C.cbl", "member": "COUSR03C", "type": "COBOL", "lines": 359, "sha256": "bcd68f08c145b3b9", "defines": ["PROGRAM:COUSR03C"]}
-{"path": "app/cbl/CSUTLDTC.cbl", "member": "CSUTLDTC", "type": "COBOL", "lines": 157, "sha256": "58c165dcfc392723", "defines": ["PROGRAM:CSUTLDTC"]}
-{"path": "app/cpy-bms/.gitkeep", "member": ".GITKEEP", "type": "BMS_COPYBOOK", "lines": 0, "sha256": "e3b0c44298fc1c14", "defines": []}
-{"path": "app/cpy-bms/COACTUP.CPY", "member": "COACTUP", "type": "BMS_COPYBOOK", "lines": 668, "sha256": "2ae13a55cb35c639", "defines": []}
-{"path": "app/cpy-bms/COACTVW.CPY", "member": "COACTVW", "type": "BMS_COPYBOOK", "lines": 464, "sha256": "f3bf70a636aecb58", "defines": []}
-{"path": "app/cpy-bms/COADM01.CPY", "member": "COADM01", "type": "BMS_COPYBOOK", "lines": 260, "sha256": "ced4c34fdb3fa428", "defines": []}
-{"path": "app/cpy-bms/COBIL00.CPY", "member": "COBIL00", "type": "BMS_COPYBOOK", "lines": 140, "sha256": "a8d1a371182c73b4", "defines": []}
-{"path": "app/cpy-bms/COCRDLI.CPY", "member": "COCRDLI", "type": "BMS_COPYBOOK", "lines": 560, "sha256": "f5029dc12e672443", "defines": []}
-{"path": "app/cpy-bms/COCRDSL.CPY", "member": "COCRDSL", "type": "BMS_COPYBOOK", "lines": 200, "sha256": "3e099c4a1857986d", "defines": []}
-{"path": "app/cpy-bms/COCRDUP.CPY", "member": "COCRDUP", "type": "BMS_COPYBOOK", "lines": 224, "sha256": "6b874a8dd290a4a6", "defines": []}
-{"path": "app/cpy-bms/COMEN01.CPY", "member": "COMEN01", "type": "BMS_COPYBOOK", "lines": 260, "sha256": "21275363519e57f4", "defines": []}
-{"path": "app/cpy-bms/CORPT00.CPY", "member": "CORPT00", "type": "BMS_COPYBOOK", "lines": 224, "sha256": "7da2980799bcc3df", "defines": []}
-{"path": "app/cpy-bms/COSGN00.CPY", "member": "COSGN00", "type": "BMS_COPYBOOK", "lines": 152, "sha256": "e2a2f8f6e76e1613", "defines": []}
-{"path": "app/cpy-bms/COTRN00.CPY", "member": "COTRN00", "type": "BMS_COPYBOOK", "lines": 728, "sha256": "18c9ab55bd2ed934", "defines": []}
-{"path": "app/cpy-bms/COTRN01.CPY", "member": "COTRN01", "type": "BMS_COPYBOOK", "lines": 272, "sha256": "23ba94dd138ea687", "defines": []}
-{"path": "app/cpy-bms/COTRN02.CPY", "member": "COTRN02", "type": "BMS_COPYBOOK", "lines": 272, "sha256": "1eae5b624b8e7f97", "defines": []}
-{"path": "app/cpy-bms/COUSR00.CPY", "member": "COUSR00", "type": "BMS_COPYBOOK", "lines": 728, "sha256": "88c9031484d3bd2d", "defines": []}
-{"path": "app/cpy-bms/COUSR01.CPY", "member": "COUSR01", "type": "BMS_COPYBOOK", "lines": 164, "sha256": "a263a33ce46ea0b5", "defines": []}
-{"path": "app/cpy-bms/COUSR02.CPY", "member": "COUSR02", "type": "BMS_COPYBOOK", "lines": 164, "sha256": "f4bb7686c024300f", "defines": []}
-{"path": "app/cpy-bms/COUSR03.CPY", "member": "COUSR03", "type": "BMS_COPYBOOK", "lines": 152, "sha256": "e0bb6cff954a736c", "defines": []}
-{"path": "app/cpy/COADM02Y.cpy", "member": "COADM02Y", "type": "COPYBOOK", "lines": 62, "sha256": "86d4b5b5c8944912", "defines": []}
-{"path": "app/cpy/COCOM01Y.cpy", "member": "COCOM01Y", "type": "COPYBOOK", "lines": 47, "sha256": "77097557ee4c365f", "defines": []}
-{"path": "app/cpy/CODATECN.cpy", "member": "CODATECN", "type": "COPYBOOK", "lines": 52, "sha256": "8efc6b6d79bd46d6", "defines": []}
-{"path": "app/cpy/COMEN02Y.cpy", "member": "COMEN02Y", "type": "COPYBOOK", "lines": 101, "sha256": "433f5b373c2a42c3", "defines": []}
-{"path": "app/cpy/COSTM01.CPY", "member": "COSTM01", "type": "COPYBOOK", "lines": 38, "sha256": "108170f314aa9512", "defines": []}
-{"path": "app/cpy/COTTL01Y.cpy", "member": "COTTL01Y", "type": "COPYBOOK", "lines": 27, "sha256": "5032bfa9428354bb", "defines": []}
-{"path": "app/cpy/CSDAT01Y.cpy", "member": "CSDAT01Y", "type": "COPYBOOK", "lines": 58, "sha256": "61dd7b01d974c13c", "defines": []}
-{"path": "app/cpy/CSLKPCDY.cpy", "member": "CSLKPCDY", "type": "COPYBOOK", "lines": 1318, "sha256": "098d384b9580abd5", "defines": []}
-{"path": "app/cpy/CSMSG01Y.cpy", "member": "CSMSG01Y", "type": "COPYBOOK", "lines": 24, "sha256": "ef8ce44572885d63", "defines": []}
-{"path": "app/cpy/CSMSG02Y.cpy", "member": "CSMSG02Y", "type": "COPYBOOK", "lines": 35, "sha256": "0238a3a75e723272", "defines": []}
-{"path": "app/cpy/CSSETATY.cpy", "member": "CSSETATY", "type": "COPYBOOK", "lines": 30, "sha256": "45000f93a9be6e81", "defines": []}
-{"path": "app/cpy/CSSTRPFY.cpy", "member": "CSSTRPFY", "type": "COPYBOOK", "lines": 85, "sha256": "751bc1a625114a86", "defines": []}
-{"path": "app/cpy/CSUSR01Y.cpy", "member": "CSUSR01Y", "type": "COPYBOOK", "lines": 26, "sha256": "37c34094dc4124bc", "defines": []}
-{"path": "app/cpy/CSUTLDPY.cpy", "member": "CSUTLDPY", "type": "COPYBOOK", "lines": 375, "sha256": "80f83e3d55ff84c0", "defines": []}
-{"path": "app/cpy/CSUTLDWY.cpy", "member": "CSUTLDWY", "type": "COPYBOOK", "lines": 89, "sha256": "ecba6f07ea9db7c6", "defines": []}
-{"path": "app/cpy/CUSTREC.cpy", "member": "CUSTREC", "type": "COPYBOOK", "lines": 26, "sha256": "f87a0a041fbd8f38", "defines": []}
-{"path": "app/cpy/CVACT01Y.cpy", "member": "CVACT01Y", "type": "COPYBOOK", "lines": 20, "sha256": "81a08bad15af5664", "defines": []}
-{"path": "app/cpy/CVACT02Y.cpy", "member": "CVACT02Y", "type": "COPYBOOK", "lines": 14, "sha256": "9f1c62ef31b9d541", "defines": []}
-{"path": "app/cpy/CVACT03Y.cpy", "member": "CVACT03Y", "type": "COPYBOOK", "lines": 11, "sha256": "ffc6079e09b28739", "defines": []}
-{"path": "app/cpy/CVCRD01Y.cpy", "member": "CVCRD01Y", "type": "COPYBOOK", "lines": 46, "sha256": "52b6dbe09f7648f3", "defines": []}
-{"path": "app/cpy/CVCUS01Y.cpy", "member": "CVCUS01Y", "type": "COPYBOOK", "lines": 26, "sha256": "944fd9a8eb10a683", "defines": []}
-{"path": "app/cpy/CVEXPORT.cpy", "member": "CVEXPORT", "type": "COPYBOOK", "lines": 103, "sha256": "49d07843c9bd6f1a", "defines": []}
-{"path": "app/cpy/CVTRA01Y.cpy", "member": "CVTRA01Y", "type": "COPYBOOK", "lines": 13, "sha256": "50637f13692c89b1", "defines": []}
-{"path": "app/cpy/CVTRA02Y.cpy", "member": "CVTRA02Y", "type": "COPYBOOK", "lines": 13, "sha256": "7828fae489c59944", "defines": []}
-{"path": "app/cpy/CVTRA03Y.cpy", "member": "CVTRA03Y", "type": "COPYBOOK", "lines": 10, "sha256": "fb15dbc4a6924cbd", "defines": []}
-{"path": "app/cpy/CVTRA04Y.cpy", "member": "CVTRA04Y", "type": "COPYBOOK", "lines": 12, "sha256": "89803bc13a06347e", "defines": []}
-{"path": "app/cpy/CVTRA05Y.cpy", "member": "CVTRA05Y", "type": "COPYBOOK", "lines": 21, "sha256": "d7bde0e78ff60849", "defines": []}
-{"path": "app/cpy/CVTRA06Y.cpy", "member": "CVTRA06Y", "type": "COPYBOOK", "lines": 21, "sha256": "c5c69f1b86c5a101", "defines": []}
-{"path": "app/cpy/CVTRA07Y.cpy", "member": "CVTRA07Y", "type": "COPYBOOK", "lines": 73, "sha256": "72ba597b1a40e1e6", "defines": []}
-{"path": "app/cpy/UNUSED1Y.cpy", "member": "UNUSED1Y", "type": "COPYBOOK", "lines": 10, "sha256": "91ad4ceffd87a40f", "defines": []}
-{"path": "app/csd/.gitkeep", "member": ".GITKEEP", "type": "CSD", "lines": 0, "sha256": "e3b0c44298fc1c14", "defines": []}
-{"path": "app/csd/CARDDEMO.CSD", "member": "CARDDEMO", "type": "CSD", "lines": 505, "sha256": "28ded93b49e188ae", "defines": ["FILE:ACCTDAT", "FILE:CARDAIX", "FILE:CARDDAT", "FILE:CCXREF", "FILE:CUSTDAT", "FILE:CXACAIX", "FILE:TRANSACT", "FILE:USRSEC", "LIBRARY:CARDDLIB", "LIBRARY:COM2DOLL", "MAPSET:COACTUP", "MAPSET:COACTVW", "MAPSET:COADM01", "MAPSET:COBIL00", "MAPSET:COCRDLI", "MAPSET:COCRDSL", "MAPSET:COCRDUP", "MAPSET:COMEN01", "MAPSET:CORPT00", "MAPSET:COSGN00", "MAPSET:COTRN00", "MAPSET:COTRN01", "MAPSET:COTRN02", "MAPSET:COUSR00", "MAPSET:COUSR01", "MAPSET:COUSR02", "MAPSET:COUSR03", "PROGRAM:COACTUPC", "PROGRAM:COACTVWC", "PROGRAM:COADM01C", "PROGRAM:COBIL00C", "PROGRAM:COCRDLIC", "PROGRAM:COCRDSEC", "PROGRAM:COCRDSLC", "PROGRAM:COCRDUPC", "PROGRAM:COMEN01C", "PROGRAM:CORPT00C", "PROGRAM:COSGN00C", "PROGRAM:COTRN00C", "PROGRAM:COTRN01C", "PROGRAM:COTRN02C", "PROGRAM:COUSR00C", "PROGRAM:COUSR01C", "PROGRAM:COUSR02C", "PROGRAM:COUSR03C", "TDQUEUE:JOBS", "TRANSACTION:CA00", "TRANSACTION:CAUP", "TRANSACTION:CAVW", "TRANSACTION:CB00", "TRANSACTION:CC00", "TRANSACTION:CCDL", "TRANSACTION:CCLI", "TRANSACTION:CCUP", "TRANSACTION:CDV1", "TRANSACTION:CM00", "TRANSACTION:CR00", "TRANSACTION:CT00", "TRANSACTION:CT01", "TRANSACTION:CT02", "TRANSACTION:CU00", "TRANSACTION:CU01", "TRANSACTION:CU02", "TRANSACTION:CU03"]}
-{"path": "app/ctl/REPROCT.ctl", "member": "REPROCT", "type": "CONTROL", "lines": 15, "sha256": "5c6b8f26aa53c231", "defines": []}
-{"path": "app/data/ASCII/acctdata.txt", "member": "ACCTDATA", "type": "DATA", "lines": 50, "sha256": "c2a97b6a32dc4a87", "defines": []}
-{"path": "app/data/ASCII/carddata.txt", "member": "CARDDATA", "type": "DATA", "lines": 50, "sha256": "da217240d2567c85", "defines": []}
-{"path": "app/data/ASCII/cardxref.txt", "member": "CARDXREF", "type": "DATA", "lines": 50, "sha256": "efec3825ec0d5b79", "defines": []}
-{"path": "app/data/ASCII/custdata.txt", "member": "CUSTDATA", "type": "DATA", "lines": 50, "sha256": "d8cfa5b77fa61614", "defines": []}
-{"path": "app/data/ASCII/dailytran.txt", "member": "DAILYTRAN", "type": "DATA", "lines": 300, "sha256": "1605206de7009cba", "defines": []}
-{"path": "app/data/ASCII/discgrp.txt", "member": "DISCGRP", "type": "DATA", "lines": 51, "sha256": "dfdd3832805e3a4b", "defines": []}
-{"path": "app/data/ASCII/tcatbal.txt", "member": "TCATBAL", "type": "DATA", "lines": 50, "sha256": "a33eda6c526646e7", "defines": []}
-{"path": "app/data/ASCII/trancatg.txt", "member": "TRANCATG", "type": "DATA", "lines": 18, "sha256": "314ee34680b039e4", "defines": []}
-{"path": "app/data/ASCII/trantype.txt", "member": "TRANTYPE", "type": "DATA", "lines": 7, "sha256": "a7e07744af401faf", "defines": []}
-{"path": "app/data/EBCDIC/.gitkeep", "member": ".GITKEEP", "type": "DATA", "lines": 0, "sha256": "e3b0c44298fc1c14", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCDATA.PS", "member": "AWS.M2.CARDDEMO.ACCDATA", "type": "DATA", "lines": 1, "sha256": "23167cdff65ca6df", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS", "member": "AWS.M2.CARDDEMO.ACCTDATA", "type": "DATA", "lines": 1, "sha256": "23167cdff65ca6df", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS", "member": "AWS.M2.CARDDEMO.CARDDATA", "type": "DATA", "lines": 6, "sha256": "b5d968b6865bd48f", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS", "member": "AWS.M2.CARDDEMO.CARDXREF", "type": "DATA", "lines": 1, "sha256": "b07ab2e5fa250050", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS", "member": "AWS.M2.CARDDEMO.CUSTDATA", "type": "DATA", "lines": 10, "sha256": "0435915cd35ea307", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS", "member": "AWS.M2.CARDDEMO.DALYTRAN", "type": "DATA", "lines": 45, "sha256": "479b1f99cb7adcd9", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT", "member": "AWS.M2.CARDDEMO.DALYTRAN.PS", "type": "DATA", "lines": 0, "sha256": "aef36e51163a8099", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS", "member": "AWS.M2.CARDDEMO.DISCGRP", "type": "DATA", "lines": 1, "sha256": "722df78926c1ac01", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS", "member": "AWS.M2.CARDDEMO.EXPORT.DATA", "type": "DATA", "lines": 0, "sha256": "e1d6cfbe62a77b5c", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS", "member": "AWS.M2.CARDDEMO.TCATBALF", "type": "DATA", "lines": 1, "sha256": "725dbe47d34d6705", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS", "member": "AWS.M2.CARDDEMO.TRANCATG", "type": "DATA", "lines": 1, "sha256": "3c171c53c0b90ec7", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS", "member": "AWS.M2.CARDDEMO.TRANTYPE", "type": "DATA", "lines": 1, "sha256": "97735eb697938714", "defines": []}
-{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.USRSEC.PS", "member": "AWS.M2.CARDDEMO.USRSEC", "type": "DATA", "lines": 1, "sha256": "8608d4b8a03f7587", "defines": []}
-{"path": "app/jcl/ACCTFILE.jcl", "member": "ACCTFILE", "type": "JCL", "lines": 65, "sha256": "febba716137a3f59", "defines": ["JOB:ACCTFILE"]}
-{"path": "app/jcl/CARDFILE.jcl", "member": "CARDFILE", "type": "JCL", "lines": 128, "sha256": "0240faee5aec80d9", "defines": ["JOB:CARDFILE"]}
-{"path": "app/jcl/CBADMCDJ.jcl", "member": "CBADMCDJ", "type": "JCL", "lines": 167, "sha256": "364243e503e92d38", "defines": ["JOB:CBADMCDJ"]}
-{"path": "app/jcl/CBEXPORT.jcl", "member": "CBEXPORT", "type": "JCL", "lines": 72, "sha256": "2af5ab38310c8623", "defines": ["JOB:CBEXPORT"]}
-{"path": "app/jcl/CBIMPORT.jcl", "member": "CBIMPORT", "type": "JCL", "lines": 68, "sha256": "c3e72035f1c27f51", "defines": ["JOB:CBIMPORT"]}
-{"path": "app/jcl/CLOSEFIL.jcl", "member": "CLOSEFIL", "type": "JCL", "lines": 34, "sha256": "6a9adef38b7b6707", "defines": ["JOB:CLOSEFIL"]}
-{"path": "app/jcl/COMBTRAN.jcl", "member": "COMBTRAN", "type": "JCL", "lines": 52, "sha256": "ab60da6cfdc8c4ec", "defines": ["JOB:COMBTRAN"]}
-{"path": "app/jcl/CREASTMT.JCL", "member": "CREASTMT", "type": "JCL", "lines": 97, "sha256": "d32627022d7686d1", "defines": ["JOB:CREASTMT"]}
-{"path": "app/jcl/CUSTFILE.jcl", "member": "CUSTFILE", "type": "JCL", "lines": 84, "sha256": "3f222d940612015b", "defines": ["JOB:CUSTFILE"]}
-{"path": "app/jcl/DALYREJS.jcl", "member": "DALYREJS", "type": "JCL", "lines": 32, "sha256": "2ea635d82002b7b2", "defines": ["JOB:DALYREJS"]}
-{"path": "app/jcl/DEFCUST.jcl", "member": "DEFCUST", "type": "JCL", "lines": 47, "sha256": "488bddaab9561e74", "defines": ["JOB:DEFCUST"]}
-{"path": "app/jcl/DEFGDGB.jcl", "member": "DEFGDGB", "type": "JCL", "lines": 63, "sha256": "4e515d5e5fa99938", "defines": ["JOB:DEFGDGB"]}
-{"path": "app/jcl/DEFGDGD.jcl", "member": "DEFGDGD", "type": "JCL", "lines": 94, "sha256": "278015ffb3a0c0b4", "defines": ["JOB:DEFGDGD"]}
-{"path": "app/jcl/DISCGRP.jcl", "member": "DISCGRP", "type": "JCL", "lines": 65, "sha256": "ef70df333b0acbf7", "defines": ["JOB:DISCGRP"]}
-{"path": "app/jcl/DUSRSECJ.jcl", "member": "DUSRSECJ", "type": "JCL", "lines": 92, "sha256": "02b0b78847e722b1", "defines": ["JOB:DUSRSECJ"]}
-{"path": "app/jcl/ESDSRRDS.jcl", "member": "ESDSRRDS", "type": "JCL", "lines": 124, "sha256": "9bec766029968057", "defines": ["JOB:ESDSRRDS"]}
-{"path": "app/jcl/FEECALC.jcl", "member": "FEECALC", "type": "JCL", "lines": 35, "sha256": "3fe0eacccf8c21f1", "defines": ["JOB:FEECALC"]}
-{"path": "app/jcl/FTPJCL.JCL", "member": "FTPJCL", "type": "JCL", "lines": 42, "sha256": "fecb67d223c6b31a", "defines": ["JOB:FTPJCLS"]}
-{"path": "app/jcl/INTCALC.jcl", "member": "INTCALC", "type": "JCL", "lines": 44, "sha256": "61afa664a807558e", "defines": ["JOB:INTCALC"]}
-{"path": "app/jcl/INTRDRJ1.JCL", "member": "INTRDRJ1", "type": "JCL", "lines": 19, "sha256": "f986f004a306a497", "defines": ["JOB:INTRDRJ1"]}
-{"path": "app/jcl/INTRDRJ2.JCL", "member": "INTRDRJ2", "type": "JCL", "lines": 14, "sha256": "aac63659b8c44b39", "defines": ["JOB:INTRDRJ2"]}
-{"path": "app/jcl/OPENFIL.jcl", "member": "OPENFIL", "type": "JCL", "lines": 34, "sha256": "1831990c78749793", "defines": ["JOB:OPENFIL"]}
-{"path": "app/jcl/POSTTRAN.jcl", "member": "POSTTRAN", "type": "JCL", "lines": 45, "sha256": "ecff62c691e6ce10", "defines": ["JOB:POSTTRAN"]}
-{"path": "app/jcl/PRTCATBL.jcl", "member": "PRTCATBL", "type": "JCL", "lines": 66, "sha256": "24ba68991b615b24", "defines": ["JOB:PRTCATBL"]}
-{"path": "app/jcl/READACCT.jcl", "member": "READACCT", "type": "JCL", "lines": 50, "sha256": "0965badda9c801df", "defines": ["JOB:READACCT"]}
-{"path": "app/jcl/READCARD.jcl", "member": "READCARD", "type": "JCL", "lines": 31, "sha256": "1b1ac8b46a655783", "defines": ["JOB:READCARD"]}
-{"path": "app/jcl/READCUST.jcl", "member": "READCUST", "type": "JCL", "lines": 30, "sha256": "971f5e80ab026235", "defines": ["JOB:READCUST"]}
-{"path": "app/jcl/READXREF.jcl", "member": "READXREF", "type": "JCL", "lines": 31, "sha256": "3ec9d1c9efd6bd90", "defines": ["JOB:READXREF"]}
-{"path": "app/jcl/REPTFILE.jcl", "member": "REPTFILE", "type": "JCL", "lines": 32, "sha256": "638afb6511732859", "defines": ["JOB:REPTFILE"]}
-{"path": "app/jcl/TCATBALF.jcl", "member": "TCATBALF", "type": "JCL", "lines": 65, "sha256": "fa89dbfa8c34cb43", "defines": ["JOB:TCATBALF"]}
-{"path": "app/jcl/TRANBKP.jcl", "member": "TRANBKP", "type": "JCL", "lines": 71, "sha256": "457cd00d14a1d9ac", "defines": ["JOB:TRANBKP"]}
-{"path": "app/jcl/TRANCATG.jcl", "member": "TRANCATG", "type": "JCL", "lines": 65, "sha256": "3030bce92bf7f086", "defines": ["JOB:TRANCATG"]}
-{"path": "app/jcl/TRANFILE.jcl", "member": "TRANFILE", "type": "JCL", "lines": 125, "sha256": "360080ae5bf5153c", "defines": ["JOB:TRANFILE"]}
-{"path": "app/jcl/TRANIDX.jcl", "member": "TRANIDX", "type": "JCL", "lines": 58, "sha256": "64a06b44c816ee66", "defines": ["JOB:TRANIDX"]}
-{"path": "app/jcl/TRANREPT.jcl", "member": "TRANREPT", "type": "JCL", "lines": 84, "sha256": "7d8fc0777e6b9fb1", "defines": ["JOB:TRANREPT"]}
-{"path": "app/jcl/TRANTYPE.jcl", "member": "TRANTYPE", "type": "JCL", "lines": 65, "sha256": "7a10aa43bd673700", "defines": ["JOB:TRANTYPE"]}
-{"path": "app/jcl/TXT2PDF1.JCL", "member": "TXT2PDF1", "type": "JCL", "lines": 41, "sha256": "a9e9a847c252c9f7", "defines": ["JOB:TXT2PDF1"]}
-{"path": "app/jcl/WAITSTEP.jcl", "member": "WAITSTEP", "type": "JCL", "lines": 27, "sha256": "36c98a55c7701bfa", "defines": ["JOB:WAITSTEP"]}
-{"path": "app/jcl/XREFFILE.jcl", "member": "XREFFILE", "type": "JCL", "lines": 106, "sha256": "ae0edd90056cccac", "defines": ["JOB:XREFFILE"]}
-{"path": "app/maclib/ASMWAIT.mac", "member": "ASMWAIT", "type": "MACRO", "lines": 20, "sha256": "a87bcd00ae6e3d66", "defines": []}
-{"path": "app/maclib/COCDATFT.mac", "member": "COCDATFT", "type": "MACRO", "lines": 23, "sha256": "0e4ae6147453ee88", "defines": []}
-{"path": "app/pli/CBFEECAL.pli", "member": "CBFEECAL", "type": "PLI", "lines": 89, "sha256": "44146ab0eb1da59c", "defines": []}
-{"path": "app/proc/REPROC.prc", "member": "REPROC", "type": "PROC", "lines": 32, "sha256": "4562039d1c7b90f0", "defines": ["PROC:REPROC"]}
-{"path": "app/proc/TRANREPT.prc", "member": "TRANREPT", "type": "PROC", "lines": 82, "sha256": "1e4c34eeb874ec32", "defines": ["PROC:REPROC"]}
-{"path": "app/scheduler/CardDemo.ca7", "member": "CARDDEMO", "type": "SCHEDULER", "lines": 571, "sha256": "61d204864a80f799", "defines": []}
-{"path": "app/scheduler/CardDemo.controlm", "member": "CARDDEMO", "type": "SCHEDULER", "lines": 93, "sha256": "8efe566cd0fb3f2b", "defines": []}
+{"path": "app/app-authorization-ims-db2-mq/README.md", "member": "README", "type": "DOC", "lines": 358, "sha256": "6e36d62967a592c6", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/bms/COPAU00.bms", "member": "COPAU00", "type": "BMS", "lines": 515, "sha256": "402516c3203e3940", "defines": ["MAP:COPAU0A", "MAPSET:COPAU00"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/bms/COPAU01.bms", "member": "COPAU01", "type": "BMS", "lines": 294, "sha256": "35b86cd8d764c831", "defines": ["MAP:COPAU1A", "MAPSET:COPAU01"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl", "member": "CBPAUP0C", "type": "COBOL", "lines": 386, "sha256": "309468a5c4745f92", "defines": ["PROGRAM:CBPAUP0C"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl", "member": "COPAUA0C", "type": "COBOL", "lines": 1026, "sha256": "224856ce6ef1b741", "defines": ["PROGRAM:COPAUA0C"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl", "member": "COPAUS0C", "type": "COBOL", "lines": 1032, "sha256": "7ab6dadad6d9d738", "defines": ["PROGRAM:COPAUS0C"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl", "member": "COPAUS1C", "type": "COBOL", "lines": 604, "sha256": "27a969cbee69426f", "defines": ["PROGRAM:COPAUS1C"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl", "member": "COPAUS2C", "type": "COBOL", "lines": 244, "sha256": "57232060f8bdaecc", "defines": ["PROGRAM:COPAUS2C"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL", "member": "DBUNLDGS", "type": "COBOL", "lines": 366, "sha256": "13c409d1b14b52c4", "defines": ["PROGRAM:DBUNLDGS"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL", "member": "PAUDBLOD", "type": "COBOL", "lines": 369, "sha256": "5694a2ed8a12dd4d", "defines": ["PROGRAM:PAUDBLOD"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL", "member": "PAUDBUNL", "type": "COBOL", "lines": 317, "sha256": "cf174417cd833193", "defines": ["PROGRAM:PAUDBUNL"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy-bms/COPAU00.cpy", "member": "COPAU00", "type": "BMS_COPYBOOK", "lines": 764, "sha256": "7bd332d0966e4b0a", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy-bms/COPAU01.cpy", "member": "COPAU01", "type": "BMS_COPYBOOK", "lines": 344, "sha256": "bee60b3bfeb37d5d", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy/CCPAUERY.cpy", "member": "CCPAUERY", "type": "COPYBOOK", "lines": 40, "sha256": "df7164d2732832f1", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy/CCPAURLY.cpy", "member": "CCPAURLY", "type": "COPYBOOK", "lines": 24, "sha256": "8d661ea459eff6c2", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy/CCPAURQY.cpy", "member": "CCPAURQY", "type": "COPYBOOK", "lines": 36, "sha256": "f51a28f11413bde1", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy", "member": "CIPAUDTY", "type": "COPYBOOK", "lines": 54, "sha256": "5d67c37c828dc227", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy", "member": "CIPAUSMY", "type": "COPYBOOK", "lines": 31, "sha256": "bb6eea3270e29ba4", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy", "member": "IMSFUNCS", "type": "COPYBOOK", "lines": 27, "sha256": "5ea447d14d95fd60", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy/PADFLPCB.CPY", "member": "PADFLPCB", "type": "COPYBOOK", "lines": 26, "sha256": "616e5d500d4a4c8e", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy/PASFLPCB.CPY", "member": "PASFLPCB", "type": "COPYBOOK", "lines": 26, "sha256": "5bb13aa1fe948ba7", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY", "member": "PAUTBPCB", "type": "COPYBOOK", "lines": 26, "sha256": "a8fa31077ee1c72e", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd", "member": "CRDDEMO2", "type": "CSD", "lines": 79, "sha256": "cbad07ddd49ec385", "defines": ["MAPSET:COPAU00", "MAPSET:COPAU01", "PROGRAM:COPAUA0C", "PROGRAM:COPAUS0C", "PROGRAM:COPAUS1C", "PROGRAM:COPAUS2C", "TRANSACTION:CP00", "TRANSACTION:CPVD", "TRANSACTION:CPVS"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/data/EBCDIC/AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0.dat", "member": "AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0", "type": "DATA", "lines": 0, "sha256": "cce00a6c86b3e02e", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl", "member": "AUTHFRDS", "type": "DCLGEN", "lines": 89, "sha256": "737c2bb757ef2569", "defines": ["TABLE:CARDDEMO.AUTHFRDS"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl", "member": "AUTHFRDS", "type": "DDL", "lines": 28, "sha256": "1634f898360955f3", "defines": ["TABLE:CARDDEMO.AUTHFRDS"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/ddl/XAUTHFRD.ddl", "member": "XAUTHFRD", "type": "DDL", "lines": 4, "sha256": "880bb53afed368bd", "defines": [], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/ims/DBPAUTP0.dbd", "member": "DBPAUTP0", "type": "DBD", "lines": 41, "sha256": "ff82e8b3c1ab201d", "defines": ["DBD:DBPAUTP0"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/ims/DBPAUTX0.dbd", "member": "DBPAUTX0", "type": "DBD", "lines": 34, "sha256": "1d3b9ee54df4b194", "defines": ["DBD:DBPAUTX0"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/ims/DLIGSAMP.PSB", "member": "DLIGSAMP", "type": "PSB", "lines": 24, "sha256": "91364b8470713d9a", "defines": ["PSB:DLIGSAMP"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/ims/PADFLDBD.DBD", "member": "PADFLDBD", "type": "DBD", "lines": 30, "sha256": "e6c92f519226c515", "defines": ["DBD:PADFLDBD"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/ims/PASFLDBD.DBD", "member": "PASFLDBD", "type": "DBD", "lines": 30, "sha256": "5f60cacbb75e831e", "defines": ["DBD:PASFLDBD"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/ims/PAUTBUNL.PSB", "member": "PAUTBUNL", "type": "PSB", "lines": 22, "sha256": "7158d35332de8321", "defines": ["PSB:PAUTBUNL"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/ims/PSBPAUTB.psb", "member": "PSBPAUTB", "type": "PSB", "lines": 21, "sha256": "d88a628f8d2c9491", "defines": ["PSB:PSBPAUTB"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/ims/PSBPAUTL.psb", "member": "PSBPAUTL", "type": "PSB", "lines": 21, "sha256": "8b08e5d0a33bff94", "defines": ["PSB:PSBPAUTL"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl", "member": "CBPAUP0J", "type": "JCL", "lines": 47, "sha256": "99e84914708d330f", "defines": ["JOB:CBPAUP0J"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl", "member": "DBPAUTP0", "type": "JCL", "lines": 47, "sha256": "58539078f5e86b3a", "defines": ["JOB:DBPAUTP0"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL", "member": "LOADPADB", "type": "JCL", "lines": 51, "sha256": "39148453bd6d2970", "defines": ["JOB:LOADPADB"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL", "member": "UNLDGSAM", "type": "JCL", "lines": 53, "sha256": "d1e6a1d45659be1d", "defines": ["JOB:UNLDGSAM"], "source": "main"}
+{"path": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL", "member": "UNLDPADB", "type": "JCL", "lines": 69, "sha256": "3fa6ee3e8f1fb868", "defines": ["JOB:UNLDPADB"], "source": "main"}
+{"path": "app/app-transaction-type-db2/README.md", "member": "README", "type": "DOC", "lines": 149, "sha256": "bce4004c83814888", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/bms/COTRTLI.bms", "member": "COTRTLI", "type": "BMS", "lines": 338, "sha256": "5867235e382d6fc5", "defines": ["MAP:CTRTLIA", "MAPSET:COTRTLI"], "source": "main"}
+{"path": "app/app-transaction-type-db2/bms/COTRTUP.bms", "member": "COTRTUP", "type": "BMS", "lines": 137, "sha256": "1496a35f219e92b5", "defines": ["MAP:CTRTUPA", "MAPSET:COTRTUP"], "source": "main"}
+{"path": "app/app-transaction-type-db2/cbl/CBTRNDYN.cbl", "member": "CBTRNDYN", "type": "COBOL", "lines": 103, "sha256": "b7ffcf07ab20bc80", "defines": ["PROGRAM:CBTRNDYN"], "source": "main"}
+{"path": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl", "member": "COBTUPDT", "type": "COBOL", "lines": 237, "sha256": "0213fd5718c6aadd", "defines": ["PROGRAM:COBTUPDT"], "source": "main"}
+{"path": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl", "member": "COTRTLIC", "type": "COBOL", "lines": 2098, "sha256": "916a5fe2279ad626", "defines": ["PROGRAM:COTRTLIC"], "source": "main"}
+{"path": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl", "member": "COTRTUPC", "type": "COBOL", "lines": 1702, "sha256": "c16e40c391c0ad2d", "defines": ["PROGRAM:COTRTUPC"], "source": "main"}
+{"path": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy", "member": "COTRTLI", "type": "BMS_COPYBOOK", "lines": 500, "sha256": "ece821940dafaf82", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/cpy-bms/COTRTUP.cpy", "member": "COTRTUP", "type": "BMS_COPYBOOK", "lines": 200, "sha256": "36f1acf35569976b", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy", "member": "CSDB2RPY", "type": "COPYBOOK", "lines": 89, "sha256": "6f7d0bd7de7d860e", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy", "member": "CSDB2RWY", "type": "COPYBOOK", "lines": 46, "sha256": "ba1e08f4f6ab8505", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/csd/CRDDEMOD.csd", "member": "CRDDEMOD", "type": "CSD", "lines": 60, "sha256": "d9f1bd3b2a9bf546", "defines": ["MAPSET:COTRTLI", "MAPSET:COTRTUP", "PROGRAM:COTRTLIC", "PROGRAM:COTRTUPC", "TRANSACTION:CTLI", "TRANSACTION:CTTU"], "source": "main"}
+{"path": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl", "member": "DB2CREAT", "type": "CONTROL", "lines": 106, "sha256": "e6f3b60dc712f29f", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/ctl/DB2FREE.ctl", "member": "DB2FREE", "type": "CONTROL", "lines": 19, "sha256": "042337a66816194c", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/ctl/DB2LTCAT.ctl", "member": "DB2LTCAT", "type": "CONTROL", "lines": 39, "sha256": "1e0d56c17d52a71b", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl", "member": "DB2LTTYP", "type": "CONTROL", "lines": 24, "sha256": "65d7c9b86b82d6b8", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/ctl/DB2TEP41.ctl", "member": "DB2TEP41", "type": "CONTROL", "lines": 18, "sha256": "703636f7e6e5781f", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/ctl/DB2TIAD1.ctl", "member": "DB2TIAD1", "type": "CONTROL", "lines": 17, "sha256": "4fcd0636295fded6", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/ctl/REPROCT.ctl", "member": "REPROCT", "type": "CONTROL", "lines": 15, "sha256": "5c6b8f26aa53c231", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl", "member": "DCLTRCAT", "type": "DCLGEN", "lines": 54, "sha256": "54bc32fd11e1d01b", "defines": ["TABLE:CARDDEMO.TRANSACTION_TYPE_CATEGORY"], "source": "main"}
+{"path": "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl", "member": "DCLTRTYP", "type": "DCLGEN", "lines": 49, "sha256": "4c61f60bdf03ba3c", "defines": ["TABLE:CARDDEMO.TRANSACTION_TYPE"], "source": "main"}
+{"path": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl", "member": "TRNTYCAT", "type": "DDL", "lines": 7, "sha256": "705282e92ca4476f", "defines": ["TABLE:CARDDEMO.TRANSACTION_TYPE_CATEGORY"], "source": "main"}
+{"path": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl", "member": "TRNTYPE", "type": "DDL", "lines": 4, "sha256": "a30d00de6818c0fd", "defines": ["TABLE:CARDDEMO.TRANSACTION_TYPE"], "source": "main"}
+{"path": "app/app-transaction-type-db2/ddl/XTRNTYCAT.ddl", "member": "XTRNTYCAT", "type": "DDL", "lines": 5, "sha256": "da6bf619058d5161", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/ddl/XTRNTYPE.ddl", "member": "XTRNTYPE", "type": "DDL", "lines": 5, "sha256": "794f587eb2f32ce2", "defines": [], "source": "main"}
+{"path": "app/app-transaction-type-db2/jcl/CREADB21.jcl", "member": "CREADB21", "type": "JCL", "lines": 84, "sha256": "9ca64a0007f94cee", "defines": ["JOB:CREADB2"], "source": "main"}
+{"path": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl", "member": "MNTTRDB2", "type": "JCL", "lines": 30, "sha256": "9e8a11746c47ea76", "defines": ["JOB:MNTTRDB2"], "source": "main"}
+{"path": "app/app-transaction-type-db2/jcl/MNTTRDYN.jcl", "member": "MNTTRDYN", "type": "JCL", "lines": 39, "sha256": "c5d3fe671e0fe70e", "defines": ["JOB:MNTTRDYN"], "source": "main"}
+{"path": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl", "member": "TRANEXTR", "type": "JCL", "lines": 122, "sha256": "11649702d1a495e5", "defines": ["JOB:TRANEXTR"], "source": "main"}
+{"path": "app/app-vsam-mq/README.md", "member": "README", "type": "DOC", "lines": 144, "sha256": "9b778769f36676fb", "defines": [], "source": "main"}
+{"path": "app/app-vsam-mq/cbl/COACCT01.cbl", "member": "COACCT01", "type": "COBOL", "lines": 620, "sha256": "92776ed2801da114", "defines": ["PROGRAM:COACCT01"], "source": "main"}
+{"path": "app/app-vsam-mq/cbl/CODATE01.cbl", "member": "CODATE01", "type": "COBOL", "lines": 524, "sha256": "97fcba3faa272c98", "defines": ["PROGRAM:CODATE01"], "source": "main"}
+{"path": "app/app-vsam-mq/csd/CRDDEMOM.csd", "member": "CRDDEMOM", "type": "CSD", "lines": 41, "sha256": "791321f5d1da93bd", "defines": ["LIBRARY:CARDDLIB", "PROGRAM:COACCT01", "PROGRAM:CODATE01", "TRANSACTION:CDRA", "TRANSACTION:CDRD"], "source": "main"}
+{"path": "app/asm/COBDATFT.asm", "member": "COBDATFT", "type": "ASM", "lines": 84, "sha256": "f0f69d4e8a3cd5b3", "defines": ["CSECT:COBDATFT"], "source": "main"}
+{"path": "app/asm/MVSWAIT.asm", "member": "MVSWAIT", "type": "ASM", "lines": 30, "sha256": "7ce0239ae81d44e6", "defines": [], "source": "main"}
+{"path": "app/bms/COACTUP.bms", "member": "COACTUP", "type": "BMS", "lines": 512, "sha256": "60b261bd2d0c6c85", "defines": ["MAP:CACTUPA", "MAPSET:COACTUP"], "source": "main"}
+{"path": "app/bms/COACTVW.bms", "member": "COACTVW", "type": "BMS", "lines": 378, "sha256": "e229c1b4c9d3f52a", "defines": ["MAP:CACTVWA", "MAPSET:COACTVW"], "source": "main"}
+{"path": "app/bms/COADM01.bms", "member": "COADM01", "type": "BMS", "lines": 167, "sha256": "44a3f209e7fa8445", "defines": ["MAP:COADM1A", "MAPSET:COADM01"], "source": "main"}
+{"path": "app/bms/COBIL00.bms", "member": "COBIL00", "type": "BMS", "lines": 141, "sha256": "f2101ff2143cd474", "defines": ["MAP:COBIL0A", "MAPSET:COBIL00"], "source": "main"}
+{"path": "app/bms/COCRDLI.bms", "member": "COCRDLI", "type": "BMS", "lines": 344, "sha256": "b73a1ebb2ec327db", "defines": ["MAP:CCRDLIA", "MAPSET:COCRDLI"], "source": "main"}
+{"path": "app/bms/COCRDSL.bms", "member": "COCRDSL", "type": "BMS", "lines": 157, "sha256": "93feec4d134e991a", "defines": ["MAP:CCRDSLA", "MAPSET:COCRDSL"], "source": "main"}
+{"path": "app/bms/COCRDUP.bms", "member": "COCRDUP", "type": "BMS", "lines": 172, "sha256": "e82235cab015fc38", "defines": ["MAP:CCRDUPA", "MAPSET:COCRDUP"], "source": "main"}
+{"path": "app/bms/COMEN01.bms", "member": "COMEN01", "type": "BMS", "lines": 167, "sha256": "f87af09e6f60ab19", "defines": ["MAP:COMEN1A", "MAPSET:COMEN01"], "source": "main"}
+{"path": "app/bms/CORPT00.bms", "member": "CORPT00", "type": "BMS", "lines": 231, "sha256": "3ae6f0a2db62f64c", "defines": ["MAP:CORPT0A", "MAPSET:CORPT00"], "source": "main"}
+{"path": "app/bms/COSGN00.bms", "member": "COSGN00", "type": "BMS", "lines": 210, "sha256": "6747ba57e45fed7e", "defines": ["MAP:COSGN0A", "MAPSET:COSGN00"], "source": "main"}
+{"path": "app/bms/COTRN00.bms", "member": "COTRN00", "type": "BMS", "lines": 464, "sha256": "6f914caf567937cd", "defines": ["MAP:COTRN0A", "MAPSET:COTRN00"], "source": "main"}
+{"path": "app/bms/COTRN01.bms", "member": "COTRN01", "type": "BMS", "lines": 273, "sha256": "be0749c98ec7d60a", "defines": ["MAP:COTRN1A", "MAPSET:COTRN01"], "source": "main"}
+{"path": "app/bms/COTRN02.bms", "member": "COTRN02", "type": "BMS", "lines": 307, "sha256": "8b46b5ae879119b9", "defines": ["MAP:COTRN2A", "MAPSET:COTRN02"], "source": "main"}
+{"path": "app/bms/COUSR00.bms", "member": "COUSR00", "type": "BMS", "lines": 463, "sha256": "82a453530e4457e4", "defines": ["MAP:COUSR0A", "MAPSET:COUSR00"], "source": "main"}
+{"path": "app/bms/COUSR01.bms", "member": "COUSR01", "type": "BMS", "lines": 164, "sha256": "f79efda027a728fa", "defines": ["MAP:COUSR1A", "MAPSET:COUSR01"], "source": "main"}
+{"path": "app/bms/COUSR02.bms", "member": "COUSR02", "type": "BMS", "lines": 169, "sha256": "324ff2e74f580d06", "defines": ["MAP:COUSR2A", "MAPSET:COUSR02"], "source": "main"}
+{"path": "app/bms/COUSR03.bms", "member": "COUSR03", "type": "BMS", "lines": 153, "sha256": "95f557d76cb48275", "defines": ["MAP:COUSR3A", "MAPSET:COUSR03"], "source": "main"}
+{"path": "app/catlg/LISTCAT.txt", "member": "LISTCAT", "type": "OTHER", "lines": 3956, "sha256": "d207911955e1198e", "defines": [], "source": "main"}
+{"path": "app/cbl/CBACT01C.cbl", "member": "CBACT01C", "type": "COBOL", "lines": 430, "sha256": "f8eb6e3a561ff96a", "defines": ["PROGRAM:CBACT01C"], "source": "main"}
+{"path": "app/cbl/CBACT02C.cbl", "member": "CBACT02C", "type": "COBOL", "lines": 178, "sha256": "d290cbbbec1e2585", "defines": ["PROGRAM:CBACT02C"], "source": "main"}
+{"path": "app/cbl/CBACT03C.cbl", "member": "CBACT03C", "type": "COBOL", "lines": 178, "sha256": "ee1019bc3ef7bc4e", "defines": ["PROGRAM:CBACT03C"], "source": "main"}
+{"path": "app/cbl/CBACT04C.cbl", "member": "CBACT04C", "type": "COBOL", "lines": 652, "sha256": "5084bb8b0c9a0f01", "defines": ["PROGRAM:CBACT04C"], "source": "main"}
+{"path": "app/cbl/CBCUS01C.cbl", "member": "CBCUS01C", "type": "COBOL", "lines": 178, "sha256": "233dbc3bc33a3b9a", "defines": ["PROGRAM:CBCUS01C"], "source": "main"}
+{"path": "app/cbl/CBEXPORT.cbl", "member": "CBEXPORT", "type": "COBOL", "lines": 582, "sha256": "598e3c9055b96b79", "defines": ["PROGRAM:CBEXPORT"], "source": "main"}
+{"path": "app/cbl/CBFEEDRV.cbl", "member": "CBFEEDRV", "type": "COBOL", "lines": 108, "sha256": "9c5c9c35dfd98210", "defines": ["PROGRAM:CBFEEDRV"], "source": "main"}
+{"path": "app/cbl/CBIMPORT.cbl", "member": "CBIMPORT", "type": "COBOL", "lines": 487, "sha256": "0eccb28695cb3a8e", "defines": ["PROGRAM:CBIMPORT"], "source": "main"}
+{"path": "app/cbl/CBSTM03A.CBL", "member": "CBSTM03A", "type": "COBOL", "lines": 924, "sha256": "23c8753b6b4e0c24", "defines": ["PROGRAM:CBSTM03A"], "source": "main"}
+{"path": "app/cbl/CBSTM03B.CBL", "member": "CBSTM03B", "type": "COBOL", "lines": 230, "sha256": "ac004f7f40dcb3f2", "defines": ["PROGRAM:CBSTM03B"], "source": "main"}
+{"path": "app/cbl/CBTRN01C.cbl", "member": "CBTRN01C", "type": "COBOL", "lines": 494, "sha256": "55c2aebd59528aa4", "defines": ["PROGRAM:CBTRN01C"], "source": "main"}
+{"path": "app/cbl/CBTRN02C.cbl", "member": "CBTRN02C", "type": "COBOL", "lines": 731, "sha256": "708f3cadc555acab", "defines": ["PROGRAM:CBTRN02C"], "source": "main"}
+{"path": "app/cbl/CBTRN03C.cbl", "member": "CBTRN03C", "type": "COBOL", "lines": 649, "sha256": "8691e625502b7efc", "defines": ["PROGRAM:CBTRN03C"], "source": "main"}
+{"path": "app/cbl/COACTUPC.cbl", "member": "COACTUPC", "type": "COBOL", "lines": 4236, "sha256": "b5bb7d6ccad022e0", "defines": ["PROGRAM:COACTUPC"], "source": "main"}
+{"path": "app/cbl/COACTVWC.cbl", "member": "COACTVWC", "type": "COBOL", "lines": 941, "sha256": "4f1e55176f69edfb", "defines": ["PROGRAM:COACTVWC"], "source": "main"}
+{"path": "app/cbl/COADM01C.cbl", "member": "COADM01C", "type": "COBOL", "lines": 288, "sha256": "4e49afda5f685f3e", "defines": ["PROGRAM:COADM01C"], "source": "main"}
+{"path": "app/cbl/COBIL00C.cbl", "member": "COBIL00C", "type": "COBOL", "lines": 572, "sha256": "b5c46039eb8fd2f7", "defines": ["PROGRAM:COBIL00C"], "source": "main"}
+{"path": "app/cbl/COBSWAIT.cbl", "member": "COBSWAIT", "type": "COBOL", "lines": 41, "sha256": "38a8d28235e58509", "defines": ["PROGRAM:COBSWAIT"], "source": "main"}
+{"path": "app/cbl/COCRDLIC.cbl", "member": "COCRDLIC", "type": "COBOL", "lines": 1459, "sha256": "d6a9210ad3062bd6", "defines": ["PROGRAM:COCRDLIC"], "source": "main"}
+{"path": "app/cbl/COCRDSLC.cbl", "member": "COCRDSLC", "type": "COBOL", "lines": 887, "sha256": "d5af307fb4b1a155", "defines": ["PROGRAM:COCRDSLC"], "source": "main"}
+{"path": "app/cbl/COCRDUPC.cbl", "member": "COCRDUPC", "type": "COBOL", "lines": 1560, "sha256": "c245cf383a4a3f72", "defines": ["PROGRAM:COCRDUPC"], "source": "main"}
+{"path": "app/cbl/COMEN01C.cbl", "member": "COMEN01C", "type": "COBOL", "lines": 308, "sha256": "c77747b4caaf00b4", "defines": ["PROGRAM:COMEN01C"], "source": "main"}
+{"path": "app/cbl/CORPT00C.cbl", "member": "CORPT00C", "type": "COBOL", "lines": 649, "sha256": "0b06bd5d4f38f178", "defines": ["PROGRAM:CORPT00C"], "source": "main"}
+{"path": "app/cbl/COSGN00C.cbl", "member": "COSGN00C", "type": "COBOL", "lines": 260, "sha256": "4f901ae6b113eeba", "defines": ["PROGRAM:COSGN00C"], "source": "main"}
+{"path": "app/cbl/COTRN00C.cbl", "member": "COTRN00C", "type": "COBOL", "lines": 699, "sha256": "51479f131b4fb300", "defines": ["PROGRAM:COTRN00C"], "source": "main"}
+{"path": "app/cbl/COTRN01C.cbl", "member": "COTRN01C", "type": "COBOL", "lines": 330, "sha256": "fc24ff879ac6ae12", "defines": ["PROGRAM:COTRN01C"], "source": "main"}
+{"path": "app/cbl/COTRN02C.cbl", "member": "COTRN02C", "type": "COBOL", "lines": 783, "sha256": "dc33b4c797a98d27", "defines": ["PROGRAM:COTRN02C"], "source": "main"}
+{"path": "app/cbl/COUSR00C.cbl", "member": "COUSR00C", "type": "COBOL", "lines": 695, "sha256": "831433c6ec830603", "defines": ["PROGRAM:COUSR00C"], "source": "main"}
+{"path": "app/cbl/COUSR01C.cbl", "member": "COUSR01C", "type": "COBOL", "lines": 299, "sha256": "aa131b1e3382dc6d", "defines": ["PROGRAM:COUSR01C"], "source": "main"}
+{"path": "app/cbl/COUSR02C.cbl", "member": "COUSR02C", "type": "COBOL", "lines": 414, "sha256": "85d36699cbd30793", "defines": ["PROGRAM:COUSR02C"], "source": "main"}
+{"path": "app/cbl/COUSR03C.cbl", "member": "COUSR03C", "type": "COBOL", "lines": 359, "sha256": "bcd68f08c145b3b9", "defines": ["PROGRAM:COUSR03C"], "source": "main"}
+{"path": "app/cbl/CSUTLDTC.cbl", "member": "CSUTLDTC", "type": "COBOL", "lines": 157, "sha256": "58c165dcfc392723", "defines": ["PROGRAM:CSUTLDTC"], "source": "main"}
+{"path": "app/cpy-bms/.gitkeep", "member": ".GITKEEP", "type": "BMS_COPYBOOK", "lines": 0, "sha256": "e3b0c44298fc1c14", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COACTUP.CPY", "member": "COACTUP", "type": "BMS_COPYBOOK", "lines": 668, "sha256": "2ae13a55cb35c639", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COACTVW.CPY", "member": "COACTVW", "type": "BMS_COPYBOOK", "lines": 464, "sha256": "f3bf70a636aecb58", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COADM01.CPY", "member": "COADM01", "type": "BMS_COPYBOOK", "lines": 260, "sha256": "ced4c34fdb3fa428", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COBIL00.CPY", "member": "COBIL00", "type": "BMS_COPYBOOK", "lines": 140, "sha256": "a8d1a371182c73b4", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COCRDLI.CPY", "member": "COCRDLI", "type": "BMS_COPYBOOK", "lines": 560, "sha256": "f5029dc12e672443", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COCRDSL.CPY", "member": "COCRDSL", "type": "BMS_COPYBOOK", "lines": 200, "sha256": "3e099c4a1857986d", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COCRDUP.CPY", "member": "COCRDUP", "type": "BMS_COPYBOOK", "lines": 224, "sha256": "6b874a8dd290a4a6", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COMEN01.CPY", "member": "COMEN01", "type": "BMS_COPYBOOK", "lines": 260, "sha256": "21275363519e57f4", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/CORPT00.CPY", "member": "CORPT00", "type": "BMS_COPYBOOK", "lines": 224, "sha256": "7da2980799bcc3df", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COSGN00.CPY", "member": "COSGN00", "type": "BMS_COPYBOOK", "lines": 152, "sha256": "e2a2f8f6e76e1613", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COTRN00.CPY", "member": "COTRN00", "type": "BMS_COPYBOOK", "lines": 728, "sha256": "18c9ab55bd2ed934", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COTRN01.CPY", "member": "COTRN01", "type": "BMS_COPYBOOK", "lines": 272, "sha256": "23ba94dd138ea687", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COTRN02.CPY", "member": "COTRN02", "type": "BMS_COPYBOOK", "lines": 272, "sha256": "1eae5b624b8e7f97", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COUSR00.CPY", "member": "COUSR00", "type": "BMS_COPYBOOK", "lines": 728, "sha256": "88c9031484d3bd2d", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COUSR01.CPY", "member": "COUSR01", "type": "BMS_COPYBOOK", "lines": 164, "sha256": "a263a33ce46ea0b5", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COUSR02.CPY", "member": "COUSR02", "type": "BMS_COPYBOOK", "lines": 164, "sha256": "f4bb7686c024300f", "defines": [], "source": "main"}
+{"path": "app/cpy-bms/COUSR03.CPY", "member": "COUSR03", "type": "BMS_COPYBOOK", "lines": 152, "sha256": "e0bb6cff954a736c", "defines": [], "source": "main"}
+{"path": "app/cpy/COADM02Y.cpy", "member": "COADM02Y", "type": "COPYBOOK", "lines": 62, "sha256": "86d4b5b5c8944912", "defines": [], "source": "main"}
+{"path": "app/cpy/COCOM01Y.cpy", "member": "COCOM01Y", "type": "COPYBOOK", "lines": 47, "sha256": "77097557ee4c365f", "defines": [], "source": "main"}
+{"path": "app/cpy/CODATECN.cpy", "member": "CODATECN", "type": "COPYBOOK", "lines": 52, "sha256": "8efc6b6d79bd46d6", "defines": [], "source": "main"}
+{"path": "app/cpy/COMEN02Y.cpy", "member": "COMEN02Y", "type": "COPYBOOK", "lines": 101, "sha256": "433f5b373c2a42c3", "defines": [], "source": "main"}
+{"path": "app/cpy/COSTM01.CPY", "member": "COSTM01", "type": "COPYBOOK", "lines": 38, "sha256": "108170f314aa9512", "defines": [], "source": "main"}
+{"path": "app/cpy/COTTL01Y.cpy", "member": "COTTL01Y", "type": "COPYBOOK", "lines": 27, "sha256": "5032bfa9428354bb", "defines": [], "source": "main"}
+{"path": "app/cpy/CSDAT01Y.cpy", "member": "CSDAT01Y", "type": "COPYBOOK", "lines": 58, "sha256": "61dd7b01d974c13c", "defines": [], "source": "main"}
+{"path": "app/cpy/CSLKPCDY.cpy", "member": "CSLKPCDY", "type": "COPYBOOK", "lines": 1318, "sha256": "098d384b9580abd5", "defines": [], "source": "main"}
+{"path": "app/cpy/CSMSG01Y.cpy", "member": "CSMSG01Y", "type": "COPYBOOK", "lines": 24, "sha256": "ef8ce44572885d63", "defines": [], "source": "main"}
+{"path": "app/cpy/CSMSG02Y.cpy", "member": "CSMSG02Y", "type": "COPYBOOK", "lines": 35, "sha256": "0238a3a75e723272", "defines": [], "source": "main"}
+{"path": "app/cpy/CSSETATY.cpy", "member": "CSSETATY", "type": "COPYBOOK", "lines": 30, "sha256": "45000f93a9be6e81", "defines": [], "source": "main"}
+{"path": "app/cpy/CSSTRPFY.cpy", "member": "CSSTRPFY", "type": "COPYBOOK", "lines": 85, "sha256": "751bc1a625114a86", "defines": [], "source": "main"}
+{"path": "app/cpy/CSUSR01Y.cpy", "member": "CSUSR01Y", "type": "COPYBOOK", "lines": 26, "sha256": "37c34094dc4124bc", "defines": [], "source": "main"}
+{"path": "app/cpy/CSUTLDPY.cpy", "member": "CSUTLDPY", "type": "COPYBOOK", "lines": 375, "sha256": "80f83e3d55ff84c0", "defines": [], "source": "main"}
+{"path": "app/cpy/CSUTLDWY.cpy", "member": "CSUTLDWY", "type": "COPYBOOK", "lines": 89, "sha256": "ecba6f07ea9db7c6", "defines": [], "source": "main"}
+{"path": "app/cpy/CUSTREC.cpy", "member": "CUSTREC", "type": "COPYBOOK", "lines": 26, "sha256": "f87a0a041fbd8f38", "defines": [], "source": "main"}
+{"path": "app/cpy/CVACT01Y.cpy", "member": "CVACT01Y", "type": "COPYBOOK", "lines": 20, "sha256": "81a08bad15af5664", "defines": [], "source": "main"}
+{"path": "app/cpy/CVACT02Y.cpy", "member": "CVACT02Y", "type": "COPYBOOK", "lines": 14, "sha256": "9f1c62ef31b9d541", "defines": [], "source": "main"}
+{"path": "app/cpy/CVACT03Y.cpy", "member": "CVACT03Y", "type": "COPYBOOK", "lines": 11, "sha256": "ffc6079e09b28739", "defines": [], "source": "main"}
+{"path": "app/cpy/CVCRD01Y.cpy", "member": "CVCRD01Y", "type": "COPYBOOK", "lines": 46, "sha256": "52b6dbe09f7648f3", "defines": [], "source": "main"}
+{"path": "app/cpy/CVCUS01Y.cpy", "member": "CVCUS01Y", "type": "COPYBOOK", "lines": 26, "sha256": "944fd9a8eb10a683", "defines": [], "source": "main"}
+{"path": "app/cpy/CVEXPORT.cpy", "member": "CVEXPORT", "type": "COPYBOOK", "lines": 103, "sha256": "49d07843c9bd6f1a", "defines": [], "source": "main"}
+{"path": "app/cpy/CVTRA01Y.cpy", "member": "CVTRA01Y", "type": "COPYBOOK", "lines": 13, "sha256": "50637f13692c89b1", "defines": [], "source": "main"}
+{"path": "app/cpy/CVTRA02Y.cpy", "member": "CVTRA02Y", "type": "COPYBOOK", "lines": 13, "sha256": "7828fae489c59944", "defines": [], "source": "main"}
+{"path": "app/cpy/CVTRA03Y.cpy", "member": "CVTRA03Y", "type": "COPYBOOK", "lines": 10, "sha256": "fb15dbc4a6924cbd", "defines": [], "source": "main"}
+{"path": "app/cpy/CVTRA04Y.cpy", "member": "CVTRA04Y", "type": "COPYBOOK", "lines": 12, "sha256": "89803bc13a06347e", "defines": [], "source": "main"}
+{"path": "app/cpy/CVTRA05Y.cpy", "member": "CVTRA05Y", "type": "COPYBOOK", "lines": 21, "sha256": "d7bde0e78ff60849", "defines": [], "source": "main"}
+{"path": "app/cpy/CVTRA06Y.cpy", "member": "CVTRA06Y", "type": "COPYBOOK", "lines": 21, "sha256": "c5c69f1b86c5a101", "defines": [], "source": "main"}
+{"path": "app/cpy/CVTRA07Y.cpy", "member": "CVTRA07Y", "type": "COPYBOOK", "lines": 73, "sha256": "72ba597b1a40e1e6", "defines": [], "source": "main"}
+{"path": "app/cpy/UNUSED1Y.cpy", "member": "UNUSED1Y", "type": "COPYBOOK", "lines": 10, "sha256": "91ad4ceffd87a40f", "defines": [], "source": "main"}
+{"path": "app/csd/.gitkeep", "member": ".GITKEEP", "type": "CSD", "lines": 0, "sha256": "e3b0c44298fc1c14", "defines": [], "source": "main"}
+{"path": "app/csd/CARDDEMO.CSD", "member": "CARDDEMO", "type": "CSD", "lines": 505, "sha256": "28ded93b49e188ae", "defines": ["FILE:ACCTDAT", "FILE:CARDAIX", "FILE:CARDDAT", "FILE:CCXREF", "FILE:CUSTDAT", "FILE:CXACAIX", "FILE:TRANSACT", "FILE:USRSEC", "LIBRARY:CARDDLIB", "LIBRARY:COM2DOLL", "MAPSET:COACTUP", "MAPSET:COACTVW", "MAPSET:COADM01", "MAPSET:COBIL00", "MAPSET:COCRDLI", "MAPSET:COCRDSL", "MAPSET:COCRDUP", "MAPSET:COMEN01", "MAPSET:CORPT00", "MAPSET:COSGN00", "MAPSET:COTRN00", "MAPSET:COTRN01", "MAPSET:COTRN02", "MAPSET:COUSR00", "MAPSET:COUSR01", "MAPSET:COUSR02", "MAPSET:COUSR03", "PROGRAM:COACTUPC", "PROGRAM:COACTVWC", "PROGRAM:COADM01C", "PROGRAM:COBIL00C", "PROGRAM:COCRDLIC", "PROGRAM:COCRDSEC", "PROGRAM:COCRDSLC", "PROGRAM:COCRDUPC", "PROGRAM:COMEN01C", "PROGRAM:CORPT00C", "PROGRAM:COSGN00C", "PROGRAM:COTRN00C", "PROGRAM:COTRN01C", "PROGRAM:COTRN02C", "PROGRAM:COUSR00C", "PROGRAM:COUSR01C", "PROGRAM:COUSR02C", "PROGRAM:COUSR03C", "TDQUEUE:JOBS", "TRANSACTION:CA00", "TRANSACTION:CAUP", "TRANSACTION:CAVW", "TRANSACTION:CB00", "TRANSACTION:CC00", "TRANSACTION:CCDL", "TRANSACTION:CCLI", "TRANSACTION:CCUP", "TRANSACTION:CDV1", "TRANSACTION:CM00", "TRANSACTION:CR00", "TRANSACTION:CT00", "TRANSACTION:CT01", "TRANSACTION:CT02", "TRANSACTION:CU00", "TRANSACTION:CU01", "TRANSACTION:CU02", "TRANSACTION:CU03"], "source": "main"}
+{"path": "app/ctl/REPROCT.ctl", "member": "REPROCT", "type": "CONTROL", "lines": 15, "sha256": "5c6b8f26aa53c231", "defines": [], "source": "main"}
+{"path": "app/data/ASCII/acctdata.txt", "member": "ACCTDATA", "type": "DATA", "lines": 50, "sha256": "c2a97b6a32dc4a87", "defines": [], "source": "main"}
+{"path": "app/data/ASCII/carddata.txt", "member": "CARDDATA", "type": "DATA", "lines": 50, "sha256": "da217240d2567c85", "defines": [], "source": "main"}
+{"path": "app/data/ASCII/cardxref.txt", "member": "CARDXREF", "type": "DATA", "lines": 50, "sha256": "efec3825ec0d5b79", "defines": [], "source": "main"}
+{"path": "app/data/ASCII/custdata.txt", "member": "CUSTDATA", "type": "DATA", "lines": 50, "sha256": "d8cfa5b77fa61614", "defines": [], "source": "main"}
+{"path": "app/data/ASCII/dailytran.txt", "member": "DAILYTRAN", "type": "DATA", "lines": 300, "sha256": "1605206de7009cba", "defines": [], "source": "main"}
+{"path": "app/data/ASCII/discgrp.txt", "member": "DISCGRP", "type": "DATA", "lines": 51, "sha256": "dfdd3832805e3a4b", "defines": [], "source": "main"}
+{"path": "app/data/ASCII/tcatbal.txt", "member": "TCATBAL", "type": "DATA", "lines": 50, "sha256": "a33eda6c526646e7", "defines": [], "source": "main"}
+{"path": "app/data/ASCII/trancatg.txt", "member": "TRANCATG", "type": "DATA", "lines": 18, "sha256": "314ee34680b039e4", "defines": [], "source": "main"}
+{"path": "app/data/ASCII/trantype.txt", "member": "TRANTYPE", "type": "DATA", "lines": 7, "sha256": "a7e07744af401faf", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/.gitkeep", "member": ".GITKEEP", "type": "DATA", "lines": 0, "sha256": "e3b0c44298fc1c14", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCDATA.PS", "member": "AWS.M2.CARDDEMO.ACCDATA", "type": "DATA", "lines": 1, "sha256": "23167cdff65ca6df", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS", "member": "AWS.M2.CARDDEMO.ACCTDATA", "type": "DATA", "lines": 1, "sha256": "23167cdff65ca6df", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS", "member": "AWS.M2.CARDDEMO.CARDDATA", "type": "DATA", "lines": 6, "sha256": "b5d968b6865bd48f", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS", "member": "AWS.M2.CARDDEMO.CARDXREF", "type": "DATA", "lines": 1, "sha256": "b07ab2e5fa250050", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS", "member": "AWS.M2.CARDDEMO.CUSTDATA", "type": "DATA", "lines": 10, "sha256": "0435915cd35ea307", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS", "member": "AWS.M2.CARDDEMO.DALYTRAN", "type": "DATA", "lines": 45, "sha256": "479b1f99cb7adcd9", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT", "member": "AWS.M2.CARDDEMO.DALYTRAN.PS", "type": "DATA", "lines": 0, "sha256": "aef36e51163a8099", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS", "member": "AWS.M2.CARDDEMO.DISCGRP", "type": "DATA", "lines": 1, "sha256": "722df78926c1ac01", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS", "member": "AWS.M2.CARDDEMO.EXPORT.DATA", "type": "DATA", "lines": 0, "sha256": "e1d6cfbe62a77b5c", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS", "member": "AWS.M2.CARDDEMO.TCATBALF", "type": "DATA", "lines": 1, "sha256": "725dbe47d34d6705", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS", "member": "AWS.M2.CARDDEMO.TRANCATG", "type": "DATA", "lines": 1, "sha256": "3c171c53c0b90ec7", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS", "member": "AWS.M2.CARDDEMO.TRANTYPE", "type": "DATA", "lines": 1, "sha256": "97735eb697938714", "defines": [], "source": "main"}
+{"path": "app/data/EBCDIC/AWS.M2.CARDDEMO.USRSEC.PS", "member": "AWS.M2.CARDDEMO.USRSEC", "type": "DATA", "lines": 1, "sha256": "8608d4b8a03f7587", "defines": [], "source": "main"}
+{"path": "app/jcl/ACCTFILE.jcl", "member": "ACCTFILE", "type": "JCL", "lines": 65, "sha256": "febba716137a3f59", "defines": ["JOB:ACCTFILE"], "source": "main"}
+{"path": "app/jcl/CARDFILE.jcl", "member": "CARDFILE", "type": "JCL", "lines": 128, "sha256": "0240faee5aec80d9", "defines": ["JOB:CARDFILE"], "source": "main"}
+{"path": "app/jcl/CBADMCDJ.jcl", "member": "CBADMCDJ", "type": "JCL", "lines": 167, "sha256": "364243e503e92d38", "defines": ["JOB:CBADMCDJ"], "source": "main"}
+{"path": "app/jcl/CBEXPORT.jcl", "member": "CBEXPORT", "type": "JCL", "lines": 72, "sha256": "2af5ab38310c8623", "defines": ["JOB:CBEXPORT"], "source": "main"}
+{"path": "app/jcl/CBIMPORT.jcl", "member": "CBIMPORT", "type": "JCL", "lines": 68, "sha256": "c3e72035f1c27f51", "defines": ["JOB:CBIMPORT"], "source": "main"}
+{"path": "app/jcl/CLOSEFIL.jcl", "member": "CLOSEFIL", "type": "JCL", "lines": 34, "sha256": "6a9adef38b7b6707", "defines": ["JOB:CLOSEFIL"], "source": "main"}
+{"path": "app/jcl/COMBTRAN.jcl", "member": "COMBTRAN", "type": "JCL", "lines": 52, "sha256": "ab60da6cfdc8c4ec", "defines": ["JOB:COMBTRAN"], "source": "main"}
+{"path": "app/jcl/CREASTMT.JCL", "member": "CREASTMT", "type": "JCL", "lines": 97, "sha256": "d32627022d7686d1", "defines": ["JOB:CREASTMT"], "source": "main"}
+{"path": "app/jcl/CUSTFILE.jcl", "member": "CUSTFILE", "type": "JCL", "lines": 84, "sha256": "3f222d940612015b", "defines": ["JOB:CUSTFILE"], "source": "main"}
+{"path": "app/jcl/DALYREJS.jcl", "member": "DALYREJS", "type": "JCL", "lines": 32, "sha256": "2ea635d82002b7b2", "defines": ["JOB:DALYREJS"], "source": "main"}
+{"path": "app/jcl/DEFCUST.jcl", "member": "DEFCUST", "type": "JCL", "lines": 47, "sha256": "488bddaab9561e74", "defines": ["JOB:DEFCUST"], "source": "main"}
+{"path": "app/jcl/DEFGDGB.jcl", "member": "DEFGDGB", "type": "JCL", "lines": 63, "sha256": "4e515d5e5fa99938", "defines": ["JOB:DEFGDGB"], "source": "main"}
+{"path": "app/jcl/DEFGDGD.jcl", "member": "DEFGDGD", "type": "JCL", "lines": 94, "sha256": "278015ffb3a0c0b4", "defines": ["JOB:DEFGDGD"], "source": "main"}
+{"path": "app/jcl/DISCGRP.jcl", "member": "DISCGRP", "type": "JCL", "lines": 65, "sha256": "ef70df333b0acbf7", "defines": ["JOB:DISCGRP"], "source": "main"}
+{"path": "app/jcl/DUSRSECJ.jcl", "member": "DUSRSECJ", "type": "JCL", "lines": 92, "sha256": "02b0b78847e722b1", "defines": ["JOB:DUSRSECJ"], "source": "main"}
+{"path": "app/jcl/ESDSRRDS.jcl", "member": "ESDSRRDS", "type": "JCL", "lines": 124, "sha256": "9bec766029968057", "defines": ["JOB:ESDSRRDS"], "source": "main"}
+{"path": "app/jcl/FEECALC.jcl", "member": "FEECALC", "type": "JCL", "lines": 35, "sha256": "3fe0eacccf8c21f1", "defines": ["JOB:FEECALC"], "source": "main"}
+{"path": "app/jcl/FTPJCL.JCL", "member": "FTPJCL", "type": "JCL", "lines": 42, "sha256": "fecb67d223c6b31a", "defines": ["JOB:FTPJCLS"], "source": "main"}
+{"path": "app/jcl/INTCALC.jcl", "member": "INTCALC", "type": "JCL", "lines": 44, "sha256": "61afa664a807558e", "defines": ["JOB:INTCALC"], "source": "main"}
+{"path": "app/jcl/INTRDRJ1.JCL", "member": "INTRDRJ1", "type": "JCL", "lines": 19, "sha256": "f986f004a306a497", "defines": ["JOB:INTRDRJ1"], "source": "main"}
+{"path": "app/jcl/INTRDRJ2.JCL", "member": "INTRDRJ2", "type": "JCL", "lines": 14, "sha256": "aac63659b8c44b39", "defines": ["JOB:INTRDRJ2"], "source": "main"}
+{"path": "app/jcl/OPENFIL.jcl", "member": "OPENFIL", "type": "JCL", "lines": 34, "sha256": "1831990c78749793", "defines": ["JOB:OPENFIL"], "source": "main"}
+{"path": "app/jcl/POSTTRAN.jcl", "member": "POSTTRAN", "type": "JCL", "lines": 45, "sha256": "ecff62c691e6ce10", "defines": ["JOB:POSTTRAN"], "source": "main"}
+{"path": "app/jcl/PRTCATBL.jcl", "member": "PRTCATBL", "type": "JCL", "lines": 66, "sha256": "24ba68991b615b24", "defines": ["JOB:PRTCATBL"], "source": "main"}
+{"path": "app/jcl/READACCT.jcl", "member": "READACCT", "type": "JCL", "lines": 50, "sha256": "0965badda9c801df", "defines": ["JOB:READACCT"], "source": "main"}
+{"path": "app/jcl/READCARD.jcl", "member": "READCARD", "type": "JCL", "lines": 31, "sha256": "1b1ac8b46a655783", "defines": ["JOB:READCARD"], "source": "main"}
+{"path": "app/jcl/READCUST.jcl", "member": "READCUST", "type": "JCL", "lines": 30, "sha256": "971f5e80ab026235", "defines": ["JOB:READCUST"], "source": "main"}
+{"path": "app/jcl/READXREF.jcl", "member": "READXREF", "type": "JCL", "lines": 31, "sha256": "3ec9d1c9efd6bd90", "defines": ["JOB:READXREF"], "source": "main"}
+{"path": "app/jcl/REPTFILE.jcl", "member": "REPTFILE", "type": "JCL", "lines": 32, "sha256": "638afb6511732859", "defines": ["JOB:REPTFILE"], "source": "main"}
+{"path": "app/jcl/TCATBALF.jcl", "member": "TCATBALF", "type": "JCL", "lines": 65, "sha256": "fa89dbfa8c34cb43", "defines": ["JOB:TCATBALF"], "source": "main"}
+{"path": "app/jcl/TRANBKP.jcl", "member": "TRANBKP", "type": "JCL", "lines": 71, "sha256": "457cd00d14a1d9ac", "defines": ["JOB:TRANBKP"], "source": "main"}
+{"path": "app/jcl/TRANCATG.jcl", "member": "TRANCATG", "type": "JCL", "lines": 65, "sha256": "3030bce92bf7f086", "defines": ["JOB:TRANCATG"], "source": "main"}
+{"path": "app/jcl/TRANFILE.jcl", "member": "TRANFILE", "type": "JCL", "lines": 125, "sha256": "360080ae5bf5153c", "defines": ["JOB:TRANFILE"], "source": "main"}
+{"path": "app/jcl/TRANIDX.jcl", "member": "TRANIDX", "type": "JCL", "lines": 58, "sha256": "64a06b44c816ee66", "defines": ["JOB:TRANIDX"], "source": "main"}
+{"path": "app/jcl/TRANREPT.jcl", "member": "TRANREPT", "type": "JCL", "lines": 84, "sha256": "7d8fc0777e6b9fb1", "defines": ["JOB:TRANREPT"], "source": "main"}
+{"path": "app/jcl/TRANTYPE.jcl", "member": "TRANTYPE", "type": "JCL", "lines": 65, "sha256": "7a10aa43bd673700", "defines": ["JOB:TRANTYPE"], "source": "main"}
+{"path": "app/jcl/TXT2PDF1.JCL", "member": "TXT2PDF1", "type": "JCL", "lines": 41, "sha256": "a9e9a847c252c9f7", "defines": ["JOB:TXT2PDF1"], "source": "main"}
+{"path": "app/jcl/WAITSTEP.jcl", "member": "WAITSTEP", "type": "JCL", "lines": 27, "sha256": "36c98a55c7701bfa", "defines": ["JOB:WAITSTEP"], "source": "main"}
+{"path": "app/jcl/XREFFILE.jcl", "member": "XREFFILE", "type": "JCL", "lines": 106, "sha256": "ae0edd90056cccac", "defines": ["JOB:XREFFILE"], "source": "main"}
+{"path": "app/maclib/ASMWAIT.mac", "member": "ASMWAIT", "type": "MACRO", "lines": 20, "sha256": "a87bcd00ae6e3d66", "defines": [], "source": "main"}
+{"path": "app/maclib/COCDATFT.mac", "member": "COCDATFT", "type": "MACRO", "lines": 23, "sha256": "0e4ae6147453ee88", "defines": [], "source": "main"}
+{"path": "app/pli/CBFEECAL.pli", "member": "CBFEECAL", "type": "PLI", "lines": 89, "sha256": "44146ab0eb1da59c", "defines": [], "source": "main"}
+{"path": "app/proc/REPROC.prc", "member": "REPROC", "type": "PROC", "lines": 32, "sha256": "4562039d1c7b90f0", "defines": ["PROC:REPROC"], "source": "main"}
+{"path": "app/proc/TRANREPT.prc", "member": "TRANREPT", "type": "PROC", "lines": 82, "sha256": "1e4c34eeb874ec32", "defines": ["PROC:REPROC"], "source": "main"}
+{"path": "app/scheduler/CardDemo.ca7", "member": "CARDDEMO", "type": "SCHEDULER", "lines": 571, "sha256": "61d204864a80f799", "defines": ["SCHED_JOB:CBPAUP0J", "SCHED_JOB:CLOSEFIL", "SCHED_JOB:CLOSEFIL1", "SCHED_JOB:CLOSEFIL2", "SCHED_JOB:CREASTMT", "SCHED_JOB:OPENFIL", "SCHED_JOB:POSTTRAN", "SCHED_JOB:PRTCATBL", "SCHED_JOB:READACCT", "SCHED_JOB:READCARD", "SCHED_JOB:READCUST", "SCHED_JOB:READXREF", "SCHED_JOB:TCATBALF", "SCHED_JOB:TRANCATG", "SCHED_JOB:TRANTYPE", "SCHED_JOB:TXT2PDF1", "SCHED_JOB:WAITSTEP"], "source": "main"}
+{"path": "app/scheduler/CardDemo.controlm", "member": "CARDDEMO", "type": "SCHEDULER", "lines": 93, "sha256": "8efe566cd0fb3f2b", "defines": ["SCHED_JOB:CLOSEFIL", "SCHED_JOB:COMBTRAN", "SCHED_JOB:DISCGRP", "SCHED_JOB:INTCALC", "SCHED_JOB:MNTTRDB2", "SCHED_JOB:OPENFIL", "SCHED_JOB:TRANBKP", "SCHED_JOB:TRANEXTR", "SCHED_JOB:WAITSTEP"], "source": "main"}
