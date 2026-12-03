@@ -1,7 +1,7 @@
 # Knowledge base build report - CARDDEMO
 
 Customer TCS / Portfolio CardDemo / App CARDDEMO  
-Built 2026-12-03T11:33:32Z (kb 1.2.0)
+Built 2026-12-03T11:38:47Z (kb 1.2.0)
 
 ## Reports
 
@@ -26,7 +26,7 @@ Built 2026-12-03T11:33:32Z (kb 1.2.0)
 
 ## Source index
 
-245 files, 1062 references, roots ['app'], commit `85843048845f2da9c169a91084557dab494404bc`.
+245 files, 1062 references, roots ['app'], commit `9ce7b9336f1d04bdd2848d54e561f3ad9a8a7a9d`.
 
 | Type | Files |
 |---|---|
@@ -50,7 +50,7 @@ Built 2026-12-03T11:33:32Z (kb 1.2.0)
 | PSB | 4 |
 | SCHEDULER | 2 |
 
-Dynamic CALL/LINK/XCTL sites: 33 ({'single_candidate': 7, 'multiple_candidates': 25, 'unresolved': 1}). Scheduler: 45 job definitions, 40 dependencies. JCL symbol assignments: 9.
+Dynamic CALL/LINK/XCTL sites: 33 ({'single_candidate': 20, 'multiple_candidates': 12, 'unresolved': 1}). Scheduler: 32 job definitions, 40 dependencies. JCL symbol assignments: 9.
 
 Unresolved dynamic targets:
 - CBTRNDYN app/app-transaction-type-db2/cbl/CBTRNDYN.cbl:62 WS-PGM-NAME: assigned from PARM-VALUE at app/app-transaction-type-db2/cbl/CBTRNDYN.cbl:60

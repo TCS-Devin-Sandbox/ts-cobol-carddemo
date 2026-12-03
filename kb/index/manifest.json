@@ -1,6 +1,6 @@
 {
   "kb_version": "1.2.0",
-  "built_utc": "2026-12-03T11:33:32Z",
+  "built_utc": "2026-12-03T11:38:47Z",
   "app": {
     "customer": "TCS",
     "portfolio": "CardDemo",
@@ -29,7 +29,7 @@
   },
   "source": {
     "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
-    "commit": "85843048845f2da9c169a91084557dab494404bc",
+    "commit": "9ce7b9336f1d04bdd2848d54e561f3ad9a8a7a9d",
     "dirty": false,
     "roots": [
       "app"
@@ -57,12 +57,12 @@
       "PSB": 4,
       "SCHEDULER": 2
     },
-    "indexed_utc": "2026-12-03T11:33:31Z",
+    "indexed_utc": "2026-12-03T11:38:40Z",
     "sources": [
       {
         "name": "main",
         "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
-        "commit": "85843048845f2da9c169a91084557dab494404bc",
+        "commit": "9ce7b9336f1d04bdd2848d54e561f3ad9a8a7a9d",
         "dirty": false,
         "roots": [
           "app"
@@ -93,12 +93,12 @@
     },
     "dynamic_sites": 33,
     "dynamic_resolution": {
-      "single_candidate": 7,
-      "multiple_candidates": 25,
+      "single_candidate": 20,
+      "multiple_candidates": 12,
       "unresolved": 1
     },
     "scheduler": {
-      "jobs": 45,
+      "jobs": 32,
       "edges": 40
     },
     "jcl_symbols": 9
@@ -161,5 +161,5 @@
       "brd_not_in_reports": []
     }
   },
-  "fingerprint": "13e58da81abf10319458ea802d8af5ee454950afc34fa14312d62ea3a6d5ba94"
+  "fingerprint": "d8cdd7fd1e3e6d233de4ae9d0f76ccfd1d6f86b13bc92b4a84cf5ee2f99f3552"
 }
