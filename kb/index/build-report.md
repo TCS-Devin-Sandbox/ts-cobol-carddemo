@@ -1,7 +1,7 @@
 # Knowledge base build report - CARDDEMO
 
 Customer TCS / Portfolio CardDemo / App CARDDEMO  
-Built 2026-12-03T11:42:04Z (kb 1.2.0)
+Built 2026-12-03T11:45:21Z (kb 1.2.0)
 
 ## Reports
 
@@ -26,7 +26,7 @@ Built 2026-12-03T11:42:04Z (kb 1.2.0)
 
 ## Source index
 
-245 files, 1062 references, roots ['app'], commit `85588f8167631ece78992749808d069e74eceb70`.
+245 files, 1062 references, roots ['app'], commit `e640d7cff36e9dbf811aa26eb5dc67509627d979`.
 
 | Type | Files |
 |---|---|
@@ -50,10 +50,10 @@ Built 2026-12-03T11:42:04Z (kb 1.2.0)
 | PSB | 4 |
 | SCHEDULER | 2 |
 
-Dynamic CALL/LINK/XCTL sites: 33 ({'single_candidate': 10, 'multiple_candidates': 22, 'unresolved': 1}). Scheduler: 32 job definitions, 40 dependencies. JCL symbol assignments: 9.
+Dynamic CALL/LINK/XCTL sites: 33 ({'single_candidate': 13, 'multiple_candidates': 19, 'unresolved': 1}). Scheduler: 32 job definitions, 40 dependencies. JCL symbol assignments: 9.
 
 Unresolved dynamic targets:
-- CBTRNDYN app/app-transaction-type-db2/cbl/CBTRNDYN.cbl:62 WS-PGM-NAME: assigned from PARM-VALUE at app/app-transaction-type-db2/cbl/CBTRNDYN.cbl:60
+- CBTRNDYN app/app-transaction-type-db2/cbl/CBTRNDYN.cbl:62 WS-PGM-NAME: no literal VALUE/MOVE/table entry for this variable in the program or its copybooks (set at run time, e.g. from COMMAREA, PARM or a file)
 
 ## Cross-check
 
