@@ -1,0 +1,23 @@
+{
+  "question": "Full recursive impact analysis: account id field changed to 15 digits in the account master",
+  "route": "SOURCE",
+  "routes_tried": "SQL>BRD>SOURCE",
+  "status": "success",
+  "started_utc": "2026-12-04T11:32:07Z",
+  "dimension": 0,
+  "tables": "fields,field_refs,field_flows,DatafilesR1_Job_program_dataset,sched_jobs + source trace",
+  "sql": "N/A (recursive source trace)",
+  "rows": 378,
+  "user": "ml.pallavi@tcs.com",
+  "session": "https://tcs-demo.devinenterprise.com/sessions/57ee5ad155334bd7b992d0f41da3472c",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-04T11:55:30Z",
+  "id": "20261204T115530Z-08f01ac5",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": 1403.0,
+  "redacted": 0
+}
