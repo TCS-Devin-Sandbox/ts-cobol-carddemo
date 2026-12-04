@@ -1,0 +1,23 @@
+{
+  "question": "Can you perform a detailed impact analysis if the acct id field in the account table is changed to 15 digits",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-04T10:53:57Z",
+  "dimension": 0,
+  "tables": "fields,field_refs,field_flows,InventoryR5_Program_component_inventory,DatafilesR1_Job_program_dataset,DatafilesR4_Program_file_dependencies,Online_ResourcesR1_Program_transaction_dependencies,sched_jobs",
+  "sql": "SELECT asset_id, string_agg(DISTINCT field, ', ') fields, SUM(count) total FROM field_refs WHERE regexp_matches(upper(field), '(^|-)ACCT-?ID(-N|-X)?$|ACCTID|ACCOUNT-ID$') AND NOT regexp_matches(upper(field),'EFT|FLG|FLGS') GROUP BY 1 ORDER BY total DESC (+7 supporting queries)",
+  "rows": 39,
+  "user": "ml.pallavi@tcs.com",
+  "session": "https://tcs-demo.devinenterprise.com/sessions/57ee5ad155334bd7b992d0f41da3472c",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-04T10:56:30Z",
+  "id": "20261204T105630Z-a26fc549",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": 153.0,
+  "redacted": 0
+}
