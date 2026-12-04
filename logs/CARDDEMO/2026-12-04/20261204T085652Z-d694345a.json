@@ -1,0 +1,23 @@
+{
+  "question": "Which steps run in the CBEXPORT and CBIMPORT jobs?",
+  "route": "SOURCE",
+  "routes_tried": "SQL>BRD>SOURCE",
+  "status": "success",
+  "started_utc": "2026-12-04T08:56:50.634Z",
+  "dimension": 0,
+  "tables": "kb_source_refs,kb_v_job",
+  "sql": "SELECT job, steps, programs, path FROM kb_v_job WHERE job IN ('CBEXPORT','CBIMPORT') ORDER BY job",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/57ee5ad155334bd7b992d0f41da3472c",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-04T08:56:52Z",
+  "id": "20261204T085652Z-d694345a",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": 1.4,
+  "redacted": 0
+}

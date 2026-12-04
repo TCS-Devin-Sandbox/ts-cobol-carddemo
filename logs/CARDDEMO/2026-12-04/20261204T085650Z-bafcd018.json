@@ -1,0 +1,23 @@
+{
+  "question": "What does CBIMPORT do, and into which files does it split the export file?",
+  "route": "SOURCE",
+  "routes_tried": "BRD>SQL>SOURCE",
+  "status": "success",
+  "started_utc": "2026-12-04T08:56:49.186Z",
+  "dimension": 0,
+  "tables": "kb_source_refs",
+  "sql": "SELECT r.member, r.kind, r.target, r.line, r.path FROM kb_source_refs r WHERE r.member='CBIMPORT' AND r.kind IN ('FILE_ASSIGN','COPY','EXEC_PGM','DSN') ORDER BY r.path, r.line",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/57ee5ad155334bd7b992d0f41da3472c",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-04T08:56:50Z",
+  "id": "20261204T085650Z-bafcd018",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": 0.8,
+  "redacted": 0
+}

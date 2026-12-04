@@ -1,0 +1,23 @@
+{
+  "question": "What record types and fields does the 500-byte CVEXPORT export layout contain?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-04T08:56:50.151Z",
+  "dimension": 0,
+  "tables": "fields",
+  "sql": "SELECT seq, level, name, pic, usage, bytes, \"offset\", redefines, occurs FROM fields WHERE asset_id='cvexport' ORDER BY seq LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/57ee5ad155334bd7b992d0f41da3472c",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-04T08:56:50Z",
+  "id": "20261204T085650Z-78a7b16f",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": -0.2,
+  "redacted": 0
+}
