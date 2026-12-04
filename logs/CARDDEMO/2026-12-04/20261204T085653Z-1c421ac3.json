@@ -1,0 +1,23 @@
+{
+  "question": "What parameters does CBFEEDRV pass to the fee routine, and which file does it read?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-04T08:56:52.818Z",
+  "dimension": 0,
+  "tables": "field_refs,fields",
+  "sql": "SELECT f.seq, f.level, f.name, f.pic, f.usage, f.bytes, f.section, r.mode, r.first_line FROM fields f LEFT JOIN field_refs r ON r.asset_id=f.asset_id AND r.field=f.name AND r.mode='passed' WHERE f.asset_id='cbfeedrv' AND (f.name IN ('FEE-REQ','FD-ACCTFILE-REC','FD-ACCT-ID','FD-ACCT-DATA') OR f.parent='FEE-REQ' OR r.mode='passed') ORDER BY f.seq LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/57ee5ad155334bd7b992d0f41da3472c",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-04T08:56:53Z",
+  "id": "20261204T085653Z-1c421ac3",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": 0.2,
+  "redacted": 0
+}

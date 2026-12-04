@@ -1,0 +1,23 @@
+{
+  "question": "What does the FEECALC job do, and which GDG does it write (LATEFEES(+1))?",
+  "route": "SOURCE",
+  "routes_tried": "BRD>SQL>SOURCE",
+  "status": "success",
+  "started_utc": "2026-12-04T08:56:52.036Z",
+  "dimension": 0,
+  "tables": "kb_source_refs",
+  "sql": "SELECT member, kind, target, line, path FROM kb_source_refs WHERE member='FEECALC' ORDER BY line",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/57ee5ad155334bd7b992d0f41da3472c",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-04T08:56:52Z",
+  "id": "20261204T085652Z-ab2915eb",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": -0.0,
+  "redacted": 0
+}

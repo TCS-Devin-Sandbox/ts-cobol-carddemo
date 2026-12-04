@@ -1,0 +1,23 @@
+{
+  "question": "Which program calls the PL/I module CBFEECAL?",
+  "route": "SOURCE",
+  "routes_tried": "SQL>BRD>SOURCE",
+  "status": "success",
+  "started_utc": "2026-12-04T08:56:53.406Z",
+  "dimension": 0,
+  "tables": "kb_v_call_graph",
+  "sql": "SELECT caller, callee, kind, certainty, path, line FROM kb_v_call_graph WHERE callee='CBFEECAL' LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/57ee5ad155334bd7b992d0f41da3472c",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-04T08:56:54Z",
+  "id": "20261204T085654Z-7b67b176",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": 0.6,
+  "redacted": 0
+}
