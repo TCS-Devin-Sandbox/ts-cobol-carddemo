@@ -1,0 +1,3 @@
+﻿Scheduler_Name,Application_Stream,Trigger_Type,Trigger_Name,Trigger_Dataset,Triggered_Job,Triggered_Step,Predecessor_Application,Seed_Type,Seed_Category,Confidence,Rule_ID,Evidence_Source,Evidence_Text,Manual_Review_Required
+NONE_SUPPLIED,CARDDEMO,INTERNAL_READER,INTRDRJ1,JCL copied to INTRDR,INTRDRJ2,,,TRIGGER_SEED,JOB_SUBMISSION,MEDIUM,SEED-R18,JCL,"//SYSUT2 DD SYSOUT=(A,INTRDR),DCB=(LRECL=80,BLKSIZE=80)",True
+CICS,CARDDEMO,CICS_TDQ_JOB_SUBMISSION,CR00 / CORPT00C,TDQ JOBS,TRNXRPT (in-program JCL),,,TRIGGER_SEED,ONLINE_TO_BATCH,HIGH,SEED-R18,COBOL,WRITEQ TD QUEUE('JOBS'),False

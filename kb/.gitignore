@@ -1,0 +1,4 @@
+kb.duckdb
+kb.duckdb.wal
+kb.duckdb.stamp
+logs/

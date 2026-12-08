@@ -1,0 +1,13 @@
+﻿Validation_ID,Validation_Name,Status,Record_Count,Issue_Count,Details,Recommended_Action
+V01,JCL members parsed,PASS,36,0,"36 JOB members, 98 executable steps after PROC expansion",
+V02,Cataloged PROCs resolved,PASS,2,1,TRANREPT.prc declares //REPROC PROC (name differs from member TRANREPT); keyed by member name,Confirm intended PROC name
+V03,Symbolic parameters resolved,PASS,0,0,Only &SYSUID (system symbol) left unresolved,
+V04,COBOL programs parsed,PASS,29,0,"29 programs, 234 COPY statements",
+V05,Copybooks resolved,PASS,46,0,DFHAID/DFHBMSCA treated as IBM-supplied,
+V06,CSD definitions parsed,PASS,64,0,"18 transactions, 8 files",
+V07,CSD programs with source,WARN,64,1,COCRDSEC (tran CDV1) has no source,Supply COCRDSEC source or confirm obsolete
+V08,Batch programs without driving JCL,WARN,3,3,"CBSTM03B, CBTRN01C, CSUTLDTC","Supply JCL (e.g. CBTRN01C, CBSTM03B is a subroutine)"
+V09,Dynamic CICS XCTL targets,WARN,3,3,Menu XCTLs use option-table subscripts; candidates listed in InventoryR6,Review option tables COMEN02Y/COADM02Y
+V10,Db2/IMS/IDMS/MQ usage,PASS,0,0,No EXEC SQL / DLI / IDMS / MQ calls in supplied source,Scan app-*-db2/ims/mq sub-apps from full repo if in scope
+V11,Scheduler definitions,WARN,0,1,No scheduler (Control-M/CA7) artifacts supplied; chain order inferred from dataset lineage only,Supply scheduler export
+V12,Output headers match template,PASS,23,0,Headers copied verbatim from UBS templates,

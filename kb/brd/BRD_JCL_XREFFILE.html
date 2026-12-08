@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Requirements Document - XREFFILE</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+@page { size:A4; margin:1cm; }
+:root { --blue:#0078d4; --dark:#172033; --soft:#f4f8ff; --line:#d7dee8; --text:#1f2937; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Segoe UI', Arial, sans-serif; background:#eef2f7; color:var(--text); line-height:1.45; }
+.layout { display:flex; min-height:100vh; }
+.sidebar { width:285px; background:#172033; color:#fff; position:fixed; top:0; left:0; bottom:0; overflow:auto; box-shadow:3px 0 12px rgba(0,0,0,.18); }
+.sidebar h2 { margin:0; padding:18px 20px; background:#0f172a; font-size:18px; }
+.sidebar .meta { padding:12px 20px; color:#cbd5e1; font-size:12px; border-bottom:1px solid rgba(255,255,255,.12); }
+.sidebar a { display:block; padding:11px 20px; color:#e5e7eb; text-decoration:none; border-left:4px solid transparent; font-size:14px; }
+.sidebar a:hover { background:#243044; border-left-color:#60a5fa; }
+.main { margin-left:285px; width:calc(100% - 285px); padding:28px; }
+.hero { background:linear-gradient(135deg,#ffffff,#eef6ff); border-radius:14px; padding:26px; box-shadow:0 3px 14px rgba(0,0,0,.08); margin-bottom:22px; }
+h1 { margin:0 0 8px; color:#111827; }
+h2 { color:var(--blue); margin-top:30px; border-bottom:2px solid var(--blue); padding-bottom:6px; }
+h3 { color:#111827; margin-bottom:8px; }
+.section { margin-bottom:24px; }
+.card { background:#fff; border-radius:10px; padding:18px; margin:14px 0; box-shadow:0 2px 8px rgba(0,0,0,.07); border:1px solid #edf0f5; }
+.summary-card { background:var(--soft); border-left:6px solid var(--blue); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+.feature { background:#fff; padding:12px; border-radius:8px; border-left:4px solid var(--blue); box-shadow:0 1px 5px rgba(0,0,0,.06); }
+.badge { display:inline-block; padding:4px 10px; background:var(--blue); color:white; border-radius:20px; font-size:12px; margin:2px; }
+.badge.green { background:#16a34a; } .badge.orange { background:#f59e0b; } .badge.red { background:#dc2626; }
+.table-wrap { overflow:auto; margin:12px 0; border-radius:8px; border:1px solid var(--line); background:white; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th { background:var(--blue); color:white; text-align:left; padding:10px; }
+td { border-bottom:1px solid var(--line); padding:9px; vertical-align:top; }
+tr:nth-child(even) td { background:#f8fafc; }
+details { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:10px 0; box-shadow:0 1px 5px rgba(0,0,0,.05); }
+summary { cursor:pointer; font-weight:700; color:#111827; }
+.info { background:#fff8e6; border-left:5px solid #f59e0b; padding:14px; border-radius:8px; }
+.muted { color:#64748b; }
+.codeblock { background:#0f172a; color:#e5e7eb; padding:12px; border-radius:8px; overflow:auto; font-family:Consolas,monospace; white-space:pre-wrap; }
+.mermaid { background:#fff; border-radius:10px; padding:16px; border:1px solid var(--line); overflow:auto; }
+@media print { .sidebar { display:none; } .main { margin-left:0; width:100%; padding:0; } .card, details { break-inside:avoid; box-shadow:none; } body { background:white; } a { color:black; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar"><h2>XREFFILE</h2><div class="meta">CardDemo (TCS)<br>Generated from source</div><a href='#executive-summary'>Executive Summary</a><a href='#program-metadata'>Job Metadata</a><a href='#program-logic'>Job Steps</a><a href='#data-flow'>Datasets</a><a href='#business-rules'>Business Rules</a><a href='#process-flow'>Process Flow</a><a href='#quality'>Assumptions and Limitations</a></aside>
+<main class="main">
+<div class='hero'><h1>Business Requirements Document</h1><p><strong>XREFFILE - Delete/define CARDXREF KSDS + AIX/path and load</strong></p><span class='badge'>XREFFILE</span><span class='badge green'>Batch JCL</span><span class='badge'>Dataset Provisioning</span><p class='muted'>Generated from CardDemo source and KB CSV reports | Source: JCL</p></div><section id='executive-summary' class='section'><h2>1. Executive Summary</h2><div class='card'><p>Job XREFFILE (Dataset Provisioning / Card xref load): Delete/define CARDXREF KSDS + AIX/path and load. 6 step(s), 2 dataset(s); complexity LOW.</p></div></section><section id='program-metadata' class='section'><h2>2. Job Metadata</h2><div class='table-wrap'><table><thead><tr><th>Attribute</th><th>Value</th></tr></thead><tbody><tr><td>Job Name</td><td>XREFFILE</td></tr><tr><td>Source File Name</td><td>app/jcl/XREFFILE.jcl</td></tr><tr><td>Application Name</td><td>CARDDEMO</td></tr><tr><td>Business Domain</td><td>Dataset Provisioning</td></tr><tr><td>Business Process</td><td>Card xref load</td></tr><tr><td>Description</td><td>Delete/define CARDXREF KSDS + AIX/path and load</td></tr><tr><td>Total Steps</td><td>6</td></tr><tr><td>PROC Used</td><td>False</td></tr><tr><td>VSAM Used</td><td>True</td></tr><tr><td>GDG (+1) Used</td><td>False</td></tr><tr><td>Complexity</td><td>21 (LOW)</td></tr><tr><td>Classification Evidence</td><td>JOB card &#x27;Delete define cross ref file&#x27;; programs IDCAMS</td></tr></tbody></table></div></section><section id='program-logic' class='section'><h2>3. Job Steps</h2><div class='table-wrap'><table><thead><tr><th>Step</th><th>Program</th><th>PROC</th><th>PARM</th><th>COND / IF</th><th>Source</th></tr></thead><tbody><tr><td>STEP05</td><td>IDCAMS</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>app/jcl/XREFFILE.jcl:22</td></tr><tr><td>STEP10</td><td>IDCAMS</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>app/jcl/XREFFILE.jcl:36</td></tr><tr><td>STEP15</td><td>IDCAMS</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>app/jcl/XREFFILE.jcl:57</td></tr><tr><td>STEP20</td><td>IDCAMS</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>app/jcl/XREFFILE.jcl:69</td></tr><tr><td>STEP25</td><td>IDCAMS</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>app/jcl/XREFFILE.jcl:87</td></tr><tr><td>STEP30</td><td>IDCAMS</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>app/jcl/XREFFILE.jcl:97</td></tr></tbody></table></div></section><section id='data-flow' class='section'><h2>4. Datasets</h2><div class='table-wrap'><table><thead><tr><th>Step</th><th>DD</th><th>Dataset</th><th>Disposition</th><th>Role</th><th>Type</th></tr></thead><tbody><tr><td>STEP05</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP05</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>INSTREAM</td></tr><tr><td>STEP10</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP10</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>INSTREAM</td></tr><tr><td>STEP15</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP15</td><td>XREFDATA</td><td>AWS.M2.CARDDEMO.CARDXREF.PS</td><td>SHR</td><td>INPUT</td><td>SEQUENTIAL</td></tr><tr><td>STEP15</td><td>XREFVSAM</td><td>AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS</td><td>SHR</td><td>OUTPUT</td><td>VSAM</td></tr><tr><td>STEP15</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>INSTREAM</td></tr><tr><td>STEP20</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP20</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>INSTREAM</td></tr><tr><td>STEP25</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP25</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>INSTREAM</td></tr><tr><td>STEP30</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP30</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>INSTREAM</td></tr></tbody></table></div></section><section id='business-rules' class='section'><h2>5. Business Rules</h2><details><summary>XREFFILE-JR001 - Delete AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS <span class='badge orange'>DATA_REBUILD</span></summary><p><strong>Description:</strong> STEP05 deletes AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS before re-creation (rebuild pattern)</p><p><strong>Evidence:</strong> <code>DELETE AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS CLUSTER IF MAXCC LE 08 THEN SET MAXCC = 0 DELETE  AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX ALTERNATEINDEX IF MAXCC LE 08 THEN</code></p><p><strong>Location:</strong> app/jcl/XREFFILE.jcl:22 //STEP05 EXEC PGM=IDCAMS</p></details><details><summary>XREFFILE-JR002 - Delete AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX <span class='badge orange'>DATA_REBUILD</span></summary><p><strong>Description:</strong> STEP05 deletes AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX before re-creation (rebuild pattern)</p><p><strong>Evidence:</strong> <code>DELETE  AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX ALTERNATEINDEX IF MAXCC LE 08 THEN SET MAXCC = 0</code></p><p><strong>Location:</strong> app/jcl/XREFFILE.jcl:22 //STEP05 EXEC PGM=IDCAMS</p></details><details><summary>XREFFILE-JR003 - Define AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS <span class='badge orange'>DATA_STRUCTURE</span></summary><p><strong>Description:</strong> DEFINE_CLUSTER AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS KEYS(16 0) RECORDSIZE(50 50) INDEXED</p><p><strong>Evidence:</strong> <code>DEFINE CLUSTER (NAME(AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS) CYLINDERS(1 5) VOLUMES(AWSHJ1 ) KEYS(16 0) RECORDSIZE(50 50) SHAREOPTIONS(2 3) ERASE INDEXED ) DATA (NA</code></p><p><strong>Location:</strong> app/jcl/XREFFILE.jcl:36 //STEP10 EXEC PGM=IDCAMS</p></details><details><summary>XREFFILE-JR004 - Copy/load dataset <span class='badge orange'>DATA_LOAD</span></summary><p><strong>Description:</strong> STEP15 copies INFILE(XREFDATA) to OUTFILE(XREFVSAM)</p><p><strong>Evidence:</strong> <code>REPRO INFILE(XREFDATA) OUTFILE(XREFVSAM)</code></p><p><strong>Location:</strong> app/jcl/XREFFILE.jcl:57 //STEP15 EXEC PGM=IDCAMS</p></details><details><summary>XREFFILE-JR005 - Define AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX <span class='badge orange'>DATA_STRUCTURE</span></summary><p><strong>Description:</strong> DEFINE_ALTERNATEINDEX AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX KEYS(11,25) RECORDSIZE(50,50) </p><p><strong>Evidence:</strong> <code>DEFINE ALTERNATEINDEX (NAME(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX) RELATE(AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS) KEYS(11,25) NONUNIQUEKEY UPGRADE RECORDSIZE(50,50) FRE</code></p><p><strong>Location:</strong> app/jcl/XREFFILE.jcl:69 //STEP20  EXEC PGM=IDCAMS</p></details><details><summary>XREFFILE-JR006 - Define AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH <span class='badge orange'>DATA_STRUCTURE</span></summary><p><strong>Description:</strong> DEFINE_PATH AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH </p><p><strong>Evidence:</strong> <code>DEFINE PATH (NAME(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH) PATHENTRY(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX))</code></p><p><strong>Location:</strong> app/jcl/XREFFILE.jcl:87 //STEP25  EXEC PGM=IDCAMS</p></details></section><section id='process-flow' class='section'><h2>6. Process Flow</h2><div class='card'><h3>XREFFILE Process Flow</h3><pre id='mermaid-diagram' class='mermaid'>flowchart TD
+  S([Start])
+  S --&gt; N0[STEP05: IDCAMS]
+  N0 --&gt; N1[STEP10: IDCAMS]
+  N1 --&gt; N2[STEP15: IDCAMS]
+  N2 --&gt; N3[STEP20: IDCAMS]
+  N3 --&gt; N4[STEP25: IDCAMS]
+  N4 --&gt; N5[STEP30: IDCAMS]
+  N5 --&gt; E([End])</pre></div></section><section id='quality' class='section'><h2>7. Assumptions and Limitations</h2><div class='card'><ul><li>Steps include expanded PROC steps.</li><li>No scheduler definitions supplied; predecessors/successors not shown.</li><li>Facts come from JobR1, BusinessR1/R4 and DatafilesR1.</li></ul></div></section><script>
+window.addEventListener('load', async function() {
+  if (window.mermaid) {
+    try {
+      mermaid.initialize({ startOnLoad:false, theme:'default', securityLevel:'loose' });
+      await mermaid.run({ querySelector: '.mermaid' });
+    } catch (err) {
+      console.error('Mermaid render failed:', err);
+      const target = document.getElementById('mermaid-diagram');
+      if (target) {
+        target.classList.remove('mermaid');
+        target.insertAdjacentHTML('beforebegin', '<div class="info"><strong>Mermaid rendering failed. Showing diagram source below.</strong></div>');
+      }
+    }
+  } else {
+    console.error('Mermaid library could not be loaded.');
+    const target = document.getElementById('mermaid-diagram');
+    if (target) {
+      target.classList.remove('mermaid');
+      target.insertAdjacentHTML('beforebegin', '<div class="info"><strong>Mermaid library could not be loaded.</strong><br>Open this file through a local web server and ensure the browser can access cdn.jsdelivr.net.</div>');
+    }
+  }
+});
+</script>
+</body>
+</html>

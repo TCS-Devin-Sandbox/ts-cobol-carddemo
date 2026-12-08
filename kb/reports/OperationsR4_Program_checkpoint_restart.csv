@@ -1,0 +1,30 @@
+Customer_Name,Portfolio_Name,App_Name,Program_Name,Language,restartable,checkpoint_used,restart_logic_present,checkpoint_types,restart_evidence
+TCS,CardDemo,CARDDEMO,CBACT01C,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,CBACT02C,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,CBACT03C,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,CBACT04C,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,CBCUS01C,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,CBSTM03A,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,CBSTM03B,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,CBTRN01C,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,CBTRN02C,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,CBTRN03C,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,COACTUPC,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COACTVWC,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COADM01C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COBIL00C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COBSWAIT,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG
+TCS,CardDemo,CARDDEMO,COCRDLIC,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COCRDSLC,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COCRDUPC,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COMEN01C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,CORPT00C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COSGN00C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COTRN00C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COTRN01C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COTRN02C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COUSR00C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COUSR01C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COUSR02C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,COUSR03C,COBOL,false,false,false,,CICS pseudo-conversational; recovery via CICS SYNCPOINT/backout
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,false,false,false,,No CHKP/XRST/SYNCPOINT-based restart or commit-count logic; batch rerun relies on JCL file rebuild/GDG

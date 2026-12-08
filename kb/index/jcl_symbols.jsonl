@@ -1,0 +1,9 @@
+{"scope": "SET", "symbol": "CODER", "value": "AWS", "line": 28, "proc": null, "path": "app/app-transaction-type-db2/jcl/CREADB21.jcl", "member": "CREADB21"}
+{"scope": "SET", "symbol": "LBNM", "value": "&CODER..M2.CARDDEMO", "line": 29, "proc": null, "path": "app/app-transaction-type-db2/jcl/CREADB21.jcl", "member": "CREADB21"}
+{"scope": "SET", "symbol": "DB2S", "value": "DAZ1", "line": 30, "proc": null, "path": "app/app-transaction-type-db2/jcl/CREADB21.jcl", "member": "CREADB21"}
+{"scope": "SET", "symbol": "HLQ", "value": "AWS.M2.CARDDEMO", "line": 25, "proc": null, "path": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl", "member": "TRANEXTR"}
+{"scope": "SET", "symbol": "HLQ", "value": "AWS.M2.CARDDEMO", "line": 25, "proc": null, "path": "app/jcl/CBADMCDJ.jcl", "member": "CBADMCDJ"}
+{"scope": "EXEC_OVERRIDE", "symbol": "CNTLLIB", "value": "AWS.M2.CARDDEMO.CNTL", "line": 29, "proc": "REPROC", "path": "app/jcl/PRTCATBL.jcl", "member": "PRTCATBL"}
+{"scope": "EXEC_OVERRIDE", "symbol": "CNTLLIB", "value": "AWS.M2.CARDDEMO.CNTL", "line": 23, "proc": "REPROC", "path": "app/jcl/TRANBKP.jcl", "member": "TRANBKP"}
+{"scope": "EXEC_OVERRIDE", "symbol": "CNTLLIB", "value": "AWS.M2.CARDDEMO.CNTL", "line": 23, "proc": "REPROC", "path": "app/jcl/TRANREPT.jcl", "member": "TRANREPT"}
+{"scope": "EXEC_OVERRIDE", "symbol": "CNTLLIB", "value": "AWS.M2.CARDDEMO.CNTL", "line": 21, "proc": "REPROC", "path": "app/proc/TRANREPT.prc", "member": "TRANREPT"}

@@ -1,0 +1,77 @@
+{
+  "indexed_utc": "2026-12-03T16:04:03Z",
+  "input_hash": "0cb7fe10ef523456a19f6f5573e152130514d5e28ae0d4dcf5df68915b663ad7",
+  "roots": [
+    "app"
+  ],
+  "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
+  "commit": "15bc5ef2045e0fee24ee2f7778e20e26c60e9005",
+  "dirty": false,
+  "sources": [
+    {
+      "name": "main",
+      "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
+      "commit": "15bc5ef2045e0fee24ee2f7778e20e26c60e9005",
+      "dirty": false,
+      "roots": [
+        "app"
+      ],
+      "ref": null,
+      "file_count": 245
+    }
+  ],
+  "file_count": 245,
+  "ref_count": 1062,
+  "files_by_type": {
+    "ASM": 2,
+    "BMS": 21,
+    "BMS_COPYBOOK": 22,
+    "COBOL": 46,
+    "CONTROL": 8,
+    "COPYBOOK": 41,
+    "CSD": 5,
+    "DATA": 24,
+    "DBD": 4,
+    "DCLGEN": 3,
+    "DDL": 6,
+    "DOC": 3,
+    "JCL": 48,
+    "MACRO": 2,
+    "OTHER": 1,
+    "PLI": 1,
+    "PROC": 2,
+    "PSB": 4,
+    "SCHEDULER": 2
+  },
+  "refs_by_kind": {
+    "CALL": 64,
+    "CALL_DYNAMIC": 2,
+    "CICS_FILE": 58,
+    "CICS_LINK_DYNAMIC": 1,
+    "CICS_MAPSET": 47,
+    "CICS_TRANSID": 24,
+    "CICS_XCTL": 2,
+    "CICS_XCTL_DYNAMIC": 30,
+    "COPY": 347,
+    "DSN": 235,
+    "EXEC_PGM": 121,
+    "EXEC_PROC": 4,
+    "FILE_ASSIGN": 57,
+    "PROC_DSN": 12,
+    "SQL_INCLUDE": 12,
+    "SQL_TABLE": 15,
+    "TRAN_PROGRAM": 25,
+    "USES_DBD": 6
+  },
+  "dynamic_sites": 33,
+  "dynamic_resolution": {
+    "single_candidate": 13,
+    "multiple_candidates": 19,
+    "unresolved": 1
+  },
+  "scheduler": {
+    "jobs": 32,
+    "edges": 40
+  },
+  "jcl_symbols": 9
+}

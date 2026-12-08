@@ -1,0 +1,38 @@
+Customer_Name,Portfolio_Name,App_Name,Program_Name,Language,embedded_hex_used,embedded_hex_count,low_values_used,high_values_used,hex_value,usage_type,ascii_range_category,reference_location
+TCS,CardDemo,CARDDEMO,CBACT01C,COBOL,false,0,false,false,,,,
+TCS,CardDemo,CARDDEMO,CBACT02C,COBOL,false,0,false,false,,,,
+TCS,CardDemo,CARDDEMO,CBACT03C,COBOL,false,0,false,false,,,,
+TCS,CardDemo,CARDDEMO,CBACT04C,COBOL,false,0,false,false,,,,
+TCS,CardDemo,CARDDEMO,CBCUS01C,COBOL,false,0,false,false,,,,
+TCS,CardDemo,CARDDEMO,CBSTM03A,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,CBSTM03B,COBOL,false,0,false,false,,,,
+TCS,CardDemo,CARDDEMO,CBTRN01C,COBOL,false,0,false,false,,,,
+TCS,CardDemo,CARDDEMO,CBTRN02C,COBOL,false,0,false,false,,,,
+TCS,CardDemo,CARDDEMO,CBTRN03C,COBOL,false,0,false,false,,,,
+TCS,CardDemo,CARDDEMO,COACTUPC,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COACTVWC,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COADM01C,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COBIL00C,COBOL,false,0,true,true,,,,
+TCS,CardDemo,CARDDEMO,COBSWAIT,COBOL,false,0,false,false,,,,
+TCS,CardDemo,CARDDEMO,COCRDLIC,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COCRDSLC,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COCRDUPC,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COMEN01C,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,CORPT00C,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COSGN00C,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COTRN00C,COBOL,false,0,true,true,,,,
+TCS,CardDemo,CARDDEMO,COTRN01C,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COTRN02C,COBOL,false,0,true,true,,,,
+TCS,CardDemo,CARDDEMO,COUSR00C,COBOL,false,0,true,true,,,,
+TCS,CardDemo,CARDDEMO,COUSR01C,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COUSR02C,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,COUSR03C,COBOL,false,0,true,false,,,,
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,true,9,false,false,X'0000000000000000',LITERAL,CONTROL_CHAR,"DATA DIVISION, line 62"
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,true,9,false,false,X'000309CB59C3C5C5',LITERAL,CONTROL_CHAR,"DATA DIVISION, line 63"
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,true,9,false,false,X'000309CC59C3C5C5',LITERAL,CONTROL_CHAR,"DATA DIVISION, line 64"
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,true,9,false,false,X'000309CD59C3C5C5',LITERAL,CONTROL_CHAR,"DATA DIVISION, line 65"
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,true,9,false,false,X'000309D159C3C5C5',LITERAL,CONTROL_CHAR,"DATA DIVISION, line 66"
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,true,9,false,false,X'000309D559C3C5C5',LITERAL,CONTROL_CHAR,"DATA DIVISION, line 67"
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,true,9,false,false,X'000309D659C3C5C5',LITERAL,CONTROL_CHAR,"DATA DIVISION, line 68"
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,true,9,false,false,X'000309D859C3C5C5',LITERAL,CONTROL_CHAR,"DATA DIVISION, line 69"
+TCS,CardDemo,CARDDEMO,CSUTLDTC,COBOL,true,9,false,false,X'000309D959C3C5C5',LITERAL,CONTROL_CHAR,"DATA DIVISION, line 70"

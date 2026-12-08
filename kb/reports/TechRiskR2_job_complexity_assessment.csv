@@ -1,0 +1,37 @@
+Customer_Name,Portfolio_Name,App_Name,Job_Name,jcl_complexity_score,complexity_rating,complexity_drivers,complexity_breakdown.structural_complexity,complexity_breakdown.dataset_complexity,complexity_breakdown.processing_complexity,complexity_breakdown.integration_complexity,complexity_breakdown.operational_complexity
+TCS,CardDemo,CARDDEMO,ACCTFILE,12,LOW,3 steps | 2 datasets | 1 VSAM,6,3,3,0,0
+TCS,CardDemo,CARDDEMO,CARDFILE,37,MEDIUM,8 steps | 2 datasets | 1 VSAM | niche: CONSOLE_AUTOMATION,16,3,8,10,0
+TCS,CardDemo,CARDDEMO,CBADMCDJ,7,LOW,1 steps | 2 datasets | niche: CICS_CSD_BATCH,2,2,1,2,0
+TCS,CardDemo,CARDDEMO,CLOSEFIL,8,LOW,1 steps | 0 datasets | niche: CONSOLE_AUTOMATION,2,0,1,5,0
+TCS,CardDemo,CARDDEMO,COMBTRAN,13,LOW,2 steps | 4 datasets | 1 VSAM | 1 GDG(+1),4,7,2,0,0
+TCS,CardDemo,CARDDEMO,CREASTMT,37,MEDIUM,5 steps | 9 datasets | 5 VSAM,10,14,7,0,6
+TCS,CardDemo,CARDDEMO,CUSTFILE,28,MEDIUM,5 steps | 2 datasets | 1 VSAM | niche: CONSOLE_AUTOMATION,10,3,5,10,0
+TCS,CardDemo,CARDDEMO,DALYREJS,3,LOW,1 steps | 0 datasets,2,0,1,0,0
+TCS,CardDemo,CARDDEMO,DEFCUST,6,LOW,2 steps | 0 datasets,4,0,2,0,0
+TCS,CardDemo,CARDDEMO,DEFGDGB,3,LOW,1 steps | 0 datasets,2,0,1,0,0
+TCS,CardDemo,CARDDEMO,DEFGDGD,38,MEDIUM,6 steps | 6 datasets | 3 GDG(+1),12,12,6,0,8
+TCS,CardDemo,CARDDEMO,DISCGRP,12,LOW,3 steps | 2 datasets | 1 VSAM,6,3,3,0,0
+TCS,CardDemo,CARDDEMO,DUSRSECJ,15,LOW,4 steps | 2 datasets | 1 VSAM,8,3,4,0,0
+TCS,CardDemo,CARDDEMO,ESDSRRDS,23,LOW,6 steps | 3 datasets | 2 VSAM,12,5,6,0,0
+TCS,CardDemo,CARDDEMO,FTPJCLS,8,LOW,1 steps | 0 datasets | niche: FILE_TRANSFER,2,0,1,5,0
+TCS,CardDemo,CARDDEMO,INTCALC,19,LOW,1 steps | 7 datasets | 5 VSAM | 1 GDG(+1),2,14,3,0,0
+TCS,CardDemo,CARDDEMO,INTRDRJ1,16,LOW,2 steps | 3 datasets | niche: INTERNAL_READER,4,3,2,7,0
+TCS,CardDemo,CARDDEMO,INTRDRJ2,7,LOW,1 steps | 2 datasets | niche: INTERNAL_READER,2,2,1,2,0
+TCS,CardDemo,CARDDEMO,OPENFIL,8,LOW,1 steps | 0 datasets | niche: CONSOLE_AUTOMATION,2,0,1,5,0
+TCS,CardDemo,CARDDEMO,POSTTRAN,18,LOW,1 steps | 7 datasets | 4 VSAM | 1 GDG(+1),2,13,3,0,0
+TCS,CardDemo,CARDDEMO,PRTCATBL,19,LOW,3 steps | 4 datasets | 1 VSAM | 1 GDG(+1),9,7,3,0,0
+TCS,CardDemo,CARDDEMO,READACCT,14,LOW,2 steps | 5 datasets | 1 VSAM,4,6,4,0,0
+TCS,CardDemo,CARDDEMO,READCARD,8,LOW,1 steps | 2 datasets | 1 VSAM,2,3,3,0,0
+TCS,CardDemo,CARDDEMO,READCUST,8,LOW,1 steps | 2 datasets | 1 VSAM,2,3,3,0,0
+TCS,CardDemo,CARDDEMO,READXREF,8,LOW,1 steps | 2 datasets | 1 VSAM,2,3,3,0,0
+TCS,CardDemo,CARDDEMO,REPTFILE,3,LOW,1 steps | 0 datasets,2,0,1,0,0
+TCS,CardDemo,CARDDEMO,TCATBALF,12,LOW,3 steps | 2 datasets | 1 VSAM,6,3,3,0,0
+TCS,CardDemo,CARDDEMO,TRANBKP,20,LOW,3 steps | 3 datasets | 1 VSAM | 1 GDG(+1),9,6,3,0,2
+TCS,CardDemo,CARDDEMO,TRANCATG,12,LOW,3 steps | 2 datasets | 1 VSAM,6,3,3,0,0
+TCS,CardDemo,CARDDEMO,TRANFILE,37,MEDIUM,8 steps | 2 datasets | 1 VSAM | niche: CONSOLE_AUTOMATION,16,3,8,10,0
+TCS,CardDemo,CARDDEMO,TRANIDX,9,LOW,3 steps | 0 datasets,6,0,3,0,0
+TCS,CardDemo,CARDDEMO,TRANREPT,34,MEDIUM,3 steps | 10 datasets | 4 VSAM | 3 GDG(+1),9,20,5,0,0
+TCS,CardDemo,CARDDEMO,TRANTYPE,12,LOW,3 steps | 2 datasets | 1 VSAM,6,3,3,0,0
+TCS,CardDemo,CARDDEMO,TXT2PDF1,13,LOW,1 steps | 3 datasets | niche: TSO_REXX,2,3,1,5,2
+TCS,CardDemo,CARDDEMO,WAITSTEP,8,LOW,1 steps | 1 datasets | niche: HLASM_WAIT(MVSWAIT),2,1,3,2,0
+TCS,CardDemo,CARDDEMO,XREFFILE,21,LOW,6 steps | 2 datasets | 1 VSAM,12,3,6,0,0

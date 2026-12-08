@@ -1,0 +1,2 @@
+Customer_Name,Portfolio_Name,App_Name,Program_Name,Language,interface_type,interface_relationship,reference,source_artifact,source_location
+TCS,CardDemo,CARDDEMO,CORPT00C,COBOL,CICS_TDQ_INTERNAL_READER,DOWNSTREAM,WRITEQ TD QUEUE(JOBS) - JCL records submitted to batch,PROGRAM,"WIRTE-JOBSUB-TDQ, line 517"

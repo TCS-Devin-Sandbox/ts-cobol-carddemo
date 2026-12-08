@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Requirements Document - DEFGDGD</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+@page { size:A4; margin:1cm; }
+:root { --blue:#0078d4; --dark:#172033; --soft:#f4f8ff; --line:#d7dee8; --text:#1f2937; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Segoe UI', Arial, sans-serif; background:#eef2f7; color:var(--text); line-height:1.45; }
+.layout { display:flex; min-height:100vh; }
+.sidebar { width:285px; background:#172033; color:#fff; position:fixed; top:0; left:0; bottom:0; overflow:auto; box-shadow:3px 0 12px rgba(0,0,0,.18); }
+.sidebar h2 { margin:0; padding:18px 20px; background:#0f172a; font-size:18px; }
+.sidebar .meta { padding:12px 20px; color:#cbd5e1; font-size:12px; border-bottom:1px solid rgba(255,255,255,.12); }
+.sidebar a { display:block; padding:11px 20px; color:#e5e7eb; text-decoration:none; border-left:4px solid transparent; font-size:14px; }
+.sidebar a:hover { background:#243044; border-left-color:#60a5fa; }
+.main { margin-left:285px; width:calc(100% - 285px); padding:28px; }
+.hero { background:linear-gradient(135deg,#ffffff,#eef6ff); border-radius:14px; padding:26px; box-shadow:0 3px 14px rgba(0,0,0,.08); margin-bottom:22px; }
+h1 { margin:0 0 8px; color:#111827; }
+h2 { color:var(--blue); margin-top:30px; border-bottom:2px solid var(--blue); padding-bottom:6px; }
+h3 { color:#111827; margin-bottom:8px; }
+.section { margin-bottom:24px; }
+.card { background:#fff; border-radius:10px; padding:18px; margin:14px 0; box-shadow:0 2px 8px rgba(0,0,0,.07); border:1px solid #edf0f5; }
+.summary-card { background:var(--soft); border-left:6px solid var(--blue); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+.feature { background:#fff; padding:12px; border-radius:8px; border-left:4px solid var(--blue); box-shadow:0 1px 5px rgba(0,0,0,.06); }
+.badge { display:inline-block; padding:4px 10px; background:var(--blue); color:white; border-radius:20px; font-size:12px; margin:2px; }
+.badge.green { background:#16a34a; } .badge.orange { background:#f59e0b; } .badge.red { background:#dc2626; }
+.table-wrap { overflow:auto; margin:12px 0; border-radius:8px; border:1px solid var(--line); background:white; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th { background:var(--blue); color:white; text-align:left; padding:10px; }
+td { border-bottom:1px solid var(--line); padding:9px; vertical-align:top; }
+tr:nth-child(even) td { background:#f8fafc; }
+details { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:10px 0; box-shadow:0 1px 5px rgba(0,0,0,.05); }
+summary { cursor:pointer; font-weight:700; color:#111827; }
+.info { background:#fff8e6; border-left:5px solid #f59e0b; padding:14px; border-radius:8px; }
+.muted { color:#64748b; }
+.codeblock { background:#0f172a; color:#e5e7eb; padding:12px; border-radius:8px; overflow:auto; font-family:Consolas,monospace; white-space:pre-wrap; }
+.mermaid { background:#fff; border-radius:10px; padding:16px; border:1px solid var(--line); overflow:auto; }
+@media print { .sidebar { display:none; } .main { margin-left:0; width:100%; padding:0; } .card, details { break-inside:avoid; box-shadow:none; } body { background:white; } a { color:black; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar"><h2>DEFGDGD</h2><div class="meta">CardDemo (TCS)<br>Generated from source</div><a href='#executive-summary'>Executive Summary</a><a href='#program-metadata'>Job Metadata</a><a href='#program-logic'>Job Steps</a><a href='#data-flow'>Datasets</a><a href='#business-rules'>Business Rules</a><a href='#process-flow'>Process Flow</a><a href='#quality'>Assumptions and Limitations</a></aside>
+<main class="main">
+<div class='hero'><h1>Business Requirements Document</h1><p><strong>DEFGDGD - Define GDG bases and load reference data generations</strong></p><span class='badge'>DEFGDGD</span><span class='badge green'>Batch JCL</span><span class='badge'>Dataset Provisioning</span><p class='muted'>Generated from CardDemo source and KB CSV reports | Source: JCL</p></div><section id='executive-summary' class='section'><h2>1. Executive Summary</h2><div class='card'><p>Job DEFGDGD (Dataset Provisioning / Reference GDG definition): Define GDG bases and load reference data generations. 6 step(s), 6 dataset(s); complexity MEDIUM.</p></div></section><section id='program-metadata' class='section'><h2>2. Job Metadata</h2><div class='table-wrap'><table><thead><tr><th>Attribute</th><th>Value</th></tr></thead><tbody><tr><td>Job Name</td><td>DEFGDGD</td></tr><tr><td>Source File Name</td><td>app/jcl/DEFGDGD.jcl</td></tr><tr><td>Application Name</td><td>CARDDEMO</td></tr><tr><td>Business Domain</td><td>Dataset Provisioning</td></tr><tr><td>Business Process</td><td>Reference GDG definition</td></tr><tr><td>Description</td><td>Define GDG bases and load reference data generations</td></tr><tr><td>Total Steps</td><td>6</td></tr><tr><td>PROC Used</td><td>False</td></tr><tr><td>VSAM Used</td><td>False</td></tr><tr><td>GDG (+1) Used</td><td>True</td></tr><tr><td>Complexity</td><td>38 (MEDIUM)</td></tr><tr><td>Classification Evidence</td><td>JOB card &#x27;DEF DB2 GDG&#x27;; programs IDCAMS, IEBGENER</td></tr></tbody></table></div></section><section id='program-logic' class='section'><h2>3. Job Steps</h2><div class='table-wrap'><table><thead><tr><th>Step</th><th>Program</th><th>PROC</th><th>PARM</th><th>COND / IF</th><th>Source</th></tr></thead><tbody><tr><td>STEP10</td><td>IDCAMS</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>app/jcl/DEFGDGD.jcl:24</td></tr><tr><td>STEP20</td><td>IEBGENER</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>(0,NE)</td><td>app/jcl/DEFGDGD.jcl:36</td></tr><tr><td>STEP30</td><td>IDCAMS</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>(0,NE)</td><td>app/jcl/DEFGDGD.jcl:47</td></tr><tr><td>STEP40</td><td>IEBGENER</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>(0,NE)</td><td>app/jcl/DEFGDGD.jcl:59</td></tr><tr><td>STEP50</td><td>IDCAMS</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>app/jcl/DEFGDGD.jcl:70</td></tr><tr><td>STEP60</td><td>IEBGENER</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>(0,NE)</td><td>app/jcl/DEFGDGD.jcl:82</td></tr></tbody></table></div></section><section id='data-flow' class='section'><h2>4. Datasets</h2><div class='table-wrap'><table><thead><tr><th>Step</th><th>DD</th><th>Dataset</th><th>Disposition</th><th>Role</th><th>Type</th></tr></thead><tbody><tr><td>STEP10</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP10</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>INSTREAM</td></tr><tr><td>STEP20</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP20</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>DUMMY</td></tr><tr><td>STEP20</td><td>SYSUT1</td><td>AWS.M2.CARDDEMO.TRANTYPE.PS</td><td>SHR</td><td>INPUT</td><td>SEQUENTIAL</td></tr><tr><td>STEP20</td><td>SYSUT2</td><td>AWS.M2.CARDDEMO.TRANTYPE.BKUP(+1)</td><td>(NEW,CATLG)</td><td>OUTPUT</td><td>GDG</td></tr><tr><td>STEP30</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP30</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>INSTREAM</td></tr><tr><td>STEP40</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP40</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>DUMMY</td></tr><tr><td>STEP40</td><td>SYSUT1</td><td>AWS.M2.CARDDEMO.TRANCATG.PS</td><td>SHR</td><td>INPUT</td><td>SEQUENTIAL</td></tr><tr><td>STEP40</td><td>SYSUT2</td><td>AWS.M2.CARDDEMO.TRANCATG.PS.BKUP(+1)</td><td>(NEW,CATLG)</td><td>OUTPUT</td><td>GDG</td></tr><tr><td>STEP50</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP50</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>INSTREAM</td></tr><tr><td>STEP60</td><td>SYSPRINT</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>OUTPUT</td><td>SYSOUT</td></tr><tr><td>STEP60</td><td>SYSIN</td><td><span class='muted'>Not available in source</span></td><td><span class='muted'>Not available in source</span></td><td>CONTROL</td><td>DUMMY</td></tr><tr><td>STEP60</td><td>SYSUT1</td><td>AWS.M2.CARDDEMO.DISCGRP.PS</td><td>SHR</td><td>INPUT</td><td>SEQUENTIAL</td></tr><tr><td>STEP60</td><td>SYSUT2</td><td>AWS.M2.CARDDEMO.DISCGRP.BKUP(+1)</td><td>(NEW,CATLG)</td><td>OUTPUT</td><td>GDG</td></tr></tbody></table></div></section><section id='business-rules' class='section'><h2>5. Business Rules</h2><details><summary>DEFGDGD-JR001 - GDG AWS.M2.CARDDEMO.TRANTYPE.BKUP retention <span class='badge orange'>RETENTION</span></summary><p><strong>Description:</strong> GDG base AWS.M2.CARDDEMO.TRANTYPE.BKUP keeps LIMIT(5) generations</p><p><strong>Evidence:</strong> <code>DEFINE GENERATIONDATAGROUP (NAME(AWS.M2.CARDDEMO.TRANTYPE.BKUP) LIMIT(5) SCRATCH )</code></p><p><strong>Location:</strong> app/jcl/DEFGDGD.jcl:24 //STEP10 EXEC PGM=IDCAMS</p></details><details><summary>DEFGDGD-JR002 - STEP20 conditional execution <span class='badge orange'>EXECUTION_CONDITION</span></summary><p><strong>Description:</strong> Step STEP20 is bypassed when COND=((0,NE)) is true against prior return codes</p><p><strong>Evidence:</strong> <code>COND=(0,NE)</code></p><p><strong>Location:</strong> app/jcl/DEFGDGD.jcl:36 //STEP20   EXEC PGM=IEBGENER,COND=(0,NE)</p></details><details><summary>DEFGDGD-JR003 - STEP30 conditional execution <span class='badge orange'>EXECUTION_CONDITION</span></summary><p><strong>Description:</strong> Step STEP30 is bypassed when COND=((0,NE)) is true against prior return codes</p><p><strong>Evidence:</strong> <code>COND=(0,NE)</code></p><p><strong>Location:</strong> app/jcl/DEFGDGD.jcl:47 //STEP30 EXEC PGM=IDCAMS,COND=(0,NE)</p></details><details><summary>DEFGDGD-JR004 - GDG AWS.M2.CARDDEMO.TRANCATG.PS.BKUP retention <span class='badge orange'>RETENTION</span></summary><p><strong>Description:</strong> GDG base AWS.M2.CARDDEMO.TRANCATG.PS.BKUP keeps LIMIT(5) generations</p><p><strong>Evidence:</strong> <code>DEFINE GENERATIONDATAGROUP (NAME(AWS.M2.CARDDEMO.TRANCATG.PS.BKUP) LIMIT(5) SCRATCH )</code></p><p><strong>Location:</strong> app/jcl/DEFGDGD.jcl:47 //STEP30 EXEC PGM=IDCAMS,COND=(0,NE)</p></details><details><summary>DEFGDGD-JR005 - STEP40 conditional execution <span class='badge orange'>EXECUTION_CONDITION</span></summary><p><strong>Description:</strong> Step STEP40 is bypassed when COND=((0,NE)) is true against prior return codes</p><p><strong>Evidence:</strong> <code>COND=(0,NE)</code></p><p><strong>Location:</strong> app/jcl/DEFGDGD.jcl:59 //STEP40   EXEC PGM=IEBGENER,COND=(0,NE)</p></details><details><summary>DEFGDGD-JR006 - GDG AWS.M2.CARDDEMO.DISCGRP.BKUP retention <span class='badge orange'>RETENTION</span></summary><p><strong>Description:</strong> GDG base AWS.M2.CARDDEMO.DISCGRP.BKUP keeps LIMIT(5) generations</p><p><strong>Evidence:</strong> <code>DEFINE GENERATIONDATAGROUP (NAME(AWS.M2.CARDDEMO.DISCGRP.BKUP) LIMIT(5) SCRATCH )</code></p><p><strong>Location:</strong> app/jcl/DEFGDGD.jcl:70 //STEP50 EXEC PGM=IDCAMS</p></details><details><summary>DEFGDGD-JR007 - STEP60 conditional execution <span class='badge orange'>EXECUTION_CONDITION</span></summary><p><strong>Description:</strong> Step STEP60 is bypassed when COND=((0,NE)) is true against prior return codes</p><p><strong>Evidence:</strong> <code>COND=(0,NE)</code></p><p><strong>Location:</strong> app/jcl/DEFGDGD.jcl:82 //STEP60   EXEC PGM=IEBGENER,COND=(0,NE)</p></details></section><section id='process-flow' class='section'><h2>6. Process Flow</h2><div class='card'><h3>DEFGDGD Process Flow</h3><pre id='mermaid-diagram' class='mermaid'>flowchart TD
+  S([Start])
+  S --&gt; N0[STEP10: IDCAMS]
+  N0 --&gt; N1[STEP20: IEBGENER]
+  N1 --&gt; N2[STEP30: IDCAMS]
+  N2 --&gt; N3[STEP40: IEBGENER]
+  N3 --&gt; N4[STEP50: IDCAMS]
+  N4 --&gt; N5[STEP60: IEBGENER]
+  N5 --&gt; E([End])</pre></div></section><section id='quality' class='section'><h2>7. Assumptions and Limitations</h2><div class='card'><ul><li>Steps include expanded PROC steps.</li><li>No scheduler definitions supplied; predecessors/successors not shown.</li><li>Facts come from JobR1, BusinessR1/R4 and DatafilesR1.</li></ul></div></section><script>
+window.addEventListener('load', async function() {
+  if (window.mermaid) {
+    try {
+      mermaid.initialize({ startOnLoad:false, theme:'default', securityLevel:'loose' });
+      await mermaid.run({ querySelector: '.mermaid' });
+    } catch (err) {
+      console.error('Mermaid render failed:', err);
+      const target = document.getElementById('mermaid-diagram');
+      if (target) {
+        target.classList.remove('mermaid');
+        target.insertAdjacentHTML('beforebegin', '<div class="info"><strong>Mermaid rendering failed. Showing diagram source below.</strong></div>');
+      }
+    }
+  } else {
+    console.error('Mermaid library could not be loaded.');
+    const target = document.getElementById('mermaid-diagram');
+    if (target) {
+      target.classList.remove('mermaid');
+      target.insertAdjacentHTML('beforebegin', '<div class="info"><strong>Mermaid library could not be loaded.</strong><br>Open this file through a local web server and ensure the browser can access cdn.jsdelivr.net.</div>');
+    }
+  }
+});
+</script>
+</body>
+</html>

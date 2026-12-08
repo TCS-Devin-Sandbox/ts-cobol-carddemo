@@ -1,0 +1,165 @@
+{
+  "kb_version": "1.2.0",
+  "built_utc": "2026-12-03T16:04:04Z",
+  "app": {
+    "customer": "TCS",
+    "portfolio": "CardDemo",
+    "app": "CARDDEMO"
+  },
+  "reports": {
+    "csv_count": 80,
+    "tables_loaded": 80,
+    "warnings": [
+      "BusinessR1_Job_business_context.csv: 1 column(s) not in catalog",
+      "BusinessR2_Program_business_context.csv: 1 column(s) not in catalog",
+      "SeedFilesR16_All_Dataset_Inventory.csv: 1 column(s) not in catalog",
+      "SeedFilesR1_Potential_SeedFiles.csv: 3 catalog column(s) missing",
+      "UtilitiesrR1_Job_program_utility.csv: 1 catalog column(s) missing"
+    ],
+    "loaded_utc": "2026-12-03T16:04:02Z"
+  },
+  "brds": {
+    "count": 65,
+    "by_type": {
+      "JOB": 36,
+      "PROGRAM": 29
+    },
+    "sections": 687,
+    "loaded_utc": "2026-12-03T11:33:29Z"
+  },
+  "source": {
+    "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
+    "commit": "15bc5ef2045e0fee24ee2f7778e20e26c60e9005",
+    "dirty": false,
+    "roots": [
+      "app"
+    ],
+    "file_count": 245,
+    "ref_count": 1062,
+    "files_by_type": {
+      "ASM": 2,
+      "BMS": 21,
+      "BMS_COPYBOOK": 22,
+      "COBOL": 46,
+      "CONTROL": 8,
+      "COPYBOOK": 41,
+      "CSD": 5,
+      "DATA": 24,
+      "DBD": 4,
+      "DCLGEN": 3,
+      "DDL": 6,
+      "DOC": 3,
+      "JCL": 48,
+      "MACRO": 2,
+      "OTHER": 1,
+      "PLI": 1,
+      "PROC": 2,
+      "PSB": 4,
+      "SCHEDULER": 2
+    },
+    "indexed_utc": "2026-12-03T16:04:03Z",
+    "sources": [
+      {
+        "name": "main",
+        "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
+        "commit": "15bc5ef2045e0fee24ee2f7778e20e26c60e9005",
+        "dirty": false,
+        "roots": [
+          "app"
+        ],
+        "ref": null,
+        "file_count": 245
+      }
+    ],
+    "refs_by_kind": {
+      "CALL": 64,
+      "CALL_DYNAMIC": 2,
+      "CICS_FILE": 58,
+      "CICS_LINK_DYNAMIC": 1,
+      "CICS_MAPSET": 47,
+      "CICS_TRANSID": 24,
+      "CICS_XCTL": 2,
+      "CICS_XCTL_DYNAMIC": 30,
+      "COPY": 347,
+      "DSN": 235,
+      "EXEC_PGM": 121,
+      "EXEC_PROC": 4,
+      "FILE_ASSIGN": 57,
+      "PROC_DSN": 12,
+      "SQL_INCLUDE": 12,
+      "SQL_TABLE": 15,
+      "TRAN_PROGRAM": 25,
+      "USES_DBD": 6
+    },
+    "dynamic_sites": 33,
+    "dynamic_resolution": {
+      "single_candidate": 13,
+      "multiple_candidates": 19,
+      "unresolved": 1
+    },
+    "scheduler": {
+      "jobs": 32,
+      "edges": 40
+    },
+    "jcl_symbols": 9
+  },
+  "crosscheck": {
+    "program_table": "ProgramR1_program_summary",
+    "job_table": "JobR1_job_summary",
+    "programs": {
+      "in_reports": 29,
+      "in_source": 49,
+      "with_brd": 29,
+      "reports_without_source": [],
+      "reports_without_brd": [],
+      "source_not_in_reports": [
+        "CBEXPORT",
+        "CBFEECAL",
+        "CBFEEDRV",
+        "CBIMPORT",
+        "CBPAUP0C",
+        "CBTRNDYN",
+        "COACCT01",
+        "COBDATFT",
+        "COBTUPDT",
+        "CODATE01",
+        "COPAUA0C",
+        "COPAUS0C",
+        "COPAUS1C",
+        "COPAUS2C",
+        "COTRTLIC",
+        "COTRTUPC",
+        "DBUNLDGS",
+        "MVSWAIT",
+        "PAUDBLOD",
+        "PAUDBUNL"
+      ],
+      "brd_not_in_reports": []
+    },
+    "jobs": {
+      "in_reports": 36,
+      "in_source": 50,
+      "with_brd": 36,
+      "reports_without_source": [],
+      "reports_without_brd": [],
+      "source_not_in_reports": [
+        "CBEXPORT",
+        "CBIMPORT",
+        "CBPAUP0J",
+        "CREADB2",
+        "CREADB21",
+        "DBPAUTP0",
+        "FEECALC",
+        "FTPJCL",
+        "LOADPADB",
+        "MNTTRDB2",
+        "MNTTRDYN",
+        "TRANEXTR",
+        "UNLDGSAM",
+        "UNLDPADB"
+      ],
+      "brd_not_in_reports": []
+    }
+  },
+  "fingerprint": "28ea29d689503130e3c24384049424a67a09a707fbf22b3cc531014520a20edb"
+}

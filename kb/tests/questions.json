@@ -1,0 +1,155 @@
+{
+  "questions": [
+    {
+      "id": "jobs-count",
+      "question": "How many batch jobs are in the job summary?",
+      "sql": "SELECT count(*) AS n FROM JobR1_job_summary",
+      "expect": {
+        "equals": 36
+      }
+    },
+    {
+      "id": "programs-count",
+      "question": "How many programs are in the program summary?",
+      "sql": "SELECT count(*) AS n FROM ProgramR1_program_summary",
+      "expect": {
+        "equals": 29
+      }
+    },
+    {
+      "id": "brd-count",
+      "question": "How many programs and jobs have a BRD?",
+      "sql": "SELECT count(DISTINCT brd_name) AS n FROM kb_brd_sections",
+      "expect": {
+        "equals": 65
+      }
+    },
+    {
+      "id": "controlm-jobs",
+      "question": "How many jobs are defined in Control-M?",
+      "sql": "SELECT count(*) AS n FROM kb_sched_jobs WHERE scheduler = 'CONTROLM'",
+      "expect": {
+        "equals": 15
+      }
+    },
+    {
+      "id": "closefil-successors",
+      "question": "Which jobs does CLOSEFIL trigger in CA-7?",
+      "sql": "SELECT DISTINCT to_job FROM kb_sched_edges WHERE scheduler = 'CA7' AND from_job = 'CLOSEFIL' ORDER BY 1",
+      "expect": {
+        "contains": [
+          "CBPAUP0J",
+          "TRANTYPE",
+          "READACCT"
+        ]
+      }
+    },
+    {
+      "id": "copaus1c-link",
+      "question": "Which program does COPAUS1C LINK to dynamically?",
+      "sql": "SELECT callee FROM kb_v_call_graph WHERE caller = 'COPAUS1C' AND kind = 'CICS_LINK_DYNAMIC'",
+      "expect": {
+        "rows": 1,
+        "contains": [
+          "COPAUS2C"
+        ]
+      }
+    },
+    {
+      "id": "no-literal-false-calls",
+      "question": "Dynamic CALLs must not come from text inside string literals",
+      "sql": "SELECT target FROM kb_source_refs WHERE kind = 'CALL_DYNAMIC' AND target IN ('FAILED','TO','THRU','FAIL')",
+      "expect": {
+        "rows": 0
+      }
+    },
+    {
+      "id": "menu-targets",
+      "question": "Which programs can the main menu COMEN01C transfer to?",
+      "sql": "SELECT DISTINCT callee FROM kb_v_call_graph WHERE caller = 'COMEN01C' AND callee IS NOT NULL",
+      "expect": {
+        "min_rows": 8,
+        "contains": [
+          "COACTVWC",
+          "COTRN00C"
+        ]
+      }
+    },
+    {
+      "id": "unresolved-dynamic",
+      "question": "Which dynamic call targets cannot be resolved statically?",
+      "sql": "SELECT member, variable, reason FROM kb_dynamic_targets WHERE resolution = 'unresolved'",
+      "expect": {
+        "contains": [
+          "WS-PGM-NAME"
+        ]
+      }
+    },
+    {
+      "id": "jcl-set-resolved",
+      "question": "What does &HLQ resolve to in CBADMCDJ?",
+      "sql": "SELECT value FROM kb_jcl_symbols WHERE member = 'CBADMCDJ' AND symbol = 'HLQ'",
+      "expect": {
+        "contains": [
+          "AWS.M2.CARDDEMO"
+        ]
+      }
+    },
+    {
+      "id": "catalog-override",
+      "question": "Rules per job from the business rules report",
+      "sql": "SELECT Job_Name, count(*) AS rules FROM BusinessR4_Job_business_rules GROUP BY 1 ORDER BY 2 DESC",
+      "expect": {
+        "min_rows": 1
+      }
+    },
+    {
+      "id": "sched-dlybat-order",
+      "question": "Which jobs run in CARDDLYBAT, in order?",
+      "sql": "SELECT op_no, job_name FROM sched_jobs WHERE app_id='CARDDLYBAT' ORDER BY op_no",
+      "expect": {
+        "rows": 8,
+        "contains": [
+          "POSTTRAN",
+          "INTCALC"
+        ]
+      }
+    },
+    {
+      "id": "sched-posttran-preds",
+      "question": "What must finish before POSTTRAN?",
+      "sql": "SELECT from_job FROM sched_dependencies WHERE to_job='POSTTRAN' ORDER BY 1",
+      "expect": {
+        "rows": 4,
+        "contains": [
+          "ACCTFILE",
+          "XREFFILE"
+        ]
+      }
+    },
+    {
+      "id": "sched-exceptions",
+      "question": "How many scheduler extract exceptions are there?",
+      "sql": "SELECT count(*) AS n FROM sched_exceptions",
+      "expect": {
+        "equals": 5
+      }
+    },
+    {
+      "id": "field-acct-curr-bal-writers",
+      "question": "How many programs update ACCT-CURR-BAL?",
+      "sql": "SELECT count(DISTINCT asset_id) AS n FROM field_refs WHERE field='ACCT-CURR-BAL' AND mode='write'",
+      "expect": {
+        "equals": 13
+      }
+    },
+    {
+      "id": "field-cvact01y-layout",
+      "question": "What is the record length of ACCOUNT-RECORD in CVACT01Y?",
+      "sql": "SELECT bytes FROM fields WHERE asset_id='cvact01y' AND name='ACCOUNT-RECORD'",
+      "expect": {
+        "equals": 300
+      }
+    }
+  ]
+}
