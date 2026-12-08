@@ -1,0 +1,23 @@
+{
+  "question": "Which jobs reference the most components, and what does each step run?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-08T16:32:29Z",
+  "dimension": 0,
+  "tables": "InventoryR1_Job_component_inventory,JobR2_Job_program",
+  "sql": "WITH c AS (SELECT Job_Name, COUNT(DISTINCT component_name) AS components FROM InventoryR1_Job_component_inventory GROUP BY Job_Name), r AS (SELECT Job_Name, components, DENSE_RANK() OVER (ORDER BY components DESC) AS rnk FROM c) SELECT r.rnk, r.Job_Name, r.components, p.Step_Name, p.Proc_Name, p.Program_Name, p.entry_program FROM r LEFT JOIN JobR2_Job_program p ON p.Job_Name = r.Job_Name ORDER BY r.components DESC, r.Job_Name, p.rowid LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/f59be997ebc64b7c811d546c185d5adc",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-08T16:32:45Z",
+  "id": "20261208T163245Z-721db585",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": 16.0,
+  "redacted": 0
+}
