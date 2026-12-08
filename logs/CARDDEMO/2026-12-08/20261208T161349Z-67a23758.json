@@ -1,0 +1,23 @@
+{
+  "question": "How many jobs and how many programs are in this portfolio?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-08T16:13:39Z",
+  "dimension": 1,
+  "tables": "JobR1_job_summary,ProgramR1_program_summary",
+  "sql": "SELECT (SELECT COUNT(DISTINCT job_name) FROM JobR1_job_summary) AS jobs, (SELECT COUNT(DISTINCT program_name) FROM ProgramR1_program_summary) AS programs",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/f59be997ebc64b7c811d546c185d5adc",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-08T16:13:49Z",
+  "id": "20261208T161349Z-67a23758",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": 10.0,
+  "redacted": 0
+}
