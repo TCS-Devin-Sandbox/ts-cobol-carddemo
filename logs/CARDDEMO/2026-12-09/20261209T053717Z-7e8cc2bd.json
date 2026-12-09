@@ -1,0 +1,23 @@
+{
+  "question": "Which programs have the widest dependency footprint, and what do they [depend on]?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-09T05:37:08Z",
+  "dimension": 0,
+  "tables": "InventoryR5_Program_component_inventory,ProgramR1_program_summary",
+  "sql": "WITH d AS (SELECT Program_Name, COUNT(DISTINCT component_name) AS deps, string_agg(DISTINCT component_type || component_name) AS depends_on FROM InventoryR5_Program_component_inventory GROUP BY Program_Name) SELECT d.*, s.copybook_count, s.file_count, s.table_count, s.program_call_count FROM d LEFT JOIN ProgramR1_program_summary s ON s.Program_Name = d.Program_Name ORDER BY d.deps DESC LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/f59be997ebc64b7c811d546c185d5adc",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-09T05:37:17Z",
+  "id": "20261209T053717Z-7e8cc2bd",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.3.0",
+  "time_total_s": 9.0,
+  "redacted": 0
+}
