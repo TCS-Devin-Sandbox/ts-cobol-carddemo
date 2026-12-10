@@ -31,6 +31,9 @@
   "dimensions": [
     {
       "name": "Inventory",
+      "title": "📦 Inventory Explorer",
+      "heading": "Understand Your Application Landscape",
+      "description": "Explore the application's source code footprint, component inventory, technology distribution, and code quality baseline.",
       "tagline": "Source code footprint & code quality baseline",
       "questions": [
         "What is the source overall inventory: total components, LOC, jobs and programs?",
