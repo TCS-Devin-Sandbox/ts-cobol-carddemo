@@ -53,7 +53,7 @@
       "tagline": "Batch scheduling & JCL orchestration",
       "explorer": "job",
       "questions": [
-        "Which batch jobs make up the application, and which one would you like to explore?",
+        "What is the overall batch job inventory of this application?",
         "What steps, programs, PROCs and utilities make up <JOB>?",
         "Which jobs run before and after <JOB>, and which datasets connect them?",
         "In what order does <JOB> run its steps, under what conditions, and where does it sit in the schedule?",
