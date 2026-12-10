@@ -33,10 +33,16 @@
       "name": "Inventory",
       "tagline": "Source code footprint & code quality baseline",
       "questions": [
-        "How many jobs and how many programs are in this portfolio?",
-        "What is the total lines of code (LOC) by component type?",
-        "Which application(s)/portfolios are represented in this inventory?",
-        "What percentage of referenced components could not be found in the repository, overall?"
+        "What is the source overall inventory: total components, LOC, jobs and programs?",
+        "How are components split by type and language?",
+        "How is LOC split by type, and how much of it is commented versus executable code?",
+        "Which are the largest source code components, and how do they compare in size?",
+        "Which batch jobs make up the application, and what does each job run, step by step?",
+        "Which programs have the most dependencies (copybooks, calls, files)?",
+        "Which components are shared by the most jobs and programs, so that changing them affects many others?",
+        "Which programs have the highest complexity or unsupported constructs?",
+        "How complete is the source code inventory, and are there missing, unresolved, or unrecognized components, and what is the impact?",
+        "Based on the inventory assessment, which source components require deeper analysis before modernization?"
       ]
     },
     {
