@@ -47,10 +47,17 @@
     },
     {
       "name": "Job",
+      "title": "⚙️ Job Explorer",
+      "heading": "Understand Your Batch Workload, One Job at a Time",
+      "description": "Select a job, then explore its structure, dependencies, execution flow and complexity, all for the same job.",
       "tagline": "Batch scheduling & JCL orchestration",
+      "explorer": "job",
       "questions": [
-        "Which job has the highest JCL complexity score, and what are its complexity drivers?",
-        "What programs does the most complex job execute, in step order?"
+        "What is the overall batch job inventory of this application?",
+        "What steps, programs, PROCs and utilities make up <JOB>?",
+        "Which jobs run before and after <JOB>, and which datasets connect them?",
+        "In what order does <JOB> run its steps, under what conditions, and where does it sit in the schedule?",
+        "How complex is <JOB>, what drives that, and what needs deeper analysis before modernization?"
       ]
     },
     {
