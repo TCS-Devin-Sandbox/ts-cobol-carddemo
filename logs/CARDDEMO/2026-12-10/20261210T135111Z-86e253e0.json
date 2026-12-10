@@ -1,0 +1,17 @@
+{
+  "question": "What is the overall batch job inventory of this application?",
+  "route": "SQL",
+  "dimension": 2,
+  "tables": "JobR1_job_summary, sched_jobs, sched_dependencies",
+  "sql": "job view 1",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-10T13:51:11Z",
+  "id": "20261210T135111Z-86e253e0",
+  "user": "158243242+devin-ai-integration[bot]@users.noreply.github.com",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "redacted": 0
+}
