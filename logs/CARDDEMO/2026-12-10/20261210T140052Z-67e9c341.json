@@ -1,0 +1,17 @@
+{
+  "question": "What steps, programs, PROCs and utilities make up ACCTFILE?",
+  "route": "SQL",
+  "dimension": 2,
+  "tables": "JobR1_job_summary, JobR2_Job_program, InventoryR1_Job_component_inventory",
+  "sql": "SELECT total_steps, total_dd_statements_used AS dd_statements, unique_datasets, vsam_dataset_count, unique_gdg_plus1_count AS gdg_plus1, temporary_dataset_count, application_program_count, utility_step_count, system_program_count, proc_used, symbolics_used, db2_used, ims_used, cics_used FROM JobR1_job_summary WHERE Job_Name = 'ACCTFILE'\nWITH c AS (SELECT component_name, any_value(component_classification) AS classification FROM InventoryR1_Job_component_inventory WHERE Job_Name = 'ACCTFILE' AND component_type = 'PROGRAM' GROUP BY 1) SELECT row_number() OVER (ORDER BY r.rowid) AS seq, r.Step_Name AS step, r.Proc_Name AS proc, r.Program_Name AS program, c.classification, r.entry_program FROM JobR2_Job_program r LEFT JOIN c ON c.component_name = r.Program_Name WHERE r.Job_Name = 'ACCTFILE' ORDER BY r.rowid\nSELECT component_type AS type, component_name AS component, component_classification AS classification, component_status AS status, reference_count FROM InventoryR1_Job_component_inventory WHERE Job_Name = 'ACCTFILE' ORDER BY component_type, component_name LIMIT 300",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-10T14:00:52Z",
+  "id": "20261210T140052Z-67e9c341",
+  "user": "158243242+devin-ai-integration[bot]@users.noreply.github.com",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "redacted": 0
+}
