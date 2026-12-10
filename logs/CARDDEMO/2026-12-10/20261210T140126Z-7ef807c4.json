@@ -1,0 +1,17 @@
+{
+  "question": "Which jobs run before and after ACCTFILE, and which datasets connect them?",
+  "route": "SQL",
+  "dimension": 2,
+  "tables": "sched_dependencies, DatafilesR1_Job_program_dataset, InterfacesR1_Job_interface_inventory",
+  "sql": "SELECT from_job AS job, from_app AS schedule, dep_type, condition_expr, source_ref FROM sched_dependencies WHERE to_job = 'ACCTFILE' AND from_job NOT LIKE '*%' ORDER BY 1\nSELECT to_job AS job, to_app AS schedule, dep_type, condition_expr, source_ref FROM sched_dependencies WHERE from_job = 'ACCTFILE' AND to_job NOT LIKE '*%' ORDER BY 1\nWITH d AS (SELECT Job_Name, Step_Name, coalesce(gdg_name, regexp_replace(dataset_name, '\\([+-]?[0-9]+\\)$', '')) AS ds, role_io FROM DatafilesR1_Job_program_dataset WHERE dataset_name IS NOT NULL AND role_io IN ('INPUT', 'OUTPUT', 'I-O')) SELECT r.ds AS dataset, string_agg(DISTINCT w.Job_Name, ', ') AS producer_job, string_agg(DISTINCT r.Step_Name, ', ') AS read_by_step FROM d r JOIN d w ON w.ds = r.ds AND w.Job_Name <> r.Job_Name AND w.role_io IN ('OUTPUT', 'I-O') WHERE r.Job_Name = 'ACCTFILE' AND r.role_io IN ('INPUT', 'I-O') GROUP BY 1 ORDER BY 1 LIMIT 300\nWITH d AS (SELECT Job_Name, Step_Name, coalesce(gdg_name, regexp_replace(dataset_name, '\\([+-]?[0-9]+\\)$', '')) AS ds, role_io FROM DatafilesR1_Job_program_dataset WHERE dataset_name IS NOT NULL AND role_io IN ('INPUT', 'OUTPUT', 'I-O')) SELECT w.ds AS dataset, string_agg(DISTINCT r.Job_Name, ', ') AS consumer_job, string_agg(DISTINCT w.Step_Name, ', ') AS written_by_step FROM d w JOIN d r ON r.ds = w.ds AND r.Job_Name <> w.Job_Name AND r.role_io IN ('INPUT', 'I-O') WHERE w.Job_Name = 'ACCTFILE' AND w.role_io IN ('OUTPUT', 'I-O') GROUP BY 1 ORDER BY 1 LIMIT 300\nSELECT interface_type, interface_relationship, reference, source_location FROM InterfacesR1_Job_interface_inventory WHERE Job_Name = 'ACCTFILE' LIMIT 300",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-10T14:01:26Z",
+  "id": "20261210T140126Z-7ef807c4",
+  "user": "158243242+devin-ai-integration[bot]@users.noreply.github.com",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "redacted": 0
+}
