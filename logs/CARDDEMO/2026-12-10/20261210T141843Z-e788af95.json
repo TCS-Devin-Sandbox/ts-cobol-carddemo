@@ -1,0 +1,22 @@
+{
+  "question": "What is the overall batch job inventory of this application?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-10T14:18:42Z",
+  "dimension": 2,
+  "tables": "JobR1_job_summary, sched_jobs",
+  "sql": "WITH s AS (SELECT job_name, string_agg(DISTINCT app_id, ', ') AS schedule FROM sched_jobs GROUP BY 1) SELECT row_number() OVER (ORDER BY j.Job_Name) AS n, j.Job_Name AS job, s.schedule, j.total_steps AS steps, j.application_program_count AS app_programs, j.utility_step_count AS utility_steps, j.jcl_complexity_score AS complexity_score, j.jcl_complexity_rating AS complexity_rating FROM JobR1_job_summary j LEFT JOIN s ON s.job_name = j.Job_Name ORDER BY j.Job_Name LIMIT 300\nSELECT count(*) AS jobs, sum(total_steps) AS steps, count(*) FILTER (WHERE Job_Name IN (SELECT job_name FROM sched_jobs)) AS scheduled, count(*) FILTER (WHERE jcl_complexity_rating = 'HIGH' OR jcl_complexity_rating = 'VERY_HIGH') AS high_complexity, count(*) FILTER (WHERE jcl_complexity_rating = 'MEDIUM') AS medium_complexity, count(*) FILTER (WHERE jcl_complexity_rating = 'LOW') AS low_complexity FROM JobR1_job_summary\nSELECT DISTINCT job_name AS job, app_id AS schedule FROM sched_jobs WHERE job_name NOT LIKE '*%' AND job_name NOT IN (SELECT Job_Name FROM JobR1_job_summary) ORDER BY 1",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/57ee5ad155334bd7b992d0f41da3472c",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-10T14:18:43Z",
+  "id": "20261210T141843Z-e788af95",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 1.0,
+  "redacted": 0
+}
