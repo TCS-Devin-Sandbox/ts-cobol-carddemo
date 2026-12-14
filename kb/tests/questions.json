@@ -150,6 +150,139 @@
       "expect": {
         "equals": 300
       }
+    },
+    {
+      "id": "job-explorer-inventory",
+      "question": "Job Explorer 1: which batch jobs make up the application?",
+      "job": {
+        "view": "inventory",
+        "section": "jobs"
+      },
+      "expect": {
+        "rows": 36,
+        "contains": [
+          "POSTTRAN",
+          "TRANREPT",
+          "CARDDLYBAT"
+        ]
+      }
+    },
+    {
+      "id": "job-explorer-posttran-structure",
+      "question": "Job Explorer 2: what steps and programs make up POSTTRAN?",
+      "job": {
+        "view": "structure",
+        "section": "steps",
+        "name": "POSTTRAN"
+      },
+      "expect": {
+        "rows": 1,
+        "contains": [
+          "STEP15",
+          "CBTRN02C",
+          "APPLICATION_PROGRAM"
+        ]
+      }
+    },
+    {
+      "id": "job-explorer-posttran-predecessors",
+      "question": "Job Explorer 3: which jobs run before POSTTRAN?",
+      "job": {
+        "view": "dependencies",
+        "section": "scheduler_predecessors",
+        "name": "POSTTRAN"
+      },
+      "expect": {
+        "rows": 4,
+        "contains": [
+          "ACCTFILE",
+          "CARDFILE",
+          "CUSTFILE",
+          "XREFFILE"
+        ]
+      }
+    },
+    {
+      "id": "job-explorer-posttran-data-consumers",
+      "question": "Job Explorer 3: which jobs read datasets POSTTRAN writes?",
+      "job": {
+        "view": "dependencies",
+        "section": "data_downstream",
+        "name": "POSTTRAN"
+      },
+      "expect": {
+        "contains": [
+          "INTCALC",
+          "TRANREPT",
+          "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+        ]
+      }
+    },
+    {
+      "id": "job-explorer-tranrept-execution",
+      "question": "Job Explorer 4: in what order does TRANREPT run its steps?",
+      "job": {
+        "view": "execution",
+        "section": "steps",
+        "name": "TRANREPT"
+      },
+      "expect": {
+        "rows": 3,
+        "contains": [
+          "STEP05R.PRC001",
+          "STEP10R",
+          "CBTRN03C"
+        ]
+      }
+    },
+    {
+      "id": "job-explorer-creastmt-schedule",
+      "question": "Job Explorer 4: where does CREASTMT sit in the schedule?",
+      "job": {
+        "view": "execution",
+        "section": "schedule_sequence",
+        "name": "CREASTMT"
+      },
+      "expect": {
+        "rows": 3,
+        "contains": [
+          "CARDMTHSTMT",
+          "TXT2PDF1",
+          "selected"
+        ]
+      }
+    },
+    {
+      "id": "job-explorer-posttran-complexity",
+      "question": "Job Explorer 5: how complex is POSTTRAN?",
+      "job": {
+        "view": "complexity",
+        "section": "assessment",
+        "name": "POSTTRAN"
+      },
+      "expect": {
+        "rows": 1,
+        "contains": [
+          "LOW",
+          "1 steps | 7 datasets | 4 VSAM | 1 GDG(+1)"
+        ]
+      }
+    },
+    {
+      "id": "job-explorer-posttran-programs",
+      "question": "Job Explorer 5: how complex are POSTTRAN's programs?",
+      "job": {
+        "view": "complexity",
+        "section": "programs",
+        "name": "POSTTRAN"
+      },
+      "expect": {
+        "rows": 1,
+        "contains": [
+          "CBTRN02C",
+          "VERY_HIGH"
+        ]
+      }
     }
   ]
 }

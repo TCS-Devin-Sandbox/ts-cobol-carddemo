@@ -49,11 +49,13 @@
       ]
     },
     {
-      "name": "Job",
-      "tagline": "Batch scheduling & JCL orchestration",
+      "name": "Business",
+      "tagline": "Business capability, function & process mapping",
       "questions": [
-        "Which job has the highest JCL complexity score, and what are its complexity drivers?",
-        "What programs does the most complex job execute, in step order?"
+        "What business capabilities are implemented by this application, and how many jobs map to each?",
+        "Which programs implement the most common business capability, and how many are there?",
+        "List all business rules across all programs, grouped by rule type, with their descriptions.",
+        "How many business rules are classified as validation rules vs. calculation rules?"
       ]
     },
     {
@@ -64,6 +66,29 @@
         "Which programs use dynamic CALL (as opposed to static CALL)?",
         "List all copybooks used by the most frequently called program, and whether each was found in the repository.",
         "Which program has the most COMP/packed-decimal fields in its working storage?"
+      ]
+    },
+    {
+      "name": "Batch Processing",
+      "title": "⚙️ Batch Processing Explorer",
+      "heading": "Understand Your Batch Workload, One Job at a Time",
+      "description": "Select a job, then explore its structure, dependencies, execution flow and complexity, all for the same job.",
+      "tagline": "Batch scheduling & JCL orchestration",
+      "explorer": "job",
+      "questions": [
+        "What is the overall batch job inventory of this application?",
+        "What steps, programs, PROCs and utilities make up <JOB>?",
+        "Which jobs run before and after <JOB>, and which datasets connect them?",
+        "In what order does <JOB> run its steps, under what conditions, and where does it sit in the schedule?",
+        "How complex is <JOB>, what drives that, and what needs deeper analysis before modernization?"
+      ]
+    },
+    {
+      "name": "Online Resources",
+      "tagline": "CICS online transaction resources",
+      "questions": [
+        "Which CICS transactions map to which programs, and what VSAM/DB2 resources does each access?",
+        "Which programs use CICS COMMAREA, and what is the COMMAREA length?"
       ]
     },
     {
@@ -85,37 +110,19 @@
       ]
     },
     {
-      "name": "Services",
-      "tagline": "Runtime interfaces & platform services",
+      "name": "Utilities",
+      "tagline": "Utility program usage across jobs",
       "questions": []
     },
     {
-      "name": "Online Resources",
-      "tagline": "CICS online transaction resources",
-      "questions": [
-        "Which CICS transactions map to which programs, and what VSAM/DB2 resources does each access?",
-        "Which programs use CICS COMMAREA, and what is the COMMAREA length?"
-      ]
-    },
-    {
-      "name": "Utilities",
-      "tagline": "Utility program usage across jobs",
+      "name": "Services",
+      "tagline": "Runtime interfaces & platform services",
       "questions": []
     },
     {
       "name": "Interfaces",
       "tagline": "External, upstream & downstream integrations",
       "questions": []
-    },
-    {
-      "name": "Business",
-      "tagline": "Business capability, function & process mapping",
-      "questions": [
-        "What business capabilities are implemented by this application, and how many jobs map to each?",
-        "Which programs implement the most common business capability, and how many are there?",
-        "List all business rules across all programs, grouped by rule type, with their descriptions.",
-        "How many business rules are classified as validation rules vs. calculation rules?"
-      ]
     },
     {
       "name": "Operations",
@@ -134,7 +141,7 @@
         "Which programs have the highest cyclomatic complexity, and what business capability do they belong to?",
         "Which programs use pointers or BLL-cell addressing (a modernization blocker), and at what risk level?",
         "Which programs contain embedded hex values or LOW-VALUES/HIGH-VALUES literals, and how many?",
-        "Give me a modernization-readiness checklist for the highest-risk program \u2014 database tech, CICS usage, niche/runtime dependencies, and restart capability in one view."
+        "Give me a modernization-readiness checklist for the highest-risk program — database tech, CICS usage, niche/runtime dependencies, and restart capability in one view."
       ]
     }
   ]
