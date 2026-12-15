@@ -1,0 +1,23 @@
+{
+  "question": "run impact analysis TRAN-TYPE PIC X(02) -> PIC X(04)",
+  "route": "IMPACT",
+  "routes_tried": "IMPACT",
+  "status": "success",
+  "started_utc": "2026-12-15T18:54:03Z",
+  "dimension": 0,
+  "tables": "fields,field_refs,field_flows,kb_source_refs,DatafilesR1",
+  "sql": "python3 engine/kb.py impact --kb kb --field TRAN-TYPE --in CVTRA03Y --to 4",
+  "brd_file": "/home/ubuntu/repos/ts-cobol-carddemo/kb/impact/TRAN-TYPE-4-20261215T185405Z",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/27f6946348ed432b811133662154b3ae",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-15T18:54:15Z",
+  "id": "20261215T185415Z-050ff1f6",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 12.0,
+  "redacted": 0
+}
