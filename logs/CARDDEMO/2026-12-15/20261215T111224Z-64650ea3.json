@@ -1,0 +1,23 @@
+{
+  "question": "what are the copybooks that have redefines clause",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-15T11:11:11Z",
+  "dimension": 0,
+  "tables": "fields,ProgramR3_Program_copybook_dependencies",
+  "sql": "WITH cpy_info AS (SELECT UPPER(copybook_name) AS copybook_name, STRING_AGG(DISTINCT copybook_type, ', ') AS copybook_type, COUNT(DISTINCT Program_Name) AS program_count FROM ProgramR3_Program_copybook_dependencies GROUP BY UPPER(copybook_name)) SELECT UPPER(f.asset_id) AS copybook_name, COALESCE(c.copybook_type, 'NOT_IN_REPORT') AS copybook_type, COALESCE(c.program_count, 0) AS program_count, COUNT(*) AS redefines_count, STRING_AGG(f.name || ' REDEFINES ' || f.redefines, ', ' ORDER BY f.seq) AS redefines_clauses FROM fields f LEFT JOIN cpy_info c ON UPPER(f.asset_id) = c.copybook_name WHERE f.redefines IS NOT NULL AND TRIM(f.redefines) <> '' AND (f.section IS NULL OR c.copybook_name IS NOT NULL) GROUP BY UPPER(f.asset_id), c.copybook_type, c.program_count ORDER BY copybook_type, redefines_count DESC, copybook_name LIMIT 300",
+  "brd_file": "",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/7d3cc89c94d74e1ea71635080a385866",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-15T11:12:24Z",
+  "id": "20261215T111224Z-64650ea3",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 73.0,
+  "redacted": 0
+}
