@@ -1,0 +1,23 @@
+{
+  "question": "give me the batch jobs dependency in the inventory",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-15T11:21:07Z",
+  "dimension": 4,
+  "tables": "sched_dependencies,sched_applications",
+  "sql": "SELECT d.from_app, d.from_job, d.to_app, d.to_job, d.dep_type, d.condition_expr, a.frequency, a.description FROM sched_dependencies d LEFT JOIN sched_applications a ON d.from_app = a.app_id ORDER BY d.from_app, d.from_op, d.to_op LIMIT 300",
+  "brd_file": "",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/7d3cc89c94d74e1ea71635080a385866",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-15T11:21:32Z",
+  "id": "20261215T112132Z-4f2f129b",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 25.0,
+  "redacted": 0
+}
