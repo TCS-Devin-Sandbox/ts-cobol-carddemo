@@ -1,0 +1,23 @@
+{
+  "question": "Run impact analysis on CARD-NUM (PIC X(16) -> X(19))",
+  "route": "IMPACT",
+  "routes_tried": "IMPACT",
+  "status": "success",
+  "started_utc": "2026-12-15T18:18:09Z",
+  "dimension": 0,
+  "tables": "fields,field_refs,field_flows,kb_source_refs,DatafilesR1",
+  "sql": "python3 engine/kb.py impact --kb kb --field CARD-NUM --in CVACT02Y --to 19",
+  "brd_file": "/home/ubuntu/repos/ts-cobol-carddemo/kb/impact/CARD-NUM-19-20261215T181810Z",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/27f6946348ed432b811133662154b3ae",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-15T18:18:22Z",
+  "id": "20261215T181822Z-86eee03a",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 13.0,
+  "redacted": 0
+}
