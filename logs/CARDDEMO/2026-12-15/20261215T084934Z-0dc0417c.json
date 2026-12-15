@@ -1,0 +1,23 @@
+{
+  "question": "impact of changing ACCT-ID to 15 digits",
+  "route": "IMPACT",
+  "routes_tried": "IMPACT",
+  "status": "success",
+  "started_utc": "2026-12-15T08:49:17Z",
+  "dimension": 0,
+  "tables": "fields,field_refs,field_flows,kb_source_refs,DatafilesR1",
+  "sql": "kb.py impact --kb kb --field ACCT-ID --in CVACT01Y --to 15",
+  "brd_file": "kb/impact/ACCT-ID-15-20261215T084918Z",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/57ee5ad155334bd7b992d0f41da3472c",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-15T08:49:34Z",
+  "id": "20261215T084934Z-0dc0417c",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 17.0,
+  "redacted": 0
+}
