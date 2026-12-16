@@ -1,0 +1,23 @@
+{
+  "question": "give me a brief business description of the application",
+  "route": "BRD",
+  "routes_tried": "BRD>SQL",
+  "status": "success",
+  "started_utc": "2026-12-16T10:40:47Z",
+  "dimension": 2,
+  "tables": "kb_brd_sections,BusinessR2_Program_business_context",
+  "sql": "SELECT business_capability, COUNT(DISTINCT Program_Name) AS programs, STRING_AGG(DISTINCT business_process, ', ') AS processes FROM BusinessR2_Program_business_context GROUP BY business_capability ORDER BY programs DESC LIMIT 50",
+  "brd_file": "",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/7d3cc89c94d74e1ea71635080a385866",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-16T10:40:57Z",
+  "id": "20261216T104057Z-65899a25",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 10.0,
+  "redacted": 0
+}
