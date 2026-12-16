@@ -1,0 +1,23 @@
+{
+  "question": "give me the description of the program freedemo",
+  "route": "SOURCE",
+  "routes_tried": "BRD>SQL>SOURCE",
+  "status": "no_data",
+  "started_utc": "2026-12-16T09:57:19Z",
+  "dimension": 3,
+  "tables": "BusinessR2_Program_business_context,mf_inventory_report,kb_v_program,kb_source_files",
+  "sql": "SELECT program, path, type, lines, copybooks, static_calls, callers, transactions, has_brd FROM kb_v_program WHERE UPPER(program) LIKE '%FREEDEMO%' LIMIT 50",
+  "brd_file": "",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/7d3cc89c94d74e1ea71635080a385866",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-16T09:57:47Z",
+  "id": "20261216T095747Z-e926d6e1",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 28.0,
+  "redacted": 0
+}
