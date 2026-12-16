@@ -1,0 +1,23 @@
+{
+  "question": "give me the transaction ID and program mapping",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-16T09:55:13Z",
+  "dimension": 5,
+  "tables": "cicsxref",
+  "sql": "SELECT Transaction, Program, \"Short Program description\" AS description FROM cicsxref ORDER BY Transaction, Program LIMIT 300",
+  "brd_file": "",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/7d3cc89c94d74e1ea71635080a385866",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-16T09:55:21Z",
+  "id": "20261216T095521Z-5b1475e9",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 8.0,
+  "redacted": 0
+}
