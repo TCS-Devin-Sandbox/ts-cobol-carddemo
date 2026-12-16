@@ -1,0 +1,23 @@
+{
+  "question": "pull the logical file names used in cics programs and the corresponding physical file names",
+  "route": "SOURCE",
+  "routes_tried": "SQL>BRD>SOURCE",
+  "status": "success",
+  "started_utc": "2026-12-16T09:59:23Z",
+  "dimension": 5,
+  "tables": "cicsxref,Online_ResourcesR1_Program_transaction_dependencies,kb_source_refs",
+  "sql": "SELECT Transaction, Program, \"VSAM File accessed & CRUD operation\" AS cics_files FROM cicsxref WHERE \"VSAM File accessed & CRUD operation\" IS NOT NULL AND TRIM(\"VSAM File accessed & CRUD operation\") <> '' AND UPPER(TRIM(\"VSAM File accessed & CRUD operation\")) <> 'NONE' ORDER BY Program, Transaction LIMIT 300",
+  "brd_file": "",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/7d3cc89c94d74e1ea71635080a385866",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-16T10:00:10Z",
+  "id": "20261216T100010Z-ebb20c53",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 47.0,
+  "redacted": 0
+}
