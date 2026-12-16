@@ -1,0 +1,23 @@
+{
+  "question": "what are the system utilities used",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-16T09:49:56Z",
+  "dimension": 8,
+  "tables": "UtilitiesrR1_Job_program_utility",
+  "sql": "SELECT utility_name, utility_category, utility_subcategory, COUNT(*) AS step_count, COUNT(DISTINCT Job_Name) AS job_count, STRING_AGG(DISTINCT Job_Name, ', ' ORDER BY Job_Name) AS jobs FROM UtilitiesrR1_Job_program_utility WHERE utility_used = true GROUP BY utility_name, utility_category, utility_subcategory ORDER BY step_count DESC, utility_name LIMIT 300",
+  "brd_file": "",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/7d3cc89c94d74e1ea71635080a385866",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-16T09:50:12Z",
+  "id": "20261216T095012Z-10cbb2ab",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 16.0,
+  "redacted": 0
+}
