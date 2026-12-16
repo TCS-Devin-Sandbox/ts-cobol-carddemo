@@ -1,0 +1,23 @@
+{
+  "question": "are there any missing components and isolated components?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-16T10:02:33Z",
+  "dimension": 1,
+  "tables": "InventoryR2_Job_component_not_found,InventoryR7_Program_component_not_found,mf_inventory_report,sched_exceptions",
+  "sql": "SELECT 'JOB' AS scope, Job_Name AS owner, component_name, component_type, reference_type, component_status, impact FROM InventoryR2_Job_component_not_found UNION ALL SELECT 'PROGRAM', Program_Name, component_name, component_type, reference_type, component_status, impact FROM InventoryR7_Program_component_not_found ORDER BY scope, component_name, owner LIMIT 300",
+  "brd_file": "",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/7d3cc89c94d74e1ea71635080a385866",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-16T10:03:12Z",
+  "id": "20261216T100312Z-9759e8ea",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 39.0,
+  "redacted": 0
+}
