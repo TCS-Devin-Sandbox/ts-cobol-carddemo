@@ -1,0 +1,23 @@
+{
+  "question": "give me the call chain for program COADM01C",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-16T10:50:06Z",
+  "dimension": 3,
+  "tables": "ProgramR4_Program_program_calls",
+  "sql": "SELECT 'INBOUND' AS direction, Program_Name AS caller, called_program AS callee, call_type, STRING_AGG(DISTINCT reference_location, ', ') AS locations FROM ProgramR4_Program_program_calls WHERE UPPER(called_program) = 'COADM01C' GROUP BY Program_Name, called_program, call_type UNION ALL SELECT 'OUTBOUND_HOP1', Program_Name, called_program, call_type, STRING_AGG(DISTINCT reference_location, ', ') FROM ProgramR4_Program_program_calls WHERE UPPER(Program_Name) = 'COADM01C' GROUP BY Program_Name, called_program, call_type UNION ALL SELECT 'OUTBOUND_HOP2', p2.Program_Name, p2.called_program, p2.call_type, STRING_AGG(DISTINCT p2.reference_location, ', ') FROM ProgramR4_Program_program_calls p1 JOIN ProgramR4_Program_program_calls p2 ON UPPER(p1.called_program) = UPPER(p2.Program_Name) WHERE UPPER(p1.Program_Name) = 'COADM01C' AND UPPER(p2.called_program) <> 'COADM01C' GROUP BY p2.Program_Name, p2.called_program, p2.call_type ORDER BY direction, caller, callee LIMIT 300",
+  "brd_file": "",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/7d3cc89c94d74e1ea71635080a385866",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-16T10:50:25Z",
+  "id": "20261216T105025Z-860ab807",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 19.0,
+  "redacted": 0
+}
