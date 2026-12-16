@@ -1,0 +1,23 @@
+{
+  "question": "give me the dependencies of the components - both batch and online",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-16T10:06:50Z",
+  "dimension": 1,
+  "tables": "JobR1_job_summary,JobR2_Job_program,cicsxref,ProgramR4_Program_program_calls",
+  "sql": "SELECT j.Job_Name, j.total_steps, j.unique_datasets, COALESCE(STRING_AGG(DISTINCT CASE WHEN p.entry_program = true THEN p.Program_Name END, ', '), '-') AS app_programs, COALESCE(STRING_AGG(DISTINCT NULLIF(TRIM(p.Proc_Name), ''), ', '), '-') AS procs, COALESCE(STRING_AGG(DISTINCT CASE WHEN p.entry_program = false THEN p.Program_Name END, ', '), '-') AS utilities_or_sys FROM JobR1_job_summary j LEFT JOIN JobR2_Job_program p ON j.Job_Name = p.Job_Name GROUP BY j.Job_Name, j.total_steps, j.unique_datasets ORDER BY j.Job_Name LIMIT 300",
+  "brd_file": "",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/7d3cc89c94d74e1ea71635080a385866",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-16T10:07:08Z",
+  "id": "20261216T100708Z-d704f72f",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 18.0,
+  "redacted": 0
+}
