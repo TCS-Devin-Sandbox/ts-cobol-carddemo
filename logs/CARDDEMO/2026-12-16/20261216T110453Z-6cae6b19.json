@@ -1,0 +1,23 @@
+{
+  "question": "What is the overall application landscape?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-16T11:04:17Z",
+  "dimension": 0,
+  "tables": "mf_inventory_summary,Master_KPI_Dashboard_Values",
+  "sql": "WITH inv AS (SELECT 'INVENTORY' AS section, \"Component Type\" AS item, CAST(\"Component Name\" AS VARCHAR) AS metric, CAST(\"Total LOC\" AS VARCHAR) AS value, CAST(\"Uncommented LOC\" AS VARCHAR) AS detail1, CAST(\"Commented LOC\" AS VARCHAR) AS detail2 FROM mf_inventory_summary), kpi AS (SELECT KPI_Layer AS section, KPI_Domain AS item, KPI_Name AS metric, CAST(KPI_Value AS VARCHAR) AS value, COALESCE(KPI_Unit, '') AS detail1, COALESCE(KPI_Subdomain, '') AS detail2 FROM Master_KPI_Dashboard_Values WHERE KPI_Layer = 'L1_EXECUTIVE_SUMMARY') SELECT * FROM inv UNION ALL SELECT * FROM kpi LIMIT 300",
+  "brd_file": "",
+  "user": "ranganathan1.b@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/88b702497caf4e45b1e82461356af243",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-16T11:04:53Z",
+  "id": "20261216T110453Z-6cae6b19",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 36.0,
+  "redacted": 0
+}
