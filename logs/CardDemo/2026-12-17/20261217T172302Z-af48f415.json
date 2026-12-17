@@ -1,0 +1,23 @@
+{
+  "question": "Based on the inventory assessment, which source components require deeper analysis before modernization?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T17:23:01Z",
+  "dimension": 1,
+  "tables": "ProgramR2_program_summary,TechRiskR7_Program_unsupported_constructs,JobR1_job_summary",
+  "sql": "WITH uc AS ( SELECT Program_Name, COUNT(*) AS unsupported_count FROM TechRiskR7_Program_unsupported_constructs GROUP BY Program_Name ) SELECT 'PROGRAM' AS kind, p.Program_Name AS name, p.complexity_rating AS rating, p.cyclomatic_complexity AS score, p.missing_component_count, p.unresolved_reference_count, COALESCE(u.unsupported_count, 0) AS unsupported_constructs, p.pointer_count, p.embedded_hex_count FROM ProgramR2_program_summary p LEFT JOIN uc u ON p.Program_Name = u.Program_Name WHERE p.complexity_rating IN ('HIGH', 'VERY_HIGH') OR p.missing_component_count > 0 OR p.unresolved_reference_count > 0 OR COALESCE(u.unsupported_count, 0) > 0 OR p.pointer_count > 0 OR p.embedded_hex_count > 0 UNION ALL SELECT 'JOB' AS kind, j.Job_Name AS name, j.jcl_complexity_rating AS rating, j.jcl_complexity_score AS score, j.missing_component_count, j.unresolved_reference_count, 0 AS unsupported_constructs, 0 AS pointer_count, 0 AS embedded_hex_count FROM JobR1_job_summary j WHERE j.jcl_complexity_rating IN ('HIGH', 'VERY_HIGH') OR j.missing_component_count > 0 OR j.unresolved_reference_count > 0 ORDER BY kind, score DESC, name LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a73aea08e29f41768b8787aa3ff74004",
+  "app": "CardDemo",
+  "customer": "TCS",
+  "portfolio": "WealthManagement",
+  "logged_utc": "2026-12-17T17:23:02Z",
+  "id": "20261217T172302Z-af48f415",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-17T17:12:11Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 1.0,
+  "redacted": 0
+}

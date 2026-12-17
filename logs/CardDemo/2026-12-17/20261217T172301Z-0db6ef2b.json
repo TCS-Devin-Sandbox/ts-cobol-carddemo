@@ -1,0 +1,23 @@
+{
+  "question": "Which programs have the highest complexity or unsupported constructs?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T17:23:00Z",
+  "dimension": 1,
+  "tables": "TechRiskR8_Program_complexity_assessment,TechRiskR7_Program_unsupported_constructs",
+  "sql": "WITH uc AS ( SELECT Program_Name, COUNT(*) AS unsupported_construct_count, STRING_AGG(DISTINCT construct_type, ', ') AS construct_types FROM TechRiskR7_Program_unsupported_constructs GROUP BY Program_Name ) SELECT c.Program_Name, c.Language, c.cyclomatic_complexity, c.complexity_rating, COALESCE(u.unsupported_construct_count, 0) AS unsupported_construct_count, COALESCE(u.construct_types, '') AS construct_types FROM TechRiskR8_Program_complexity_assessment c LEFT JOIN uc u ON c.Program_Name = u.Program_Name ORDER BY c.cyclomatic_complexity DESC, unsupported_construct_count DESC LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a73aea08e29f41768b8787aa3ff74004",
+  "app": "CardDemo",
+  "customer": "TCS",
+  "portfolio": "WealthManagement",
+  "logged_utc": "2026-12-17T17:23:01Z",
+  "id": "20261217T172301Z-0db6ef2b",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-17T17:12:11Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 1.0,
+  "redacted": 0
+}
