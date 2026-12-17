@@ -1,0 +1,23 @@
+{
+  "question": "Acct ID impact analysis reports",
+  "route": "IMPACT",
+  "routes_tried": [
+    "IMPACT"
+  ],
+  "dimension": 0,
+  "tables": "fields,field_refs,field_flows,kb_source_refs,DatafilesR1",
+  "sql": "kb.py impact --kb kb --field ACCT-ID --in CVACT01Y --to 15",
+  "brd_file": "/home/ubuntu/repos/ts-cobol-carddemo/kb/impact/ACCT-ID-15-20261217T015621Z",
+  "started_utc": "2026-12-17T01:56:20Z",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-17T01:56:29Z",
+  "id": "20261217T015629Z-a289acef",
+  "user": "158243242+devin-ai-integration[bot]@users.noreply.github.com",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 9.0,
+  "redacted": 0
+}
