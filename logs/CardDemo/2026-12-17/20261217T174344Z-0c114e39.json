@@ -1,0 +1,23 @@
+{
+  "question": "What is the overall source code inventory of this mainframe application?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T17:43:44Z",
+  "dimension": 1,
+  "tables": "mf_inventory_report,JobR1_job_summary,ProgramR2_program_summary",
+  "sql": "WITH by_type AS ( SELECT \"Component Type\" AS component_type, COUNT(*) AS component_count, SUM(\"Total LOC\") AS total_loc, SUM(\"Uncommented LOC\") AS executable_loc, SUM(\"Commented LOC\") AS commented_loc FROM mf_inventory_report GROUP BY \"Component Type\" ) SELECT component_type, component_count, total_loc, executable_loc, commented_loc, (SELECT COUNT(DISTINCT Job_Name) FROM JobR1_job_summary) AS total_jobs, (SELECT COUNT(DISTINCT Program_Name) FROM ProgramR2_program_summary) AS total_programs FROM by_type ORDER BY total_loc DESC, component_type LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a73aea08e29f41768b8787aa3ff74004",
+  "app": "CardDemo",
+  "customer": "TCS",
+  "portfolio": "WealthManagement",
+  "logged_utc": "2026-12-17T17:43:44Z",
+  "id": "20261217T174344Z-0c114e39",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-17T17:12:11Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 0.0,
+  "redacted": 0
+}
