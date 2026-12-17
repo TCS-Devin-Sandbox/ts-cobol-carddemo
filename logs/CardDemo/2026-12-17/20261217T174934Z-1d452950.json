@@ -1,0 +1,23 @@
+{
+  "question": "Which are the largest source code components, and how do they compare in size?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T17:49:28Z",
+  "dimension": 1,
+  "tables": "mf_inventory_report",
+  "sql": "SELECT \"Component Name\", \"Component Type\", \"Total LOC\", \"Uncommented LOC\", \"Commented LOC\", ROUND(100.0 * \"Total LOC\" / SUM(\"Total LOC\") OVER (), 2) AS pct_of_total_loc FROM mf_inventory_report ORDER BY \"Total LOC\" DESC, \"Component Name\" LIMIT 15",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a73aea08e29f41768b8787aa3ff74004",
+  "app": "CardDemo",
+  "customer": "TCS",
+  "portfolio": "WealthManagement",
+  "logged_utc": "2026-12-17T17:49:34Z",
+  "id": "20261217T174934Z-1d452950",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-17T17:12:11Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 6.0,
+  "redacted": 0
+}
