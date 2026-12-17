@@ -1,0 +1,23 @@
+{
+  "question": "what are the POSTRAN job scheduling; can we create parallel flow",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T05:25:37Z",
+  "dimension": 0,
+  "tables": "sched_jobs,sched_applications,sched_dependencies,DatafilesR1_Job_program_dataset,OperationsR1_Job_restart_checkpoint,SeedFilesR17_Producer_Consumer_Lineage",
+  "sql": "SELECT sj.op_no, sj.job_name, sj.earliest_start, sj.deadline, sj.workstation, GROUP_CONCAT(DISTINCT sd.from_job) AS predecessors FROM sched_jobs sj LEFT JOIN sched_dependencies sd ON sd.to_app = sj.app_id AND sd.to_job = sj.job_name WHERE sj.app_id = 'CARDDLYBAT' GROUP BY sj.op_no, sj.job_name, sj.earliest_start, sj.deadline, sj.workstation ORDER BY sj.op_no LIMIT 300",
+  "brd_file": "",
+  "user": "abhinav.chandra1@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/c641040532dc4ea2a10769a92c61829f",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-17T05:26:10Z",
+  "id": "20261217T052610Z-2e43794b",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 33.0,
+  "redacted": 0
+}
