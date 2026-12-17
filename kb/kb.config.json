@@ -36,7 +36,7 @@
       "description": "Explore the application's source code footprint, component inventory, technology distribution, and code quality baseline.",
       "tagline": "Source code footprint & code quality baseline",
       "questions": [
-        "What is the source overall inventory: total components, LOC, jobs and programs?",
+        "What is the overall source code inventory of this mainframe application?",
         "How are components split by type and language?",
         "How is LOC split by type, and how much of it is commented versus executable code?",
         "Which are the largest source code components, and how do they compare in size?",
