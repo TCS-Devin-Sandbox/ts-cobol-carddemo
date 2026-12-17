@@ -1,0 +1,23 @@
+{
+  "question": "Which programs have the most dependencies (copybooks, calls, files)?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T17:22:54Z",
+  "dimension": 1,
+  "tables": "ProgramR2_program_summary",
+  "sql": "SELECT Program_Name, Language, copybook_count, program_call_count, file_count, (COALESCE(copybook_count, 0) + COALESCE(program_call_count, 0) + COALESCE(file_count, 0)) AS total_dependencies FROM ProgramR2_program_summary ORDER BY total_dependencies DESC, Program_Name LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a73aea08e29f41768b8787aa3ff74004",
+  "app": "CardDemo",
+  "customer": "TCS",
+  "portfolio": "WealthManagement",
+  "logged_utc": "2026-12-17T17:22:54Z",
+  "id": "20261217T172254Z-d55f35ff",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-17T17:12:11Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 0.0,
+  "redacted": 0
+}
