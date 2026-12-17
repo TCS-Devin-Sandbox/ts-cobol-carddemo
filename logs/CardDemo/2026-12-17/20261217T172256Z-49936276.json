@@ -1,0 +1,23 @@
+{
+  "question": "How complete is the source code inventory, and are there missing, unresolved, or unrecognized components, and what is the impact?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T17:22:55Z",
+  "dimension": 1,
+  "tables": "InventoryR2_Job_component_not_found,InventoryR7_Program_component_not_found,InventoryR6_Program_unresolved_references",
+  "sql": "SELECT 'Job Not Found' AS issue_type, Job_Name AS owner_name, component_name AS item, component_type AS detail, impact FROM InventoryR2_Job_component_not_found UNION ALL SELECT 'Program Not Found' AS issue_type, Program_Name AS owner_name, component_name AS item, component_type AS detail, impact FROM InventoryR7_Program_component_not_found UNION ALL SELECT 'Program Unresolved Ref' AS issue_type, Program_Name AS owner_name, reference_expression AS item, reference_type AS detail, resolution_reason AS impact FROM InventoryR6_Program_unresolved_references ORDER BY issue_type, owner_name, item LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a73aea08e29f41768b8787aa3ff74004",
+  "app": "CardDemo",
+  "customer": "TCS",
+  "portfolio": "WealthManagement",
+  "logged_utc": "2026-12-17T17:22:56Z",
+  "id": "20261217T172256Z-49936276",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-17T17:12:11Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 1.0,
+  "redacted": 0
+}

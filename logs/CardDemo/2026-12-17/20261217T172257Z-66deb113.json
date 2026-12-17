@@ -1,0 +1,23 @@
+{
+  "question": "What is the source overall inventory: total components, LOC, jobs and programs?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T17:22:56Z",
+  "dimension": 1,
+  "tables": "mf_inventory_report,JobR1_job_summary,ProgramR2_program_summary",
+  "sql": "SELECT (SELECT COUNT(*) FROM mf_inventory_report) AS total_components, (SELECT SUM(\"Total LOC\") FROM mf_inventory_report) AS total_loc, (SELECT SUM(\"Uncommented LOC\") FROM mf_inventory_report) AS uncommented_loc, (SELECT SUM(\"Commented LOC\") FROM mf_inventory_report) AS commented_loc, (SELECT COUNT(DISTINCT Job_Name) FROM JobR1_job_summary) AS total_jobs, (SELECT COUNT(DISTINCT Program_Name) FROM ProgramR2_program_summary) AS total_programs",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a73aea08e29f41768b8787aa3ff74004",
+  "app": "CardDemo",
+  "customer": "TCS",
+  "portfolio": "WealthManagement",
+  "logged_utc": "2026-12-17T17:22:57Z",
+  "id": "20261217T172257Z-66deb113",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-17T17:12:11Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 1.0,
+  "redacted": 0
+}
