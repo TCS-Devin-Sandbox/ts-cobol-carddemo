@@ -1,0 +1,23 @@
+{
+  "question": "how many jobs are there",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T05:02:08Z",
+  "dimension": 0,
+  "tables": "JobR1_job_summary,sched_jobs",
+  "sql": "SELECT (SELECT COUNT(DISTINCT Job_Name) FROM JobR1_job_summary) AS report_jobs, (SELECT COUNT(DISTINCT job_name) FROM sched_jobs) AS scheduled_jobs",
+  "brd_file": "",
+  "user": "abhinav.chandra1@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/c641040532dc4ea2a10769a92c61829f",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-17T05:02:28Z",
+  "id": "20261217T050228Z-e6b49183",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 20.0,
+  "redacted": 0
+}
