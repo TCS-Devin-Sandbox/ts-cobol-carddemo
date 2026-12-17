@@ -1,0 +1,23 @@
+{
+  "question": "from vsam AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS I want to make it a PS file, what all changes needed",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T05:21:26Z",
+  "dimension": 0,
+  "tables": "DatafilesR1_Job_program_dataset,DatafilesR4_Program_file_dependencies,cicsxref,UtilitiesrR1_Job_program_utility,SeedFilesR16_All_Dataset_Inventory",
+  "sql": "WITH jcl_refs AS (SELECT 'JCL' AS src, Job_Name AS owner, Step_Name AS step_or_tx, Program_Name AS program, ddname, dataset_name, type AS file_type, role_io AS access_or_ops, disposition AS extra FROM DatafilesR1_Job_program_dataset WHERE UPPER(dataset_name) LIKE '%ACCTDATA%VSAM%' OR UPPER(dataset_name_original) LIKE '%ACCTDATA%VSAM%'), prog_refs AS (SELECT 'COBOL' AS src, Program_Name AS owner, logical_file_name AS step_or_tx, Program_Name AS program, runtime_dd_name AS ddname, COALESCE(copybook_name, '') AS dataset_name, COALESCE(file_type, '') || '/' || COALESCE(organization, '') AS file_type, COALESCE(access_mode, '') || ' (' || COALESCE(crud_operations, '') || ')' AS access_or_ops, COALESCE(reference_location, '') AS extra FROM DatafilesR4_Program_file_dependencies WHERE UPPER(runtime_dd_name) IN ('ACCTFILE','ACCTDAT') OR UPPER(logical_file_name) LIKE '%ACCT%'), cics_refs AS (SELECT 'CICS' AS src, Transaction AS owner, Transaction AS step_or_tx, Program AS program, 'ACCTDAT' AS ddname, 'AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS' AS dataset_name, 'CICS-VSAM' AS file_type, \"VSAM File accessed & CRUD operation\" AS access_or_ops, \"Short Program description\" AS extra FROM cicsxref WHERE UPPER(\"VSAM File accessed & CRUD operation\") LIKE '%ACCTDAT%') SELECT * FROM jcl_refs UNION ALL SELECT * FROM prog_refs UNION ALL SELECT * FROM cics_refs ORDER BY src, owner, step_or_tx LIMIT 300",
+  "brd_file": "",
+  "user": "abhinav.chandra1@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/c641040532dc4ea2a10769a92c61829f",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-17T05:21:54Z",
+  "id": "20261217T052154Z-6f9a80ae",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 28.0,
+  "redacted": 0
+}
