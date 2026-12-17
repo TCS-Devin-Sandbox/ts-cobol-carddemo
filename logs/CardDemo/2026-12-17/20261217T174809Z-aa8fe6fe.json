@@ -1,0 +1,23 @@
+{
+  "question": "How is LOC split by type, and how much of it is commented versus executable code?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T17:48:02Z",
+  "dimension": 1,
+  "tables": "mf_inventory_report",
+  "sql": "SELECT \"Component Type\", COUNT(*) AS components, SUM(\"Total LOC\") AS total_loc, SUM(\"Uncommented LOC\") AS executable_loc, SUM(\"Commented LOC\") AS commented_loc, ROUND(100.0 * SUM(\"Uncommented LOC\") / NULLIF(SUM(\"Total LOC\"), 0), 1) AS executable_pct, ROUND(100.0 * SUM(\"Commented LOC\") / NULLIF(SUM(\"Total LOC\"), 0), 1) AS commented_pct FROM mf_inventory_report GROUP BY \"Component Type\" ORDER BY total_loc DESC, \"Component Type\" LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a73aea08e29f41768b8787aa3ff74004",
+  "app": "CardDemo",
+  "customer": "TCS",
+  "portfolio": "WealthManagement",
+  "logged_utc": "2026-12-17T17:48:09Z",
+  "id": "20261217T174809Z-aa8fe6fe",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-17T17:12:11Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 7.0,
+  "redacted": 0
+}
