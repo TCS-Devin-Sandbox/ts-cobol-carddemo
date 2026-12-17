@@ -1,0 +1,23 @@
+{
+  "question": "Which batch jobs make up the application, and what does each job run, step by step?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T17:22:59Z",
+  "dimension": 1,
+  "tables": "JobR2_Job_program",
+  "sql": "SELECT Job_Name, Step_Name, Proc_Name, Program_Name, entry_program FROM JobR2_Job_program ORDER BY Job_Name, Step_Name LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a73aea08e29f41768b8787aa3ff74004",
+  "app": "CardDemo",
+  "customer": "TCS",
+  "portfolio": "WealthManagement",
+  "logged_utc": "2026-12-17T17:22:59Z",
+  "id": "20261217T172259Z-e89d4493",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-17T17:12:11Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 0.0,
+  "redacted": 0
+}

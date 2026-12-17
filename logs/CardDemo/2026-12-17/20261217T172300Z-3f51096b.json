@@ -1,0 +1,23 @@
+{
+  "question": "Which components are shared by the most jobs and programs, so that changing them affects many others?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T17:23:00Z",
+  "dimension": 1,
+  "tables": "InventoryR1_Job_component_inventory,InventoryR5_Program_component_inventory",
+  "sql": "WITH j AS ( SELECT component_name, component_type, COUNT(DISTINCT Job_Name) AS job_count FROM InventoryR1_Job_component_inventory GROUP BY component_name, component_type ), p AS ( SELECT component_name, component_type, COUNT(DISTINCT Program_Name) AS program_count FROM InventoryR5_Program_component_inventory GROUP BY component_name, component_type ) SELECT COALESCE(j.component_name, p.component_name) AS component_name, COALESCE(j.component_type, p.component_type) AS component_type, COALESCE(j.job_count, 0) AS job_count, COALESCE(p.program_count, 0) AS program_count, COALESCE(j.job_count, 0) + COALESCE(p.program_count, 0) AS total_consumers FROM j FULL OUTER JOIN p ON j.component_name = p.component_name AND j.component_type = p.component_type ORDER BY total_consumers DESC, component_name LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a73aea08e29f41768b8787aa3ff74004",
+  "app": "CardDemo",
+  "customer": "TCS",
+  "portfolio": "WealthManagement",
+  "logged_utc": "2026-12-17T17:23:00Z",
+  "id": "20261217T172300Z-3f51096b",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-17T17:12:11Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 0.0,
+  "redacted": 0
+}
