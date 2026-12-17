@@ -1,0 +1,23 @@
+{
+  "question": "please tell what all files are being used in CAUP",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-17T05:19:39Z",
+  "dimension": 0,
+  "tables": "cicsxref,DatafilesR4_Program_file_dependencies,SeedFilesR4_CICS_Online_SeedFiles",
+  "sql": "WITH tx AS (SELECT Transaction, Program, \"Short Program description\" AS description, \"VSAM File accessed & CRUD operation\" AS cics_vsam_files, \"DB2 Tables accessed & CRUD operation\" AS cics_db2_tables, \"CICS Temp storage used(TSQ TDQ) & CRUD operation\" AS cics_tsq_tdq FROM cicsxref WHERE UPPER(Transaction) = 'CAUP') SELECT tx.Transaction, tx.Program, tx.description, tx.cics_vsam_files, tx.cics_db2_tables, tx.cics_tsq_tdq, f.logical_file_name, f.runtime_dd_name, f.file_type, f.access_mode, f.crud_operations, f.copybook_name, s.CICS_Resource, s.Dataset_Name, s.Access_Type FROM tx LEFT JOIN DatafilesR4_Program_file_dependencies f ON UPPER(f.Program_Name) = UPPER(tx.Program) LEFT JOIN SeedFilesR4_CICS_Online_SeedFiles s ON UPPER(s.Transaction_ID) = UPPER(tx.Transaction) OR UPPER(s.Program_Name) = UPPER(tx.Program) LIMIT 300",
+  "brd_file": "",
+  "user": "abhinav.chandra1@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/c641040532dc4ea2a10769a92c61829f",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-17T05:19:57Z",
+  "id": "20261217T051957Z-2e08ddee",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 18.0,
+  "redacted": 0
+}
