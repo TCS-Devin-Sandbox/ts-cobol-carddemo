@@ -19,8 +19,15 @@ DEFAULT_CONSUMER_GROUP = os.getenv(
     "KAFKA_CONSUMER_GROUP", "transactions-consumer-group"
 )
 
+def _parse_producer_acks(raw_value: str) -> str | int:
+    stripped = raw_value.strip()
+    if stripped in ("0", "1", "-1"):
+        return int(stripped)
+    return stripped
+
+
 PRODUCER_RETRIES = int(os.getenv("KAFKA_PRODUCER_RETRIES", "3"))
-PRODUCER_ACKS = os.getenv("KAFKA_PRODUCER_ACKS", "all")
+PRODUCER_ACKS: str | int = _parse_producer_acks(os.getenv("KAFKA_PRODUCER_ACKS", "all"))
 PRODUCER_REQUEST_TIMEOUT_MS = int(os.getenv("KAFKA_PRODUCER_REQUEST_TIMEOUT_MS", "10000"))
 PRODUCER_SEND_TIMEOUT_SEC = float(os.getenv("KAFKA_PRODUCER_SEND_TIMEOUT_SEC", "10"))
 PRODUCER_RETRY_BACKOFF_MS = int(os.getenv("KAFKA_PRODUCER_RETRY_BACKOFF_MS", "200"))
