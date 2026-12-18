@@ -284,16 +284,23 @@ def main() -> int:
         if args.reconcile_file:
             expected = load_transactions_file(args.reconcile_file).get("transactions", [])
             recon = reconcile_transactions(expected, result.valid_messages)
+            reconciled_clean = (
+                recon["reconciled"]
+                and len(result.invalid_messages) == 0
+                and len(result.malformed_messages) == 0
+            )
             print(
-                f"RECONCILIATION: reconciled={recon['reconciled']} "
+                f"RECONCILIATION: reconciled={reconciled_clean} "
                 f"published={recon['published_count']} consumed={recon['consumed_count']} "
                 f"missing={len(recon['missing_ids'])} extra={len(recon['extra_ids'])} "
                 f"duplicates={len(recon['unexpected_duplicates'])} "
                 f"mismatches={len(recon['payload_mismatches'])} "
+                f"invalid={len(result.invalid_messages)} "
+                f"malformed={len(result.malformed_messages)} "
                 f"published_amount={recon['published_total_amount']} "
                 f"consumed_amount={recon['consumed_total_amount']}"
             )
-            return 0 if recon["reconciled"] else 4
+            return 0 if reconciled_clean else 4
 
         return 0
     except BROKER_UNAVAILABLE_ERRORS:
