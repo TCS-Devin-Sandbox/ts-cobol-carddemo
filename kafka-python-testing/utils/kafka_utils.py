@@ -2,6 +2,7 @@
 
 import json
 import logging
+import math
 import time
 import uuid
 from pathlib import Path
@@ -303,6 +304,8 @@ def validate_transaction_record(record: Any) -> tuple[bool, list[str]]:
     if "amount" in record and amount is not None and amount != "":
         if isinstance(amount, bool) or not isinstance(amount, (int, float)):
             errors.append(f"Amount must be numeric, got {type(amount).__name__}: {amount!r}")
+        elif not math.isfinite(amount):
+            errors.append(f"Amount must be finite, got {amount}")
         elif amount <= 0:
             errors.append(f"Amount must be positive (> 0), got {amount}")
 
