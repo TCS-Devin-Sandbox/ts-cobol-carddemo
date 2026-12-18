@@ -1,0 +1,266 @@
+{
+  "transactions": [
+    {
+      "transaction_id": "TXN-0001",
+      "account_id": "ACC-1001",
+      "transaction_type": "CREDIT",
+      "amount": 1250.00,
+      "currency": "USD",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:00:01Z"
+    },
+    {
+      "transaction_id": "TXN-0002",
+      "account_id": "ACC-1001",
+      "transaction_type": "DEBIT",
+      "amount": 85.50,
+      "currency": "USD",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:01:12Z"
+    },
+    {
+      "transaction_id": "TXN-0003",
+      "account_id": "ACC-1002",
+      "transaction_type": "DEBIT",
+      "amount": 420.75,
+      "currency": "USD",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:02:23Z"
+    },
+    {
+      "transaction_id": "TXN-0004",
+      "account_id": "ACC-1002",
+      "transaction_type": "CREDIT",
+      "amount": 2500.00,
+      "currency": "EUR",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:03:34Z"
+    },
+    {
+      "transaction_id": "TXN-0005",
+      "account_id": "ACC-1003",
+      "transaction_type": "DEBIT",
+      "amount": 999.99,
+      "currency": "USD",
+      "status": "FAILED",
+      "timestamp": "2026-12-18T09:04:45Z"
+    },
+    {
+      "transaction_id": "TXN-0006",
+      "account_id": "ACC-1003",
+      "transaction_type": "CREDIT",
+      "amount": 310.25,
+      "currency": "GBP",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:05:56Z"
+    },
+    {
+      "transaction_id": "TXN-0007",
+      "account_id": "ACC-1004",
+      "transaction_type": "DEBIT",
+      "amount": 19.95,
+      "currency": "USD",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:07:07Z"
+    },
+    {
+      "transaction_id": "TXN-0008",
+      "account_id": "ACC-1004",
+      "transaction_type": "CREDIT",
+      "amount": 4850.75,
+      "currency": "USD",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:08:18Z"
+    },
+    {
+      "transaction_id": "TXN-0009",
+      "account_id": "ACC-1005",
+      "transaction_type": "DEBIT",
+      "amount": 150.00,
+      "currency": "EUR",
+      "status": "FAILED",
+      "timestamp": "2026-12-18T09:09:29Z"
+    },
+    {
+      "transaction_id": "TXN-0010",
+      "account_id": "ACC-1005",
+      "transaction_type": "CREDIT",
+      "amount": 745.60,
+      "currency": "EUR",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:10:40Z"
+    },
+    {
+      "transaction_id": "TXN-0011",
+      "account_id": "ACC-1006",
+      "transaction_type": "DEBIT",
+      "amount": 63.40,
+      "currency": "GBP",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:11:51Z"
+    },
+    {
+      "transaction_id": "TXN-0012",
+      "account_id": "ACC-1006",
+      "transaction_type": "CREDIT",
+      "amount": 1800.00,
+      "currency": "GBP",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:13:02Z"
+    },
+    {
+      "transaction_id": "TXN-0013",
+      "account_id": "ACC-1007",
+      "transaction_type": "DEBIT",
+      "amount": 275.30,
+      "currency": "USD",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:14:13Z"
+    },
+    {
+      "transaction_id": "TXN-0014",
+      "account_id": "ACC-1007",
+      "transaction_type": "DEBIT",
+      "amount": 1420.00,
+      "currency": "USD",
+      "status": "FAILED",
+      "timestamp": "2026-12-18T09:15:24Z"
+    },
+    {
+      "transaction_id": "TXN-0015",
+      "account_id": "ACC-1008",
+      "transaction_type": "CREDIT",
+      "amount": 95.10,
+      "currency": "USD",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:16:35Z"
+    },
+    {
+      "transaction_id": "TXN-0016",
+      "account_id": "ACC-1008",
+      "transaction_type": "DEBIT",
+      "amount": 540.00,
+      "currency": "EUR",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:17:46Z"
+    },
+    {
+      "transaction_id": "TXN-0017",
+      "account_id": "ACC-1001",
+      "transaction_type": "CREDIT",
+      "amount": 3200.50,
+      "currency": "USD",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:18:57Z"
+    },
+    {
+      "transaction_id": "TXN-0018",
+      "account_id": "ACC-1003",
+      "transaction_type": "DEBIT",
+      "amount": 12.50,
+      "currency": "USD",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:20:08Z"
+    },
+    {
+      "transaction_id": "TXN-0019",
+      "account_id": "ACC-1005",
+      "transaction_type": "CREDIT",
+      "amount": 615.85,
+      "currency": "GBP",
+      "status": "FAILED",
+      "timestamp": "2026-12-18T09:21:19Z"
+    },
+    {
+      "transaction_id": "TXN-0020",
+      "account_id": "ACC-1008",
+      "transaction_type": "DEBIT",
+      "amount": 890.00,
+      "currency": "USD",
+      "status": "SUCCESS",
+      "timestamp": "2026-12-18T09:22:30Z"
+    }
+  ],
+  "invalid_records": {
+    "malformed_json": [
+      "{\"transaction_id\": \"TXN-BAD-01\", \"amount\": ",
+      "not-a-json-payload"
+    ],
+    "missing_fields": [
+      {
+        "account_id": "ACC-9001",
+        "transaction_type": "DEBIT",
+        "amount": 50.00,
+        "currency": "USD",
+        "status": "SUCCESS"
+      },
+      {
+        "transaction_id": "TXN-MISS-02",
+        "account_id": "ACC-9002",
+        "transaction_type": "CREDIT",
+        "currency": "USD",
+        "status": "SUCCESS"
+      },
+      {
+        "transaction_id": "TXN-MISS-03",
+        "transaction_type": "DEBIT",
+        "amount": 75.00,
+        "currency": "USD"
+      }
+    ],
+    "invalid_amounts": [
+      {
+        "transaction_id": "TXN-INV-AMT-01",
+        "account_id": "ACC-9003",
+        "transaction_type": "DEBIT",
+        "amount": -50.00,
+        "currency": "USD",
+        "status": "SUCCESS"
+      },
+      {
+        "transaction_id": "TXN-INV-AMT-02",
+        "account_id": "ACC-9004",
+        "transaction_type": "CREDIT",
+        "amount": 0,
+        "currency": "USD",
+        "status": "SUCCESS"
+      },
+      {
+        "transaction_id": "TXN-INV-AMT-03",
+        "account_id": "ACC-9005",
+        "transaction_type": "DEBIT",
+        "amount": "not_a_number",
+        "currency": "USD",
+        "status": "FAILED"
+      },
+      {
+        "transaction_id": "TXN-INV-AMT-04",
+        "account_id": "ACC-9006",
+        "transaction_type": "CREDIT",
+        "amount": null,
+        "currency": "USD",
+        "status": "SUCCESS"
+      }
+    ],
+    "duplicate_ids": [
+      {
+        "transaction_id": "TXN-DUP-001",
+        "account_id": "ACC-9010",
+        "transaction_type": "DEBIT",
+        "amount": 100.00,
+        "currency": "USD",
+        "status": "SUCCESS",
+        "timestamp": "2026-12-18T10:00:00Z"
+      },
+      {
+        "transaction_id": "TXN-DUP-001",
+        "account_id": "ACC-9010",
+        "transaction_type": "DEBIT",
+        "amount": 100.00,
+        "currency": "USD",
+        "status": "SUCCESS",
+        "timestamp": "2026-12-18T10:00:05Z"
+      }
+    ]
+  }
+}
