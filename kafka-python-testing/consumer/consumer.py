@@ -118,14 +118,19 @@ class TransactionConsumer:
         max_messages: int | None = None,
         poll_timeout_ms: int = settings.CONSUMER_POLL_TIMEOUT_MS,
         max_idle_polls: int = settings.CONSUMER_MAX_IDLE_POLLS,
-        overall_timeout_sec: float = 15.0,
+        overall_timeout_sec: float | None = None,
     ) -> ConsumeResult:
         """Poll messages with bounded idle polls and overall deadline so consumption never hangs."""
         result = ConsumeResult()
         seen_ids: set[str] = set()
         idle_polls = 0
         start_time = time.monotonic()
-        deadline = start_time + overall_timeout_sec
+        effective_timeout_sec = (
+            overall_timeout_sec
+            if overall_timeout_sec is not None
+            else max(self.consumer_timeout_ms / 1000.0, 0.1)
+        )
+        deadline = start_time + effective_timeout_sec
 
         while time.monotonic() < deadline:
             if max_messages is not None and result.raw_count >= max_messages:
@@ -247,8 +252,8 @@ def main() -> int:
     parser.add_argument(
         "--timeout-sec",
         type=float,
-        default=10.0,
-        help="Overall consumption timeout in seconds.",
+        default=None,
+        help="Overall consumption timeout in seconds (defaults to KAFKA_CONSUMER_TIMEOUT_MS / 1000).",
     )
     parser.add_argument(
         "--reconcile-file",
