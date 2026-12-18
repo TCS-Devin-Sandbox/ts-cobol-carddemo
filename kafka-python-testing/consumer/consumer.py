@@ -128,9 +128,14 @@ class TransactionConsumer:
         deadline = start_time + overall_timeout_sec
 
         while time.monotonic() < deadline:
+            if max_messages is not None and result.raw_count >= max_messages:
+                break
             remaining_ms = int(max(1, (deadline - time.monotonic()) * 1000))
             effective_poll_ms = min(poll_timeout_ms, remaining_ms)
-            batches = self._consumer.poll(timeout_ms=effective_poll_ms)
+            poll_kwargs: dict[str, Any] = {"timeout_ms": effective_poll_ms}
+            if max_messages is not None:
+                poll_kwargs["max_records"] = max_messages - result.raw_count
+            batches = self._consumer.poll(**poll_kwargs)
 
             if not batches:
                 idle_polls += 1
