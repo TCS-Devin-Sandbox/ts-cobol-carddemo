@@ -273,6 +273,14 @@ def validate_transaction_record(record: Any) -> tuple[bool, list[str]]:
         if field not in record or record[field] is None or record[field] == "":
             errors.append(f"Missing or empty required field: '{field}'")
 
+    for id_field in ("transaction_id", "account_id"):
+        val = record.get(id_field)
+        if val is not None and val != "":
+            if not isinstance(val, str) or not val.strip():
+                errors.append(
+                    f"Field '{id_field}' must be a non-empty string, got {type(val).__name__}"
+                )
+
     txn_type = record.get("transaction_type")
     if txn_type is not None and txn_type != "" and txn_type not in settings.VALID_TRANSACTION_TYPES:
         errors.append(
