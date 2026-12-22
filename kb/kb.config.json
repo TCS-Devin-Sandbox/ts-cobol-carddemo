@@ -52,10 +52,6 @@
       "name": "Business",
       "tagline": "Business capability, function & process mapping",
       "questions": [
-        "What business capabilities are implemented by this application, and how many jobs map to each?",
-        "Which programs implement the most common business capability, and how many are there?",
-        "List all business rules across all programs, grouped by rule type, with their descriptions.",
-        "How many business rules are classified as validation rules vs. calculation rules?",
         "What business capabilities and functions does this mainframe application support?",
         "How are these business capabilities organized into business functions and processes?",
         "Which programs, jobs, and transactions support a selected business function?",
