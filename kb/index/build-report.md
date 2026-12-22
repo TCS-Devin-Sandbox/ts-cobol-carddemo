@@ -1,11 +1,11 @@
-# Knowledge base build report - CARDDEMO
+# Knowledge base build report - Card_Demo
 
-Customer TCS / Portfolio CardDemo / App CARDDEMO  
-Built 2026-12-22T16:08:31Z (kb 1.6.2)
+Customer TCS / Portfolio Retail Banking / App Card_Demo  
+Built 2026-12-22T17:02:15Z (kb 1.6.2)
 
 ## Reports
 
-80/80 CSVs loaded.
+84/84 CSVs loaded.
 
 | File | Status | Issues |
 |---|---|---|
@@ -15,62 +15,52 @@ Built 2026-12-22T16:08:31Z (kb 1.6.2)
 | SeedFilesR1_Potential_SeedFiles.csv | warn | 3 catalog column(s) missing |
 | UtilitiesrR1_Job_program_utility.csv | warn | 1 catalog column(s) missing |
 
+Missing catalog reports: ProgramR1_program_summary.csv, report_counts.csv
+
 - Customer_Name: expected `TCS`, found ['TCS'] - ok
-- Portfolio_Name: expected `CardDemo`, found ['CardDemo'] - ok
-- App_Name: expected `CARDDEMO`, found ['CARDDEMO'] - ok
+- Portfolio_Name: expected `Retail Banking`, found ['Retail Banking'] - ok
+- App_Name: expected `Card_Demo`, found ['Card_Demo'] - ok
 
 ## BRDs
 
-65 BRDs ({'JOB': 36, 'PROGRAM': 29}), 687 sections.
+65 BRDs ({'JOB': 36, 'PROGRAM': 29}), 1047 sections.
 
 
 ## Source index
 
-245 files, 1062 references, roots ['app'], commit `8c6b035c6df5acac65de66b30ce7dce875973020`.
+136 files, 695 references, roots ['kb/source'], commit `6c0656640e25e920dfcff83139ef366e46e38cce`.
 
 | Type | Files |
 |---|---|
 | ASM | 2 |
-| BMS | 21 |
-| BMS_COPYBOOK | 22 |
-| COBOL | 46 |
-| CONTROL | 8 |
-| COPYBOOK | 41 |
-| CSD | 5 |
-| DATA | 24 |
-| DBD | 4 |
-| DCLGEN | 3 |
-| DDL | 6 |
-| DOC | 3 |
-| JCL | 48 |
+| BMS | 17 |
+| BMS_COPYBOOK | 17 |
+| COBOL | 29 |
+| CONTROL | 1 |
+| COPYBOOK | 29 |
+| CSD | 1 |
+| JCL | 36 |
 | MACRO | 2 |
-| OTHER | 1 |
-| PLI | 1 |
 | PROC | 2 |
-| PSB | 4 |
-| SCHEDULER | 2 |
 
-Dynamic CALL/LINK/XCTL sites: 33 ({'single_candidate': 13, 'multiple_candidates': 19, 'unresolved': 1}). Scheduler: 32 job definitions, 40 dependencies. JCL symbol assignments: 9.
-
-Unresolved dynamic targets:
-- CBTRNDYN app/app-transaction-type-db2/cbl/CBTRNDYN.cbl:62 WS-PGM-NAME: no literal VALUE/MOVE/table entry for this variable in the program or its copybooks (set at run time, e.g. from COMMAREA, PARM or a file)
+Dynamic CALL/LINK/XCTL sites: 24 ({'single_candidate': 8, 'multiple_candidates': 16, 'unresolved': 0}). Scheduler: 0 job definitions, 0 dependencies. JCL symbol assignments: 5.
 
 ## Cross-check
 
 ### Programs
 
-In reports 29, in source 49, with BRD 29.
+In reports 0, in source 31, with BRD 29.
 
 - reports without source (0): -
 - reports without brd (0): -
-- source not in reports (20): CBEXPORT, CBFEECAL, CBFEEDRV, CBIMPORT, CBPAUP0C, CBTRNDYN, COACCT01, COBDATFT, COBTUPDT, CODATE01, COPAUA0C, COPAUS0C, COPAUS1C, COPAUS2C, COTRTLIC, COTRTUPC, DBUNLDGS, MVSWAIT, PAUDBLOD, PAUDBUNL
-- brd not in reports (0): -
+- source not in reports (31): CBACT01C, CBACT02C, CBACT03C, CBACT04C, CBCUS01C, CBSTM03A, CBSTM03B, CBTRN01C, CBTRN02C, CBTRN03C, COACTUPC, COACTVWC, COADM01C, COBDATFT, COBIL00C, COBSWAIT, COCRDLIC, COCRDSLC, COCRDUPC, COMEN01C, CORPT00C, COSGN00C, COTRN00C, COTRN01C, COTRN02C, COUSR00C, COUSR01C, COUSR02C, COUSR03C, CSUTLDTC, MVSWAIT
+- brd not in reports (29): CBACT01C, CBACT02C, CBACT03C, CBACT04C, CBCUS01C, CBSTM03A, CBSTM03B, CBTRN01C, CBTRN02C, CBTRN03C, COACTUPC, COACTVWC, COADM01C, COBIL00C, COBSWAIT, COCRDLIC, COCRDSLC, COCRDUPC, COMEN01C, CORPT00C, COSGN00C, COTRN00C, COTRN01C, COTRN02C, COUSR00C, COUSR01C, COUSR02C, COUSR03C, CSUTLDTC
 
 ### Jobs
 
-In reports 36, in source 50, with BRD 36.
+In reports 36, in source 37, with BRD 36.
 
 - reports without source (0): -
 - reports without brd (0): -
-- source not in reports (14): CBEXPORT, CBIMPORT, CBPAUP0J, CREADB2, CREADB21, DBPAUTP0, FEECALC, FTPJCL, LOADPADB, MNTTRDB2, MNTTRDYN, TRANEXTR, UNLDGSAM, UNLDPADB
+- source not in reports (1): FTPJCL
 - brd not in reports (0): -

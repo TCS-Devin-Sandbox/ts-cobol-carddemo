@@ -3,42 +3,137 @@
     {
       "filename": "BusinessR4_Job_business_rules.csv",
       "category": "Business",
-      "description": "Code-extracted JCL/job-level business and operational rules (e.g., DATA_REBUILD, DATA_STRUCTURE, DATA_LOAD) across batch jobs.",
+      "description": "Code-extracted JCL/job-level business and operational rules across batch jobs.",
       "grain": "one row per rule_id",
       "key_columns": [
         "rule_id"
       ],
       "column_notes": {
-        "Job_Name": "Batch JCL job name (34 distinct jobs)",
-        "rule_id": "Unique rule identifier (<JOB>-JRnnn)",
+        "Job_Name": "Batch JCL job name",
+        "rule_id": "Unique rule identifier",
         "rule_name": "Short title of the extracted rule",
-        "rule_type": "Rule classification (9 distinct types such as DATA_REBUILD, DATA_STRUCTURE, DATA_LOAD)",
+        "rule_type": "Rule classification (e.g., DATASET_PROCESSING, CONDITIONAL_EXECUTION)",
         "evidence": "JCL/utility control statement snippet supporting the rule",
         "rule_description": "Human-readable description of the job step rule",
-        "reference_location": "Source file path, line number, and JCL step"
+        "reference_location": "Source JCL step and DD reference"
+      },
+      "reviewed": true
+    },
+    {
+      "filename": "JobSummaryDetails.csv",
+      "category": "Batch Processing",
+      "description": "Consolidated per-job detail table packing job summary metrics, repository validation, complexity breakdown, business context, rules, GDGs, interfaces, components, and symbolics as semicolon-delimited key=value strings.",
+      "grain": "one row per Job_Name",
+      "key_columns": [
+        "Job_Name"
+      ],
+      "column_notes": {
+        "Job_Name": "Batch JCL job name (36 jobs)",
+        "job_summary": "Semicolon-delimited key=value summary metrics (steps, DDs, datasets, complexity, flags)",
+        "complexity_assessment": "Semicolon-delimited complexity score, rating, drivers, and dimension breakdown",
+        "business_context": "Semicolon-delimited capability, process, function, and confidence",
+        "business_rules": "Record-delimited (<R>) job-level rules",
+        "component_inventory": "Record-delimited (<R>) referenced components and statuses",
+        "symbolic_ref": "Symbolic parameter references and resolutions"
+      },
+      "reviewed": true
+    },
+    {
+      "filename": "Master_KPI_Dashboard_Catalog.csv",
+      "category": "Inventory",
+      "description": "Catalog of 220 KPI definitions across 12 domains and 3 dashboard layers with formula types, source files/columns, and aggregation rules.",
+      "grain": "one row per KPI_ID",
+      "key_columns": [
+        "KPI_ID"
+      ],
+      "column_notes": {
+        "KPI_ID": "Unique KPI catalog identifier (220 KPIs)",
+        "KPI_Name": "Descriptive KPI name",
+        "KPI_Layer": "Dashboard rollup level (3 layers, e.g., L1_EXECUTIVE_SUMMARY)",
+        "KPI_Domain": "Primary domain (12 distinct domains)",
+        "KPI_Subdomain": "Subdomain grouping (24 distinct subdomains)",
+        "KPI_Formula_Type": "Formula category (29 distinct types, e.g., ROW_COUNT)",
+        "KPI_Source_File": "Upstream CSV report used to compute the KPI",
+        "Dashboard_Usage": "BOOLEAN flag indicating dashboard visibility"
+      },
+      "reviewed": true
+    },
+    {
+      "filename": "Master_KPI_Dashboard_Execution_Log.csv",
+      "category": "Inventory",
+      "description": "Per-input-file execution audit log for the KPI dashboard generator showing file availability, rows read, KPIs generated, and validation status.",
+      "grain": "one row per Input_File",
+      "key_columns": [
+        "Input_File"
+      ],
+      "column_notes": {
+        "Run_Timestamp": "Timestamp of the KPI dashboard build run",
+        "Input_File": "Source CSV filename read by the KPI generator (39 files)",
+        "File_Available": "Y/N indicator of whether the input file was found",
+        "Rows_Read": "Number of rows read from Input_File",
+        "KPI_Count_Generated": "Number of KPI values produced from Input_File",
+        "Validation_Status": "Execution check status (e.g., PASS)"
+      },
+      "reviewed": true
+    },
+    {
+      "filename": "Master_KPI_Dashboard_Missing_Sources.csv",
+      "category": "Inventory",
+      "description": "Audit table listing any missing source CSVs and their impacted KPIs (0 rows when all required sources are present).",
+      "grain": "one row per Missing_Source_File + Impacted_KPI_ID",
+      "key_columns": [
+        "Missing_Source_File",
+        "Impacted_KPI_ID"
+      ],
+      "column_notes": {
+        "Missing_Source_File": "Expected source CSV that was not found",
+        "Impacted_KPI_ID": "KPI identifier affected by the missing source",
+        "Impacted_KPI_Name": "Name of the affected KPI",
+        "KPI_Status": "Resulting KPI status (e.g., SOURCE_NOT_AVAILABLE)"
       },
       "reviewed": true
     },
     {
       "filename": "Master_KPI_Dashboard_Values.csv",
       "category": "Inventory",
-      "description": "Pre-aggregated application KPIs across 12 domains and 3 dashboard layers with source-table lineage and evidence.",
-      "grain": "one row per KPI_ID",
+      "description": "Pre-aggregated application KPI values across 12 domains and 3 dashboard layers with source-table lineage and evidence (534 rows).",
+      "grain": "one row per (KPI_ID, KPI_Name)",
       "key_columns": [
-        "KPI_ID"
+        "KPI_ID",
+        "KPI_Name"
       ],
       "column_notes": {
-        "KPI_ID": "Unique KPI identifier (e.g., INV_001)",
-        "KPI_Name": "Descriptive metric name",
-        "KPI_Layer": "Dashboard rollup level (3 layers, e.g., L1_EXECUTIVE_SUMMARY, L2_DOMAIN_SUMMARY)",
+        "KPI_ID": "KPI catalog identifier (may repeat across breakdown rows distinguished by KPI_Name)",
+        "KPI_Name": "Descriptive metric or breakdown name",
+        "KPI_Layer": "Dashboard rollup level (3 layers)",
         "KPI_Domain": "Primary dimension/domain (12 distinct domains)",
         "KPI_Subdomain": "Subdomain grouping (24 distinct subdomains)",
         "KPI_Value": "Computed KPI value stored as text; check KPI_Value_Type before casting",
-        "KPI_Value_Type": "Logical data type of KPI_Value (4 types, e.g., Integer)",
+        "KPI_Value_Type": "Logical data type of KPI_Value",
         "KPI_Source_File": "Upstream report CSV used to compute the KPI",
-        "KPI_Aggregation_Rule": "Aggregation method applied (e.g., ROW_COUNT, SUM_NUMERIC_TEXT_FIELD)",
-        "KPI_Status": "Calculation status (3 distinct values, e.g., OK)",
-        "Dashboard_Usage": "BOOLEAN flag indicating whether the KPI is displayed on the dashboard"
+        "KPI_Status": "Calculation status (e.g., OK)",
+        "Dashboard_Usage": "BOOLEAN flag indicating dashboard display"
+      },
+      "reviewed": true
+    },
+    {
+      "filename": "ProgramLevelDetails.csv",
+      "category": "Programs",
+      "description": "Consolidated per-program detail table packing inventory summary, repository validation, components, business context, interfaces, niche/runtime dependencies, data definitions, copybooks, files, calls, rules, and complexity as delimited strings.",
+      "grain": "one row per Program_Name",
+      "key_columns": [
+        "Program_Name"
+      ],
+      "column_notes": {
+        "Program_Name": "COBOL program name (29 programs)",
+        "Language": "Source language (COBOL)",
+        "Program_Type": "Program classification (e.g., APPLICATION)",
+        "Execution_Model": "Execution mode (BATCH or ONLINE)",
+        "Entry_Program": "BOOLEAN flag indicating whether the program is an entry program",
+        "Source_File": "Relative path to program source file",
+        "inventory_summary": "Semicolon-delimited key=value summary metrics",
+        "component_inventory": "Record-delimited (<R>) referenced components",
+        "file_dependencies": "Record-delimited (<R>) file and record layout details"
       },
       "reviewed": true
     },
@@ -55,7 +150,7 @@
         "Language": "Source language (COBOL)",
         "repository_completeness_percentage": "Percentage of referenced components found in the repository",
         "cyclomatic_complexity": "Numeric cyclomatic complexity score",
-        "complexity_rating": "Categorical complexity rating (4 levels, e.g., LOW, MEDIUM, HIGH)",
+        "complexity_rating": "Categorical complexity rating (LOW, MEDIUM, HIGH, etc.)",
         "db2_used": "BOOLEAN flag for DB2 usage",
         "imsdb_used": "BOOLEAN flag for IMS DB usage",
         "idms_used": "BOOLEAN flag for IDMS usage",
@@ -65,10 +160,28 @@
       "reviewed": true
     },
     {
+      "filename": "StepLevelDetails.csv",
+      "category": "Batch Processing",
+      "description": "Per-JCL-step detail table packing step attributes, control inputs, component references, datasets, DB2/IMS/CICS usage, restart/checkpoint, and utility details across 98 step occurrences in 36 jobs.",
+      "grain": "one row per JCL step execution occurrence (including PROC-expanded steps; no unique natural key)",
+      "key_columns": [],
+      "column_notes": {
+        "Job_Name": "Batch JCL job name (36 jobs)",
+        "Step_Name": "JCL or PROC step name",
+        "Proc_Name": "Invoked PROC name or N/A",
+        "Program_Name": "Executed program or utility name",
+        "entry_program": "BOOLEAN flag indicating an application entry program",
+        "step_attributes": "Semicolon-delimited PROC, PARM, and COND attributes",
+        "datasets": "Semicolon-delimited DD and dataset details",
+        "utility": "Semicolon-delimited utility classification and SYSIN details"
+      },
+      "reviewed": true
+    },
+    {
       "filename": "field_flows.csv",
       "category": "Programs",
       "description": "Intra-program field-to-field data movement edges (MOVE, COMPUTE, etc.) extracted from COBOL source.",
-      "grain": "one row per field-to-field flow statement occurrence (asset_id, line, from_field, to_field, stmt)",
+      "grain": "one row per (asset_id, line, from_field, to_field, stmt)",
       "key_columns": [
         "asset_id",
         "line",
@@ -77,10 +190,10 @@
         "stmt"
       ],
       "column_notes": {
-        "asset_id": "Lowercase program identifier (46 distinct assets)",
+        "asset_id": "Lowercase program identifier",
         "from_field": "Source COBOL data item name",
         "to_field": "Target COBOL data item name",
-        "stmt": "COBOL statement verb causing the flow (9 distinct verbs, e.g., MOVE)",
+        "stmt": "COBOL statement verb causing the flow (e.g., MOVE)",
         "line": "Source line number in path",
         "via": "Optional intermediate construct or copybook",
         "path": "Relative repository path to the source file"
@@ -90,7 +203,7 @@
     {
       "filename": "field_refs.csv",
       "category": "Programs",
-      "description": "Aggregated COBOL field references per program, access mode (read/write/passed), and defining asset.",
+      "description": "Aggregated COBOL field references per program, access mode (read/write/passed), defining asset, and qualifier.",
       "grain": "one row per (asset_id, field, mode, defined_in, via)",
       "key_columns": [
         "asset_id",
@@ -100,9 +213,9 @@
         "via"
       ],
       "column_notes": {
-        "asset_id": "Lowercase referencing program identifier (46 distinct assets)",
+        "asset_id": "Lowercase referencing program identifier",
         "field": "Referenced COBOL data item name",
-        "mode": "Access mode (3 values: read, write, passed)",
+        "mode": "Access mode (read, write, passed)",
         "count": "Number of references of this mode in the program",
         "first_line": "First source line where this reference occurs",
         "defined_in": "Lowercase program or copybook identifier defining the field",
@@ -122,13 +235,13 @@
         "seq"
       ],
       "column_notes": {
-        "asset_id": "Lowercase program, copybook, or DCLGEN identifier (107 assets)",
+        "asset_id": "Lowercase program, copybook, or DCLGEN identifier",
         "seq": "1-based field declaration sequence number within asset_id",
         "level": "COBOL level number (01, 05, 10, 88, etc.)",
         "name": "COBOL data item name",
-        "section": "DATA DIVISION section (WORKING-STORAGE, LINKAGE, FILE, or null for copybooks/DCLGENs)",
+        "section": "DATA DIVISION section (WORKING-STORAGE, LINKAGE, FILE, or null)",
         "pic": "Raw PIC clause",
-        "pic_type": "Normalized PIC category (4 values, e.g., ALPHANUMERIC, NUMERIC, UNKNOWN)",
+        "pic_type": "Normalized PIC category",
         "length": "Logical character/digit length",
         "decimals": "Decimal places",
         "signed": "BOOLEAN flag indicating signed numeric",
@@ -151,8 +264,8 @@
         "app_id"
       ],
       "column_notes": {
-        "app_id": "Scheduler application ID (13 applications, e.g., CARDDLYCLS, CARDDLYBAT)",
-        "frequency": "Normalized run frequency (7 values, e.g., DAILY)",
+        "app_id": "Scheduler application ID (13 applications)",
+        "frequency": "Normalized run frequency (e.g., DAILY)",
         "frequency_raw": "Raw frequency string from scheduler export",
         "description": "Application group description",
         "calendar_name": "Scheduler calendar name when specified",
@@ -195,8 +308,8 @@
       ],
       "column_notes": {
         "exc_id": "Unique exception identifier (E00001..E00005)",
-        "severity": "Exception severity (2 distinct values, e.g., INFO)",
-        "exc_type": "Exception category (3 types, e.g., ORPHAN_LINE, SINGLE_SIDED_DEPENDENCY)",
+        "severity": "Exception severity (e.g., INFO)",
+        "exc_type": "Exception category (e.g., ORPHAN_LINE, SINGLE_SIDED_DEPENDENCY)",
         "app_id": "Affected scheduler application ID",
         "object_name": "Affected job or dependency ID",
         "message": "Detailed audit message",
@@ -217,7 +330,7 @@
         "app_id": "Scheduler application ID",
         "op_no": "Operation sequence number within app_id",
         "job_name": "JCL job name (or *DUMMY* for anchor operations)",
-        "workstation": "Scheduler workstation (3 values, e.g., SYSA, NOEX)",
+        "workstation": "Scheduler workstation (e.g., SYSA, NOEX)",
         "is_anchor": "Y/N indicator for dummy anchor operations",
         "anchor_type": "Anchor role (START/END) when is_anchor = Y",
         "source_ref": "Source scheduler file and line reference(s)"
@@ -233,7 +346,7 @@
         "run_id"
       ],
       "column_notes": {
-        "run_id": "Scheduler extract run identifier (CARDDEMO_SCHED_01)",
+        "run_id": "Scheduler extract run identifier",
         "scheduler_product": "Source scheduler product (OPC_TWS)",
         "layout_profile": "Parser layout profile applied",
         "source_files": "Input scheduler export file(s)",

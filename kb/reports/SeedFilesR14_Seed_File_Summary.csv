@@ -1,3 +1,4 @@
-﻿Seed_Type,Seed_Category,Total_Unique_Seeds,Total_Instances,High_Confidence_Count,Medium_Confidence_Count,Low_Confidence_Count,Manual_Review_Count
-BOUNDARY_SEED,EXTERNAL_INPUT,16,20,16,0,0,0
-ONLINE_SEED,CICS_FILE,8,24,8,0,0,0
+Seed_Type,Seed_Category,Total_Unique_Seeds,Total_Instances,High_Confidence_Count,Medium_Confidence_Count,Low_Confidence_Count,Manual_Review_Count
+CONTROL_CARD,PARAMETER,4,6,4,0,0,0
+FLAT_FILE_INPUT,TRANSACTION_DATA,19,31,19,0,0,0
+VSAM_MASTER,MASTER_DATA,14,38,14,0,0,0

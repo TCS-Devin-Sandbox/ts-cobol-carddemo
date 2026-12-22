@@ -1,12 +1,12 @@
 {
   "_comment": "Per-app knowledge base config. Edit customer/portfolio/app, source_roots, known_gaps; dimensions and sql_hints drive guided mode and SQL generation.",
   "customer": "TCS",
-  "portfolio": "CardDemo",
-  "app": "CARDDEMO",
-  "subtitle": "TCS CardDemo Inventory Explorer",
+  "portfolio": "Retail Banking",
+  "app": "Card_Demo",
+  "subtitle": "TCS Retail Banking Card_Demo Inventory Explorer",
   "repo_root": "..",
   "source_roots": [
-    "app"
+    "kb/source"
   ],
   "limits": {
     "max_rows_returned": 300,
@@ -16,9 +16,10 @@
     "max_tables_routed": 3
   },
   "known_gaps": [
-    "Report CSVs cover 29 programs and 36 jobs; the source index covers 49 programs and 50 jobs under app/ (20 programs and 14 jobs in source are not in the reports, see index/build-report.md).",
-    "Dynamic CALL/LINK/XCTL sites: 33 total (13 single_candidate, 19 multiple_candidates, 1 unresolved: CBTRNDYN app/app-transaction-type-db2/cbl/CBTRNDYN.cbl:62 WS-PGM-NAME is set at run time, see index/build-report.md).",
-    "Scheduler data comes from two sources: 32 job definitions and 40 dependencies parsed from app/scheduler/ into kb_sched_jobs/kb_sched_edges, plus OPC/TWS extract CSVs (sched_applications, sched_jobs, sched_dependencies).",
+    "Source index covers only the 136 files provided in app.zip under kb/source/ (29 COBOL programs, 2 ASM programs, 36 JCLs, 17 BMS, 17 BMS copybooks, 29 copybooks, 1 CSD, 1 CTL, 2 MACLIB, 2 PROCs; see index/build-report.md).",
+    "ProgramR1_program_summary.csv and report_counts.csv are not in the uploaded CSV pack; per-program summary metrics are in ProgramR2_program_summary.csv and ProgramLevelDetails.csv (29 COBOL programs). The 2 ASM modules (COBDATFT, MVSWAIT) are in source but have no BRDs.",
+    "One JCL member in source (FTPJCL) has no matching row in JobR1_Job_summary / BRDs (36 jobs in reports and BRDs vs 37 in source; see index/build-report.md).",
+    "No CA-7 or Control-M scheduler files are in kb/source/ (kb_sched_jobs / kb_sched_edges are empty); scheduler data comes from the OPC/TWS extract CSVs (sched_applications, sched_jobs, sched_dependencies, sched_exceptions).",
     "Business rules in the reports and BRDs are code-extracted from source, not business-validated."
   ],
   "sql_hints": [

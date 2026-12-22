@@ -1,82 +1,68 @@
 {
-  "indexed_utc": "2026-12-22T16:08:26Z",
-  "input_hash": "726851825507a8333e838ddfcec35d21438f7627389c605bfb7492b04e5108b2",
+  "indexed_utc": "2026-12-22T17:02:12Z",
+  "input_hash": "b5da1a759a5ed01c7ccb6ef6f4461db3b32feade6e639abaad19d2f2a4a9a112",
   "roots": [
-    "app"
+    "kb/source"
   ],
   "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
-  "commit": "8c6b035c6df5acac65de66b30ce7dce875973020",
+  "commit": "6c0656640e25e920dfcff83139ef366e46e38cce",
   "dirty": false,
   "sources": [
     {
       "name": "main",
       "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
-      "commit": "8c6b035c6df5acac65de66b30ce7dce875973020",
+      "commit": "6c0656640e25e920dfcff83139ef366e46e38cce",
       "dirty": false,
       "roots": [
-        "app"
+        "kb/source"
       ],
       "ref": null,
-      "file_count": 245
+      "file_count": 136
     }
   ],
-  "file_count": 245,
-  "ref_count": 1062,
+  "file_count": 136,
+  "ref_count": 695,
   "files_by_type": {
     "ASM": 2,
-    "BMS": 21,
-    "BMS_COPYBOOK": 22,
-    "COBOL": 46,
-    "CONTROL": 8,
-    "COPYBOOK": 41,
-    "CSD": 5,
-    "DATA": 24,
-    "DBD": 4,
-    "DCLGEN": 3,
-    "DDL": 6,
-    "DOC": 3,
-    "JCL": 48,
+    "BMS": 17,
+    "BMS_COPYBOOK": 17,
+    "COBOL": 29,
+    "CONTROL": 1,
+    "COPYBOOK": 29,
+    "CSD": 1,
+    "JCL": 36,
     "MACRO": 2,
-    "OTHER": 1,
-    "PLI": 1,
-    "PROC": 2,
-    "PSB": 4,
-    "SCHEDULER": 2
+    "PROC": 2
   },
   "refs_by_kind": {
-    "CALL": 64,
-    "CALL_DYNAMIC": 2,
-    "CICS_FILE": 58,
-    "CICS_LINK_DYNAMIC": 1,
-    "CICS_MAPSET": 47,
-    "CICS_TRANSID": 24,
+    "CALL": 30,
+    "CICS_FILE": 51,
+    "CICS_MAPSET": 37,
+    "CICS_TRANSID": 20,
     "CICS_XCTL": 2,
-    "CICS_XCTL_DYNAMIC": 30,
-    "COPY": 347,
-    "DSN": 235,
-    "EXEC_PGM": 121,
+    "CICS_XCTL_DYNAMIC": 24,
+    "COPY": 240,
+    "DSN": 123,
+    "EXEC_PGM": 98,
     "EXEC_PROC": 4,
-    "FILE_ASSIGN": 57,
+    "FILE_ASSIGN": 36,
     "PROC_DSN": 12,
-    "SQL_INCLUDE": 12,
-    "SQL_TABLE": 15,
-    "TRAN_PROGRAM": 25,
-    "USES_DBD": 6
+    "TRAN_PROGRAM": 18
   },
-  "dynamic_sites": 33,
+  "dynamic_sites": 24,
   "dynamic_resolution": {
-    "single_candidate": 13,
-    "multiple_candidates": 19,
-    "unresolved": 1
+    "single_candidate": 8,
+    "multiple_candidates": 16,
+    "unresolved": 0
   },
   "scheduler": {
-    "jobs": 32,
-    "edges": 40
+    "jobs": 0,
+    "edges": 0
   },
-  "jcl_symbols": 9,
+  "jcl_symbols": 5,
   "interfaces": {
-    "linkage_params": 37,
-    "call_args": 281,
-    "field_maps": 95
+    "linkage_params": 22,
+    "call_args": 90,
+    "field_maps": 90
   }
 }
