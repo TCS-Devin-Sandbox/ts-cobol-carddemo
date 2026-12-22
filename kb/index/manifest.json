@@ -1,14 +1,14 @@
 {
   "kb_version": "1.6.2",
-  "built_utc": "2026-12-22T16:08:31Z",
+  "built_utc": "2026-12-22T17:02:15Z",
   "app": {
     "customer": "TCS",
-    "portfolio": "CardDemo",
-    "app": "CARDDEMO"
+    "portfolio": "Retail Banking",
+    "app": "Card_Demo"
   },
   "reports": {
-    "csv_count": 80,
-    "tables_loaded": 80,
+    "csv_count": 84,
+    "tables_loaded": 84,
     "warnings": [
       "BusinessR1_Job_business_context.csv: 1 column(s) not in catalog",
       "BusinessR2_Program_business_context.csv: 1 column(s) not in catalog",
@@ -16,7 +16,7 @@
       "SeedFilesR1_Potential_SeedFiles.csv: 3 catalog column(s) missing",
       "UtilitiesrR1_Job_program_utility.csv: 1 catalog column(s) missing"
     ],
-    "loaded_utc": "2026-12-22T16:08:25Z"
+    "loaded_utc": "2026-12-22T17:02:10Z"
   },
   "brds": {
     "count": 65,
@@ -24,142 +24,156 @@
       "JOB": 36,
       "PROGRAM": 29
     },
-    "sections": 687,
-    "loaded_utc": "2026-12-22T15:57:21Z"
+    "sections": 1047,
+    "loaded_utc": "2026-12-22T17:02:11Z"
   },
   "source": {
     "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
-    "commit": "8c6b035c6df5acac65de66b30ce7dce875973020",
+    "commit": "6c0656640e25e920dfcff83139ef366e46e38cce",
     "dirty": false,
     "roots": [
-      "app"
+      "kb/source"
     ],
-    "file_count": 245,
-    "ref_count": 1062,
+    "file_count": 136,
+    "ref_count": 695,
     "files_by_type": {
       "ASM": 2,
-      "BMS": 21,
-      "BMS_COPYBOOK": 22,
-      "COBOL": 46,
-      "CONTROL": 8,
-      "COPYBOOK": 41,
-      "CSD": 5,
-      "DATA": 24,
-      "DBD": 4,
-      "DCLGEN": 3,
-      "DDL": 6,
-      "DOC": 3,
-      "JCL": 48,
+      "BMS": 17,
+      "BMS_COPYBOOK": 17,
+      "COBOL": 29,
+      "CONTROL": 1,
+      "COPYBOOK": 29,
+      "CSD": 1,
+      "JCL": 36,
       "MACRO": 2,
-      "OTHER": 1,
-      "PLI": 1,
-      "PROC": 2,
-      "PSB": 4,
-      "SCHEDULER": 2
+      "PROC": 2
     },
-    "indexed_utc": "2026-12-22T16:08:26Z",
+    "indexed_utc": "2026-12-22T17:02:12Z",
     "sources": [
       {
         "name": "main",
         "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
-        "commit": "8c6b035c6df5acac65de66b30ce7dce875973020",
+        "commit": "6c0656640e25e920dfcff83139ef366e46e38cce",
         "dirty": false,
         "roots": [
-          "app"
+          "kb/source"
         ],
         "ref": null,
-        "file_count": 245
+        "file_count": 136
       }
     ],
     "refs_by_kind": {
-      "CALL": 64,
-      "CALL_DYNAMIC": 2,
-      "CICS_FILE": 58,
-      "CICS_LINK_DYNAMIC": 1,
-      "CICS_MAPSET": 47,
-      "CICS_TRANSID": 24,
+      "CALL": 30,
+      "CICS_FILE": 51,
+      "CICS_MAPSET": 37,
+      "CICS_TRANSID": 20,
       "CICS_XCTL": 2,
-      "CICS_XCTL_DYNAMIC": 30,
-      "COPY": 347,
-      "DSN": 235,
-      "EXEC_PGM": 121,
+      "CICS_XCTL_DYNAMIC": 24,
+      "COPY": 240,
+      "DSN": 123,
+      "EXEC_PGM": 98,
       "EXEC_PROC": 4,
-      "FILE_ASSIGN": 57,
+      "FILE_ASSIGN": 36,
       "PROC_DSN": 12,
-      "SQL_INCLUDE": 12,
-      "SQL_TABLE": 15,
-      "TRAN_PROGRAM": 25,
-      "USES_DBD": 6
+      "TRAN_PROGRAM": 18
     },
-    "dynamic_sites": 33,
+    "dynamic_sites": 24,
     "dynamic_resolution": {
-      "single_candidate": 13,
-      "multiple_candidates": 19,
-      "unresolved": 1
+      "single_candidate": 8,
+      "multiple_candidates": 16,
+      "unresolved": 0
     },
     "scheduler": {
-      "jobs": 32,
-      "edges": 40
+      "jobs": 0,
+      "edges": 0
     },
-    "jcl_symbols": 9
+    "jcl_symbols": 5
   },
   "crosscheck": {
-    "program_table": "ProgramR1_program_summary",
+    "program_table": null,
     "job_table": "JobR1_job_summary",
     "programs": {
-      "in_reports": 29,
-      "in_source": 49,
+      "in_reports": 0,
+      "in_source": 31,
       "with_brd": 29,
       "reports_without_source": [],
       "reports_without_brd": [],
       "source_not_in_reports": [
-        "CBEXPORT",
-        "CBFEECAL",
-        "CBFEEDRV",
-        "CBIMPORT",
-        "CBPAUP0C",
-        "CBTRNDYN",
-        "COACCT01",
+        "CBACT01C",
+        "CBACT02C",
+        "CBACT03C",
+        "CBACT04C",
+        "CBCUS01C",
+        "CBSTM03A",
+        "CBSTM03B",
+        "CBTRN01C",
+        "CBTRN02C",
+        "CBTRN03C",
+        "COACTUPC",
+        "COACTVWC",
+        "COADM01C",
         "COBDATFT",
-        "COBTUPDT",
-        "CODATE01",
-        "COPAUA0C",
-        "COPAUS0C",
-        "COPAUS1C",
-        "COPAUS2C",
-        "COTRTLIC",
-        "COTRTUPC",
-        "DBUNLDGS",
-        "MVSWAIT",
-        "PAUDBLOD",
-        "PAUDBUNL"
+        "COBIL00C",
+        "COBSWAIT",
+        "COCRDLIC",
+        "COCRDSLC",
+        "COCRDUPC",
+        "COMEN01C",
+        "CORPT00C",
+        "COSGN00C",
+        "COTRN00C",
+        "COTRN01C",
+        "COTRN02C",
+        "COUSR00C",
+        "COUSR01C",
+        "COUSR02C",
+        "COUSR03C",
+        "CSUTLDTC",
+        "MVSWAIT"
       ],
-      "brd_not_in_reports": []
+      "brd_not_in_reports": [
+        "CBACT01C",
+        "CBACT02C",
+        "CBACT03C",
+        "CBACT04C",
+        "CBCUS01C",
+        "CBSTM03A",
+        "CBSTM03B",
+        "CBTRN01C",
+        "CBTRN02C",
+        "CBTRN03C",
+        "COACTUPC",
+        "COACTVWC",
+        "COADM01C",
+        "COBIL00C",
+        "COBSWAIT",
+        "COCRDLIC",
+        "COCRDSLC",
+        "COCRDUPC",
+        "COMEN01C",
+        "CORPT00C",
+        "COSGN00C",
+        "COTRN00C",
+        "COTRN01C",
+        "COTRN02C",
+        "COUSR00C",
+        "COUSR01C",
+        "COUSR02C",
+        "COUSR03C",
+        "CSUTLDTC"
+      ]
     },
     "jobs": {
       "in_reports": 36,
-      "in_source": 50,
+      "in_source": 37,
       "with_brd": 36,
       "reports_without_source": [],
       "reports_without_brd": [],
       "source_not_in_reports": [
-        "CBEXPORT",
-        "CBIMPORT",
-        "CBPAUP0J",
-        "CREADB2",
-        "CREADB21",
-        "DBPAUTP0",
-        "FEECALC",
-        "FTPJCL",
-        "LOADPADB",
-        "MNTTRDB2",
-        "MNTTRDYN",
-        "TRANEXTR",
-        "UNLDGSAM",
-        "UNLDPADB"
+        "FTPJCL"
       ],
       "brd_not_in_reports": []
     }
   },
-  "fingerprint": "d4f9d67e7e7ee2ea5dcb4d35210fdb1f130eb7cdec5e4cfe209d72d41f7ac934"
+  "fingerprint": "7cfd87f8402e68eff59db5b5ec6d35cb8f47d8826c668fd87a3e96822874384e"
 }

@@ -1,1 +1,2 @@
-Customer_Name,Portfolio_Name,App_Name,Job_Name,reference_type,reference_expression,reference_location,resolution_reason
+﻿Customer_Name,Portfolio_Name,App_Name,Job_Name,reference_type,reference_expression,reference_location,resolution_reason
+TCS,Retail Banking,Card_Demo,READCUST,N/A,&SYUID,"//READCUST JOB 'Read Customer Data file',CLASS=A,MSGCLASS=0, // NOTIFY=&SYUID","No SET, PROC default or EXEC override value supplied"

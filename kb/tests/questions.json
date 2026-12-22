@@ -11,7 +11,7 @@
     {
       "id": "programs-count",
       "question": "How many programs are in the program summary?",
-      "sql": "SELECT count(*) AS n FROM ProgramR1_program_summary",
+      "sql": "SELECT count(*) AS n FROM ProgramR2_program_summary",
       "expect": {
         "equals": 29
       }
@@ -25,33 +25,34 @@
       }
     },
     {
-      "id": "controlm-jobs",
-      "question": "How many jobs are defined in Control-M?",
-      "sql": "SELECT count(*) AS n FROM kb_sched_jobs WHERE scheduler = 'CONTROLM'",
+      "id": "sched-applications-count",
+      "question": "How many OPC/TWS scheduler applications are in sched_applications?",
+      "sql": "SELECT count(*) AS n FROM sched_applications",
       "expect": {
-        "equals": 15
+        "equals": 13
       }
     },
     {
-      "id": "closefil-successors",
-      "question": "Which jobs does CLOSEFIL trigger in CA-7?",
-      "sql": "SELECT DISTINCT to_job FROM kb_sched_edges WHERE scheduler = 'CA7' AND from_job = 'CLOSEFIL' ORDER BY 1",
+      "id": "sched-posttran-successors",
+      "question": "Which job runs after POSTTRAN in the OPC/TWS schedule?",
+      "sql": "SELECT DISTINCT to_job FROM sched_dependencies WHERE from_job = 'POSTTRAN' ORDER BY 1",
       "expect": {
+        "rows": 1,
         "contains": [
-          "CBPAUP0J",
-          "TRANTYPE",
-          "READACCT"
+          "INTCALC"
         ]
       }
     },
     {
-      "id": "copaus1c-link",
-      "question": "Which program does COPAUS1C LINK to dynamically?",
-      "sql": "SELECT callee FROM kb_v_call_graph WHERE caller = 'COPAUS1C' AND kind = 'CICS_LINK_DYNAMIC'",
+      "id": "cocrdlic-xctl",
+      "question": "Which programs does COCRDLIC XCTL to dynamically?",
+      "sql": "SELECT DISTINCT callee FROM kb_v_call_graph WHERE caller = 'COCRDLIC' AND kind = 'CICS_XCTL_DYNAMIC' ORDER BY 1",
       "expect": {
-        "rows": 1,
+        "min_rows": 3,
         "contains": [
-          "COPAUS2C"
+          "COCRDSLC",
+          "COCRDUPC",
+          "COMEN01C"
         ]
       }
     },
@@ -77,12 +78,10 @@
     },
     {
       "id": "unresolved-dynamic",
-      "question": "Which dynamic call targets cannot be resolved statically?",
+      "question": "Are there any unresolved dynamic call targets in kb/source/?",
       "sql": "SELECT member, variable, reason FROM kb_dynamic_targets WHERE resolution = 'unresolved'",
       "expect": {
-        "contains": [
-          "WS-PGM-NAME"
-        ]
+        "rows": 0
       }
     },
     {
@@ -214,7 +213,7 @@
         "contains": [
           "INTCALC",
           "TRANREPT",
-          "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+          "STEP15"
         ]
       }
     },
@@ -229,7 +228,8 @@
       "expect": {
         "rows": 3,
         "contains": [
-          "STEP05R.PRC001",
+          "STEP05R",
+          "REPROC",
           "STEP10R",
           "CBTRN03C"
         ]
@@ -264,23 +264,20 @@
         "rows": 1,
         "contains": [
           "LOW",
-          "1 steps | 7 datasets | 4 VSAM | 1 GDG(+1)"
+          "VSAM Dataset (4 x 2 = 8)",
+          "GDG Dataset (1 x 2 = 2)"
         ]
       }
     },
     {
       "id": "job-explorer-posttran-programs",
       "question": "Job Explorer 5: how complex are POSTTRAN's programs?",
-      "job": {
-        "view": "complexity",
-        "section": "programs",
-        "name": "POSTTRAN"
-      },
+      "sql": "SELECT p.Program_Name AS program, p.Language AS language, p.cyclomatic_complexity, p.complexity_rating FROM (SELECT DISTINCT Program_Name FROM JobR2_Job_program WHERE Job_Name = 'POSTTRAN') r JOIN ProgramR2_program_summary p ON p.Program_Name = r.Program_Name",
       "expect": {
         "rows": 1,
         "contains": [
           "CBTRN02C",
-          "VERY_HIGH"
+          "HIGH"
         ]
       }
     }
