@@ -1,0 +1,23 @@
+{
+  "question": "What business capabilities and functions does this mainframe application support?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-22T19:23:15Z",
+  "dimension": 2,
+  "tables": "BusinessR1_Job_business_context, BusinessR2_Program_business_context, cicsxref",
+  "sql": "WITH jc AS (SELECT business_capability AS cap, any_value(\"Process Group\") AS pg, count(DISTINCT Job_Name) AS jobs, count(DISTINCT business_process) AS j_procs, count(DISTINCT business_function) AS j_funcs FROM BusinessR1_Job_business_context WHERE business_capability IS NOT NULL GROUP BY 1), pc AS (SELECT business_capability AS cap, any_value(\"Process Group\") AS pg, count(DISTINCT Program_Name) AS programs, count(DISTINCT business_process) AS p_procs, count(DISTINCT business_function) AS p_funcs FROM BusinessR2_Program_business_context WHERE business_capability IS NOT NULL GROUP BY 1), tc AS (SELECT b.business_capability AS cap, count(DISTINCT c.Transaction) AS transactions FROM cicsxref c JOIN BusinessR2_Program_business_context b ON upper(b.Program_Name) = upper(c.Program) WHERE b.business_capability IS NOT NULL GROUP BY 1), all_procs AS (SELECT business_capability AS cap, count(DISTINCT business_process) AS processes, count(DISTINCT business_function) AS functions FROM (SELECT business_capability, business_process, business_function FROM BusinessR1_Job_business_context UNION SELECT business_capability, business_process, business_function FROM BusinessR2_Program_business_context) WHERE business_capability IS NOT NULL GROUP BY 1), merged AS (SELECT coalesce(jc.cap, pc.cap) AS capability, coalesce(jc.pg, pc.pg) AS process_group, coalesce(ap.processes, 0) AS processes, coalesce(ap.functions, 0) AS functions, coalesce(jc.jobs, 0) AS jobs, coalesce(pc.programs, 0) AS programs, coalesce(tc.transactions, 0) AS transactions FROM jc FULL OUTER JOIN pc ON jc.cap = pc.cap LEFT JOIN tc ON tc.cap = coalesce(jc.cap, pc.cap) LEFT JOIN all_procs ap ON ap.cap = coalesce(jc.cap, pc.cap)) SELECT row_number() OVER (ORDER BY CASE WHEN capability = 'N/A' THEN 1 ELSE 0 END, (jobs + programs) DESC, capability) AS n, capability, process_group, processes, functions, jobs, programs, transactions FROM merged ORDER BY n LIMIT 300\nWITH all_rows AS (SELECT business_capability, business_process, business_function FROM BusinessR1_Job_business_context UNION ALL SELECT business_capability, business_process, business_function FROM BusinessR2_Program_business_context) SELECT count(DISTINCT business_capability) FILTER (WHERE business_capability IS NOT NULL AND business_capability <> 'N/A') AS capabilities, count(DISTINCT business_process) FILTER (WHERE business_process IS NOT NULL AND business_process <> 'N/A') AS processes, count(DISTINCT business_function) FILTER (WHERE business_function IS NOT NULL AND business_function <> 'N/A') AS functions, (SELECT count(DISTINCT Job_Name) FROM BusinessR1_Job_business_context) AS jobs, (SELECT count(DISTINCT Program_Name) FROM BusinessR2_Program_business_context) AS programs FROM all_rows\nWITH u AS (SELECT business_capability AS capability, business_process, business_function FROM BusinessR1_Job_business_context UNION SELECT business_capability AS capability, business_process, business_function FROM BusinessR2_Program_business_context) SELECT capability, string_agg(DISTINCT business_process, ' | ' ORDER BY business_process) AS processes, string_agg(DISTINCT business_function, ' | ' ORDER BY business_function) AS functions FROM u WHERE capability IS NOT NULL GROUP BY 1 ORDER BY 1 LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/fbe8aaba186740b5b9b5ccee80ead5ba",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-22T19:23:26Z",
+  "id": "20261222T192326Z-dce4b74d",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 11.0,
+  "redacted": 0
+}
