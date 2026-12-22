@@ -1,0 +1,23 @@
+{
+  "question": "How does Account Management interact with other business functions, applications, and data?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-22T18:56:33Z",
+  "dimension": 2,
+  "tables": "ProgramR4_Program_program_calls, BusinessR2_Program_business_context, DatafilesR1_Job_program_dataset, BusinessR1_Job_business_context, DatafilesR4_Program_file_dependencies, InterfacesR1_Job_interface_inventory, InterfacesR2_Program_interface_inventory, sched_dependencies",
+  "sql": "SELECT CASE WHEN upper(bc.business_capability) = 'ACCOUNT MANAGEMENT' THEN 'OUTBOUND' ELSE 'INBOUND' END AS direction, c.Program_Name AS caller, bc.business_capability AS caller_capability, c.called_program AS callee, coalesce(bt.business_capability, 'External/Unclassified') AS other_capability, c.call_type, c.static_dynamic FROM ProgramR4_Program_program_calls c LEFT JOIN BusinessR2_Program_business_context bc ON bc.Program_Name = c.Program_Name LEFT JOIN BusinessR2_Program_business_context bt ON bt.Program_Name = c.called_program WHERE (upper(bc.business_capability) = 'ACCOUNT MANAGEMENT' AND coalesce(upper(bt.business_capability), '') <> 'ACCOUNT MANAGEMENT') OR (upper(bt.business_capability) = 'ACCOUNT MANAGEMENT' AND coalesce(upper(bc.business_capability), '') <> 'ACCOUNT MANAGEMENT') ORDER BY direction, caller, callee LIMIT 300\nWITH d AS (SELECT d.Job_Name, b.business_capability AS cap, coalesce(d.gdg_name, regexp_replace(d.dataset_name, '\\([+-]?[0-9]+\\)$', '')) AS ds, d.role_io FROM DatafilesR1_Job_program_dataset d JOIN BusinessR1_Job_business_context b ON b.Job_Name = d.Job_Name WHERE d.dataset_name IS NOT NULL AND d.role_io IN ('INPUT', 'OUTPUT', 'I-O')) SELECT a.ds AS dataset, string_agg(DISTINCT a.role_io, ', ') AS this_cap_role, o.cap AS other_capability, string_agg(DISTINCT o.Job_Name, ', ') AS other_jobs, string_agg(DISTINCT o.role_io, ', ') AS other_role FROM d a JOIN d o ON o.ds = a.ds AND coalesce(upper(o.cap), '') <> 'ACCOUNT MANAGEMENT' WHERE upper(a.cap) = 'ACCOUNT MANAGEMENT' GROUP BY 1, 3 ORDER BY 1, 3 LIMIT 300\nSELECT f.Program_Name AS program, f.logical_file_name, f.runtime_dd_name AS ddname, f.file_type, f.organization, string_agg(DISTINCT f.crud_operations, ', ') AS crud_operations FROM DatafilesR4_Program_file_dependencies f JOIN BusinessR2_Program_business_context b ON b.Program_Name = f.Program_Name WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1, 2, 3, 4, 5 ORDER BY 1, 2 LIMIT 300\nSELECT 'JOB' AS artifact_type, i.Job_Name AS artifact, i.interface_type, i.interface_relationship, i.reference FROM InterfacesR1_Job_interface_inventory i JOIN BusinessR1_Job_business_context b ON b.Job_Name = i.Job_Name WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' UNION ALL SELECT 'PROGRAM', i.Program_Name, i.interface_type, i.interface_relationship, i.reference FROM InterfacesR2_Program_interface_inventory i JOIN BusinessR2_Program_business_context b ON b.Program_Name = i.Program_Name WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' ORDER BY 1, 2, 3 LIMIT 300\nSELECT CASE WHEN upper(bf.business_capability) = 'ACCOUNT MANAGEMENT' THEN 'DOWNSTREAM' ELSE 'UPSTREAM' END AS direction, CASE WHEN upper(bf.business_capability) = 'ACCOUNT MANAGEMENT' THEN s.from_job ELSE s.to_job END AS this_job, CASE WHEN upper(bf.business_capability) = 'ACCOUNT MANAGEMENT' THEN s.to_job ELSE s.from_job END AS other_job, coalesce(CASE WHEN upper(bf.business_capability) = 'ACCOUNT MANAGEMENT' THEN bt.business_capability ELSE bf.business_capability END, 'Unclassified') AS other_capability, s.dep_type FROM sched_dependencies s LEFT JOIN BusinessR1_Job_business_context bf ON bf.Job_Name = s.from_job LEFT JOIN BusinessR1_Job_business_context bt ON bt.Job_Name = s.to_job WHERE s.from_job NOT LIKE '*%' AND s.to_job NOT LIKE '*%' AND ((upper(bf.business_capability) = 'ACCOUNT MANAGEMENT' AND coalesce(upper(bt.business_capability), '') <> 'ACCOUNT MANAGEMENT') OR (upper(bt.business_capability) = 'ACCOUNT MANAGEMENT' AND coalesce(upper(bf.business_capability), '') <> 'ACCOUNT MANAGEMENT')) ORDER BY 1, 2, 3 LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/ed095c7c0c6a457f8acd91891c9450fd",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-22T18:56:35Z",
+  "id": "20261222T185635Z-910419ba",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 2.0,
+  "redacted": 0
+}
