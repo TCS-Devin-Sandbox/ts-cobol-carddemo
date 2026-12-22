@@ -50,12 +50,16 @@
     },
     {
       "name": "Business",
+      "title": "🏢 Business Explorer",
+      "heading": "Understand Your Business Capabilities, One Capability at a Time",
+      "description": "Select a business capability, then explore its supporting components, execution flow, interactions, and modernization impact — all for the same capability.",
       "tagline": "Business capability, function & process mapping",
+      "explorer": "business",
       "questions": [
         "What business capabilities and functions does this mainframe application support?",
-        "How are these business capabilities organized into business functions and processes?",
-        "Which programs, jobs, and transactions support a selected business function?",
-        "How does the selected business process interact with other functions, applications, and data?",
+        "Which programs, jobs, and transactions support <CAPABILITY>?",
+        "How do these programs, jobs, and transactions work together to execute <CAPABILITY>?",
+        "How does <CAPABILITY> interact with other business functions, applications, and data?",
         "Which business capabilities are most affected by the application's technical dependencies and modernization challenges?"
       ]
     },
