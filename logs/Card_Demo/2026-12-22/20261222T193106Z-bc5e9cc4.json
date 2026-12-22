@@ -1,0 +1,23 @@
+{
+  "question": "How do these jobs, programs, and transactions work together to execute Account Management?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-22T19:31:05Z",
+  "dimension": 2,
+  "tables": "BusinessR1_Job_business_context, BusinessR2_Program_business_context, JobR2_Job_program, JobR3_Job_step_control, ProgramR4_Program_program_calls, Online_ResourcesR1_Program_transaction_dependencies, sched_jobs, sched_dependencies, BusinessR3_Program_business_rules",
+  "sql": "WITH cap_jobs AS (SELECT DISTINCT Job_Name FROM BusinessR1_Job_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT' UNION SELECT DISTINCT r.Job_Name FROM JobR2_Job_program r JOIN BusinessR2_Program_business_context b ON upper(b.Program_Name) = upper(r.Program_Name) WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT'), ctrl AS (SELECT Job_Name, Step_Name, string_agg(DISTINCT conditions, ' | ') AS conditions, string_agg(DISTINCT parm, ' | ') AS parm FROM JobR3_Job_step_control GROUP BY 1, 2) SELECT r.Job_Name AS job, row_number() OVER (PARTITION BY r.Job_Name ORDER BY r.rowid) AS seq, r.Step_Name AS step, r.Proc_Name AS proc, r.Program_Name AS program, ctrl.conditions, ctrl.parm FROM JobR2_Job_program r JOIN cap_jobs cj ON cj.Job_Name = r.Job_Name LEFT JOIN ctrl ON ctrl.Job_Name = r.Job_Name AND ctrl.Step_Name = r.Step_Name ORDER BY r.Job_Name, r.rowid LIMIT 300\nWITH cap_progs AS (SELECT DISTINCT Program_Name FROM BusinessR2_Program_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT') SELECT c.Program_Name AS caller, bc.business_capability AS caller_capability, c.called_program AS callee, bt.business_capability AS callee_capability, c.call_type, c.static_dynamic, c.called_component_category AS category FROM ProgramR4_Program_program_calls c LEFT JOIN BusinessR2_Program_business_context bc ON bc.Program_Name = c.Program_Name LEFT JOIN BusinessR2_Program_business_context bt ON bt.Program_Name = c.called_program WHERE c.Program_Name IN (SELECT Program_Name FROM cap_progs) OR c.called_program IN (SELECT Program_Name FROM cap_progs) ORDER BY c.Program_Name, c.called_program LIMIT 300\nSELECT o.Program_Name AS program, o.transactions, o.navigation_type, o.target_object, o.commarea_used, o.commarea_length, o.maps_sent, o.maps_received, o.cics_files, o.td_queues, o.ts_queues FROM Online_ResourcesR1_Program_transaction_dependencies o JOIN BusinessR2_Program_business_context b ON b.Program_Name = o.Program_Name WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' AND o.cics_used = true ORDER BY o.Program_Name LIMIT 300\nWITH cap_jobs AS (SELECT DISTINCT Job_Name FROM BusinessR1_Job_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT'), pred AS (SELECT to_job, string_agg(DISTINCT from_job, ', ') AS predecessors FROM sched_dependencies WHERE from_job NOT LIKE '*%' GROUP BY 1), succ AS (SELECT from_job, string_agg(DISTINCT to_job, ', ') AS successors FROM sched_dependencies WHERE to_job NOT LIKE '*%' GROUP BY 1) SELECT j.app_id AS schedule, j.op_no, j.job_name AS job, pred.predecessors, succ.successors FROM sched_jobs j JOIN cap_jobs cj ON cj.Job_Name = j.job_name LEFT JOIN pred ON pred.to_job = j.job_name LEFT JOIN succ ON succ.from_job = j.job_name ORDER BY j.app_id, j.op_no LIMIT 300\nSELECT r.Program_Name AS program, r.rule_type, count(*) AS rule_count FROM BusinessR3_Program_business_rules r JOIN BusinessR2_Program_business_context b ON b.Program_Name = r.Program_Name WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1, 2 ORDER BY 1, 3 DESC LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/fbe8aaba186740b5b9b5ccee80ead5ba",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-22T19:31:06Z",
+  "id": "20261222T193106Z-bc5e9cc4",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 1.0,
+  "redacted": 0
+}
