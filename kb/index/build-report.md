@@ -1,7 +1,7 @@
 # Knowledge base build report - CARDDEMO
 
 Customer TCS / Portfolio CardDemo / App CARDDEMO  
-Built 2026-12-03T16:04:04Z (kb 1.2.0)
+Built 2026-12-22T16:08:31Z (kb 1.6.2)
 
 ## Reports
 
@@ -26,7 +26,7 @@ Built 2026-12-03T16:04:04Z (kb 1.2.0)
 
 ## Source index
 
-245 files, 1062 references, roots ['app'], commit `15bc5ef2045e0fee24ee2f7778e20e26c60e9005`.
+245 files, 1062 references, roots ['app'], commit `8c6b035c6df5acac65de66b30ce7dce875973020`.
 
 | Type | Files |
 |---|---|
