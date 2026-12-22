@@ -1,0 +1,23 @@
+{
+  "question": "How are these business capabilities organized into business functions and processes?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-22T18:23:02Z",
+  "dimension": 2,
+  "tables": "BusinessR1_Job_business_context,BusinessR2_Program_business_context",
+  "sql": "WITH job_hier AS (SELECT business_capability, \"Process Group\" AS process_group, business_process, COUNT(DISTINCT business_function) AS job_functions, COUNT(DISTINCT Job_Name) AS job_count, STRING_AGG(DISTINCT business_function, ' | ' ORDER BY business_function) AS job_function_list FROM BusinessR1_Job_business_context GROUP BY business_capability, \"Process Group\", business_process), prog_hier AS (SELECT business_capability, \"Process Group\" AS process_group, business_process, COUNT(DISTINCT business_function) AS prog_functions, COUNT(DISTINCT Program_Name) AS program_count, STRING_AGG(DISTINCT business_function, ' | ' ORDER BY business_function) AS prog_function_list FROM BusinessR2_Program_business_context GROUP BY business_capability, \"Process Group\", business_process) SELECT COALESCE(j.business_capability, p.business_capability) AS business_capability, COALESCE(j.process_group, p.process_group) AS process_group, COALESCE(j.business_process, p.business_process) AS business_process, COALESCE(j.job_count, 0) AS job_count, COALESCE(p.program_count, 0) AS program_count, COALESCE(j.job_functions, 0) AS job_functions, COALESCE(p.prog_functions, 0) AS prog_functions, j.job_function_list, p.prog_function_list FROM job_hier j FULL OUTER JOIN prog_hier p ON j.business_capability = p.business_capability AND j.process_group = p.process_group AND j.business_process = p.business_process ORDER BY business_capability, process_group, business_process LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/0397f7875639460f93ff1ed9e4a2de7b",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-22T18:23:19Z",
+  "id": "20261222T182319Z-c7664b73",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 17.0,
+  "redacted": 0
+}
