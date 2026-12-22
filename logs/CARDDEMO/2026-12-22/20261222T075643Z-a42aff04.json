@@ -1,0 +1,23 @@
+{
+  "question": "Which batch jobs make up the application, and what does each job run, step by step?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-22T07:56:11Z",
+  "dimension": 1,
+  "tables": "JobR1_job_summary,JobR2_Job_program",
+  "sql": "SELECT j.Job_Name, j.total_steps, p.Step_Name, p.Proc_Name, p.Program_Name, p.entry_program, j.jcl_complexity_rating FROM JobR1_job_summary j LEFT JOIN JobR2_Job_program p ON j.Job_Name = p.Job_Name ORDER BY j.Job_Name, p.Step_Name LIMIT 300",
+  "brd_file": "",
+  "user": "mdmehmood.alam@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/ca0624a72f71434299abce0088ae4fb4",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-22T07:56:43Z",
+  "id": "20261222T075643Z-a42aff04",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 32.0,
+  "redacted": 0
+}
