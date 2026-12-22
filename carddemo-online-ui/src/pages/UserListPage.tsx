@@ -31,13 +31,14 @@ export function UserListPage() {
     return () => { active = false; };
   }, []);
 
-  async function load(start: string, target: number, cursor?: { after?: string; before?: string }) {
+  async function load(start: string, target: number, cursor?: { after?: string; before?: string }, notice?: string) {
     setBusy(true);
     setError(null);
     setInfo(null);
     try {
       const result = await userAdmin.list(start, cursor);
       setInfo(result.message);
+      if (notice && !result.message) setError(notice);
       if (cursor && !result.rows.length) {
         if (cursor.after) setPage(p => p && { ...p, hasNext: false });
         return;
@@ -61,10 +62,9 @@ export function UserListPage() {
       const action = selections[row.userId].toUpperCase();
       if (action === 'U' || action === 'D') {
         navigate(`/admin/users/${action === 'U' ? 'update' : 'delete'}`, { state: { selected: row.userId } });
-      } else {
-        setInfo(null);
-        setError('Invalid selection. Valid values are U and D');
+        return;
       }
+      void load(startInput, 1, undefined, 'Invalid selection. Valid values are U and D');
       return;
     }
     void load(startInput, 1);
