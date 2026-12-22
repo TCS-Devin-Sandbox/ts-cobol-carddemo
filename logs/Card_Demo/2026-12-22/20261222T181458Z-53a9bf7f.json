@@ -1,0 +1,23 @@
+{
+  "question": "What business capabilities and functions does this mainframe application support?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-22T18:14:48Z",
+  "dimension": 2,
+  "tables": "BusinessR1_Job_business_context,BusinessR2_Program_business_context",
+  "sql": "WITH job_cf AS (SELECT business_capability, business_function, COUNT(DISTINCT Job_Name) AS job_count FROM BusinessR1_Job_business_context GROUP BY business_capability, business_function), prog_cf AS (SELECT business_capability, business_function, COUNT(DISTINCT Program_Name) AS program_count FROM BusinessR2_Program_business_context GROUP BY business_capability, business_function) SELECT COALESCE(j.business_capability, p.business_capability) AS business_capability, COALESCE(j.business_function, p.business_function) AS business_function, COALESCE(j.job_count, 0) AS job_count, COALESCE(p.program_count, 0) AS program_count FROM job_cf j FULL OUTER JOIN prog_cf p ON j.business_capability = p.business_capability AND j.business_function = p.business_function ORDER BY business_capability, job_count DESC, program_count DESC, business_function LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/0397f7875639460f93ff1ed9e4a2de7b",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-22T18:14:58Z",
+  "id": "20261222T181458Z-53a9bf7f",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 10.0,
+  "redacted": 0
+}
