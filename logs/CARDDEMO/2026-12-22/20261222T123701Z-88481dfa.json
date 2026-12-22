@@ -1,0 +1,23 @@
+{
+  "question": "Which programs implement the most common business capability, and how many are there?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-22T12:36:50Z",
+  "dimension": 2,
+  "tables": "BusinessR2_Program_business_context",
+  "sql": "WITH counts AS (SELECT business_capability, COUNT(DISTINCT Program_Name) AS program_count FROM BusinessR2_Program_business_context GROUP BY business_capability), top_cap AS (SELECT business_capability, program_count FROM counts WHERE program_count = (SELECT MAX(program_count) FROM counts)) SELECT b.business_capability, t.program_count, b.Program_Name, b.Language, b.business_process, b.business_function, b.classification_confidence FROM BusinessR2_Program_business_context b JOIN top_cap t ON b.business_capability = t.business_capability ORDER BY b.Program_Name LIMIT 300",
+  "brd_file": "",
+  "user": "abhinav.chandra1@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/c641040532dc4ea2a10769a92c61829f",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-22T12:37:01Z",
+  "id": "20261222T123701Z-88481dfa",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 11.0,
+  "redacted": 0
+}
