@@ -1,0 +1,23 @@
+{
+  "question": "what do you mean by: What are those components? additional 20 programs and 14 jobs in app/app-transaction-type-db2, app/app-authorization-ims-db2-mq, and app/app-vsam-mq",
+  "route": "SOURCE",
+  "routes_tried": "SOURCE",
+  "status": "success",
+  "started_utc": "2026-12-22T12:30:39Z",
+  "dimension": 0,
+  "tables": "kb_source_files",
+  "sql": "SELECT split_part(path, '/', 2) AS sub_app, type, member, path, lines, defines FROM kb_source_files WHERE path LIKE 'app/app-transaction-type-db2/%' OR path LIKE 'app/app-authorization-ims-db2-mq/%' OR path LIKE 'app/app-vsam-mq/%' ORDER BY sub_app, type, member LIMIT 300",
+  "brd_file": "",
+  "user": "abhinav.chandra1@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/c641040532dc4ea2a10769a92c61829f",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-22T12:31:14Z",
+  "id": "20261222T123114Z-c6966bb6",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 35.0,
+  "redacted": 0
+}
