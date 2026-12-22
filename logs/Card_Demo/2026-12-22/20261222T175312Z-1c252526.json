@@ -1,0 +1,23 @@
+{
+  "question": "What business capabilities are implemented by this application, and how many jobs map to each?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-22T17:52:52Z",
+  "dimension": 2,
+  "tables": "BusinessR1_Job_business_context,BusinessR2_Program_business_context",
+  "sql": "WITH job_caps AS (SELECT business_capability, COUNT(DISTINCT Job_Name) AS job_count FROM BusinessR1_Job_business_context GROUP BY business_capability), prog_caps AS (SELECT business_capability, COUNT(DISTINCT Program_Name) AS program_count FROM BusinessR2_Program_business_context GROUP BY business_capability) SELECT COALESCE(j.business_capability, p.business_capability) AS business_capability, COALESCE(j.job_count, 0) AS job_count, COALESCE(p.program_count, 0) AS program_count FROM job_caps j FULL OUTER JOIN prog_caps p ON j.business_capability = p.business_capability ORDER BY job_count DESC, program_count DESC, business_capability LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/0397f7875639460f93ff1ed9e4a2de7b",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-22T17:53:12Z",
+  "id": "20261222T175312Z-1c252526",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 20.0,
+  "redacted": 0
+}
