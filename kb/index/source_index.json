@@ -1,17 +1,17 @@
 {
-  "indexed_utc": "2026-12-03T16:04:03Z",
-  "input_hash": "0cb7fe10ef523456a19f6f5573e152130514d5e28ae0d4dcf5df68915b663ad7",
+  "indexed_utc": "2026-12-22T15:57:23Z",
+  "input_hash": "920d6cef85f71308c8ebd00b0d4dec8eee441d31bb7103bea18ea7e8a9b947d5",
   "roots": [
     "app"
   ],
   "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
-  "commit": "15bc5ef2045e0fee24ee2f7778e20e26c60e9005",
+  "commit": "7941414b66435c43b979b1ea2770c2d546519a17",
   "dirty": false,
   "sources": [
     {
       "name": "main",
       "repo_web_url": "https://github.com/TCS-Devin-Sandbox/ts-cobol-carddemo",
-      "commit": "15bc5ef2045e0fee24ee2f7778e20e26c60e9005",
+      "commit": "7941414b66435c43b979b1ea2770c2d546519a17",
       "dirty": false,
       "roots": [
         "app"
@@ -73,5 +73,10 @@
     "jobs": 32,
     "edges": 40
   },
-  "jcl_symbols": 9
+  "jcl_symbols": 9,
+  "interfaces": {
+    "linkage_params": 37,
+    "call_args": 281,
+    "field_maps": 95
+  }
 }

@@ -2,845 +2,247 @@
   "files": [
     {
       "filename": "BusinessR4_Job_business_rules.csv",
-      "category": "business",
-      "description": "Business / operational rules extracted per batch job (JCL): rule id, name, type (e.g. DATA_REBUILD), the JCL evidence and the source location (path:line + step).",
+      "category": "Business",
+      "description": "Code-extracted JCL/job-level business and operational rules (e.g., DATA_REBUILD, DATA_STRUCTURE, DATA_LOAD) across batch jobs.",
       "grain": "one row per rule_id",
       "key_columns": [
         "rule_id"
       ],
       "column_notes": {
-        "rule_type": "Rule category, e.g. DATA_REBUILD",
-        "evidence": "JCL / control-card text the rule was derived from",
-        "reference_location": "Source path:line and JCL step"
+        "Job_Name": "Batch JCL job name (34 distinct jobs)",
+        "rule_id": "Unique rule identifier (<JOB>-JRnnn)",
+        "rule_name": "Short title of the extracted rule",
+        "rule_type": "Rule classification (9 distinct types such as DATA_REBUILD, DATA_STRUCTURE, DATA_LOAD)",
+        "evidence": "JCL/utility control statement snippet supporting the rule",
+        "rule_description": "Human-readable description of the job step rule",
+        "reference_location": "Source file path, line number, and JCL step"
       },
       "reviewed": true
     },
     {
       "filename": "Master_KPI_Dashboard_Values.csv",
-      "category": "dashboard",
-      "description": "Master KPI dashboard: one row per KPI with its value, layer (e.g. L1_EXECUTIVE_SUMMARY), domain/subdomain, unit, grain, status and lineage back to the source report file and column.",
+      "category": "Inventory",
+      "description": "Pre-aggregated application KPIs across 12 domains and 3 dashboard layers with source-table lineage and evidence.",
       "grain": "one row per KPI_ID",
       "key_columns": [
         "KPI_ID"
       ],
       "column_notes": {
-        "KPI_Value": "KPI value as text; cast per KPI_Value_Type",
-        "KPI_Source_File": "Report CSV the KPI is computed from",
-        "KPI_Layer": "Dashboard layer, e.g. L1_EXECUTIVE_SUMMARY"
+        "KPI_ID": "Unique KPI identifier (e.g., INV_001)",
+        "KPI_Name": "Descriptive metric name",
+        "KPI_Layer": "Dashboard rollup level (3 layers, e.g., L1_EXECUTIVE_SUMMARY, L2_DOMAIN_SUMMARY)",
+        "KPI_Domain": "Primary dimension/domain (12 distinct domains)",
+        "KPI_Subdomain": "Subdomain grouping (24 distinct subdomains)",
+        "KPI_Value": "Computed KPI value stored as text; check KPI_Value_Type before casting",
+        "KPI_Value_Type": "Logical data type of KPI_Value (4 types, e.g., Integer)",
+        "KPI_Source_File": "Upstream report CSV used to compute the KPI",
+        "KPI_Aggregation_Rule": "Aggregation method applied (e.g., ROW_COUNT, SUM_NUMERIC_TEXT_FIELD)",
+        "KPI_Status": "Calculation status (3 distinct values, e.g., OK)",
+        "Dashboard_Usage": "BOOLEAN flag indicating whether the KPI is displayed on the dashboard"
       },
       "reviewed": true
     },
     {
       "filename": "ProgramR2_program_summary.csv",
-      "category": "program",
-      "description": "Extended program summary (one row per program): language, complexity rating, cyclomatic complexity, copybook/file/DB2/IMS/IDMS counts and flags, interface counts, checkpoint/restart and business-rule counts. Wider variant of ProgramR1_program_summary.",
+      "category": "Programs",
+      "description": "Per-program summary metrics covering copybooks, files, database operations, calls, completeness, runtime/niche dependencies, pointers, embedded hex, and cyclomatic complexity.",
       "grain": "one row per Program_Name",
       "key_columns": [
         "Program_Name"
       ],
       "column_notes": {
-        "complexity_rating": "Overall complexity band",
-        "cyclomatic_complexity": "McCabe complexity of the program",
-        "business_rule_count": "Number of business rules extracted for the program"
+        "Program_Name": "COBOL program name (29 programs)",
+        "Language": "Source language (COBOL)",
+        "repository_completeness_percentage": "Percentage of referenced components found in the repository",
+        "cyclomatic_complexity": "Numeric cyclomatic complexity score",
+        "complexity_rating": "Categorical complexity rating (4 levels, e.g., LOW, MEDIUM, HIGH)",
+        "db2_used": "BOOLEAN flag for DB2 usage",
+        "imsdb_used": "BOOLEAN flag for IMS DB usage",
+        "idms_used": "BOOLEAN flag for IDMS usage",
+        "pointer_used": "BOOLEAN flag for pointer/BLL-cell addressing",
+        "embedded_hex_used": "BOOLEAN flag for embedded hex or LOW/HIGH-VALUES literals"
       },
       "reviewed": true
     },
     {
       "filename": "field_flows.csv",
-      "category": "",
-      "description": "Field-to-field data flow inside each program (MOVE, COMPUTE, STRING, UNSTRING, WRITE FROM ...), with line numbers.",
-      "grain": "one row per asset_id + from_field + to_field + stmt + line",
+      "category": "Programs",
+      "description": "Intra-program field-to-field data movement edges (MOVE, COMPUTE, etc.) extracted from COBOL source.",
+      "grain": "one row per field-to-field flow statement occurrence (asset_id, line, from_field, to_field, stmt)",
       "key_columns": [
         "asset_id",
+        "line",
         "from_field",
         "to_field",
-        "stmt",
-        "line"
+        "stmt"
       ],
       "column_notes": {
-        "from_field": "source field",
-        "to_field": "target field",
-        "stmt": "MOVE, STRING, WRITE-FROM, COMPUTE, UNSTRING, ADD, DIVIDE, REWRITE-FROM",
-        "line": "line number in path"
+        "asset_id": "Lowercase program identifier (46 distinct assets)",
+        "from_field": "Source COBOL data item name",
+        "to_field": "Target COBOL data item name",
+        "stmt": "COBOL statement verb causing the flow (9 distinct verbs, e.g., MOVE)",
+        "line": "Source line number in path",
+        "via": "Optional intermediate construct or copybook",
+        "path": "Relative repository path to the source file"
       },
-      "reviewed": true,
-      "_evidence": {
-        "rows": 2700,
-        "types": {
-          "asset_id": "VARCHAR",
-          "from_field": "VARCHAR",
-          "to_field": "VARCHAR",
-          "stmt": "VARCHAR",
-          "line": "BIGINT",
-          "via": "VARCHAR",
-          "path": "VARCHAR"
-        },
-        "distinct": {
-          "asset_id": 46,
-          "from_field": 792,
-          "to_field": 1016,
-          "stmt": 9,
-          "line": 1288,
-          "via": 2,
-          "path": 48
-        },
-        "candidate_keys": [],
-        "sample": [
-          {
-            "asset_id": "cbact01c",
-            "from_field": "ACCTFILE-STATUS",
-            "to_field": "IO-STATUS",
-            "stmt": "MOVE",
-            "line": "193",
-            "via": null,
-            "path": "app/cbl/CBACT01C.cbl"
-          },
-          {
-            "asset_id": "cbact01c",
-            "from_field": "ACCT-ID",
-            "to_field": "OUT-ACCT-ID",
-            "stmt": "MOVE",
-            "line": "216",
-            "via": null,
-            "path": "app/cbl/CBACT01C.cbl"
-          },
-          {
-            "asset_id": "cbact01c",
-            "from_field": "ACCT-ACTIVE-STATUS",
-            "to_field": "OUT-ACCT-ACTIVE-STATUS",
-            "stmt": "MOVE",
-            "line": "217",
-            "via": null,
-            "path": "app/cbl/CBACT01C.cbl"
-          }
-        ]
-      }
+      "reviewed": true
     },
     {
       "filename": "field_refs.csv",
-      "category": "",
-      "description": "Field usage per program: how often each field is read, written or passed, and how (move, condition, arithmetic, cics, call).",
-      "grain": "one row per asset_id + field + mode + via + path",
+      "category": "Programs",
+      "description": "Aggregated COBOL field references per program, access mode (read/write/passed), and defining asset.",
+      "grain": "one row per (asset_id, field, mode, defined_in, uses, via)",
       "key_columns": [
         "asset_id",
         "field",
         "mode",
-        "via",
-        "path"
+        "defined_in"
       ],
       "column_notes": {
-        "asset_id": "lower-case program name",
-        "mode": "read, write or passed",
-        "uses": "statement kinds (move, condition, arithmetic, cics, call, text)",
-        "defined_in": "asset that defines the field",
-        "via": "group:<name> when used through its parent group, copy:<book> through a copybook"
+        "asset_id": "Lowercase referencing program identifier (46 distinct assets)",
+        "field": "Referenced COBOL data item name",
+        "mode": "Access mode (3 values: read, write, passed)",
+        "count": "Number of references of this mode in the program",
+        "first_line": "First source line where this reference occurs",
+        "defined_in": "Lowercase program or copybook identifier defining the field",
+        "via": "Optional copybook or group qualifier",
+        "path": "Relative repository path to the referencing source file",
+        "uses": "Statement context of usage (e.g., move, call, display)"
       },
-      "reviewed": true,
-      "_evidence": {
-        "rows": 18431,
-        "types": {
-          "asset_id": "VARCHAR",
-          "field": "VARCHAR",
-          "mode": "VARCHAR",
-          "count": "BIGINT",
-          "first_line": "BIGINT",
-          "defined_in": "VARCHAR",
-          "via": "VARCHAR",
-          "path": "VARCHAR",
-          "uses": "VARCHAR"
-        },
-        "distinct": {
-          "asset_id": 46,
-          "field": 5178,
-          "mode": 3,
-          "count": 32,
-          "first_line": 1714,
-          "defined_in": 105,
-          "via": 323,
-          "path": 50,
-          "uses": 52
-        },
-        "candidate_keys": [],
-        "sample": [
-          {
-            "asset_id": "cbact01c",
-            "field": "ABCODE",
-            "mode": "passed",
-            "count": "1",
-            "first_line": "410",
-            "defined_in": "cbact01c",
-            "via": null,
-            "path": "app/cbl/CBACT01C.cbl",
-            "uses": "call"
-          },
-          {
-            "asset_id": "cbact01c",
-            "field": "ABCODE",
-            "mode": "write",
-            "count": "1",
-            "first_line": "409",
-            "defined_in": "cbact01c",
-            "via": null,
-            "path": "app/cbl/CBACT01C.cbl",
-            "uses": "move"
-          },
-          {
-            "asset_id": "cbact01c",
-            "field": "ACCOUNT-RECORD",
-            "mode": "read",
-            "count": "1",
-            "first_line": "151",
-            "defined_in": "cvact01y",
-            "via": null,
-            "path": "app/cbl/CBACT01C.cbl",
-            "uses": "display"
-          }
-        ]
-      }
+      "reviewed": true
     },
     {
       "filename": "fields.csv",
-      "category": "",
-      "description": "Field-level record layouts: every data item of every program, copybook, DCLGEN and BMS map, with level, PIC, type, length, usage, offset, REDEFINES and OCCURS.",
+      "category": "Programs",
+      "description": "COBOL and copybook/DCLGEN field definitions with level, PIC clause, byte length, offset, usage, REDEFINES, OCCURS, and parent group.",
       "grain": "one row per asset_id + seq",
       "key_columns": [
         "asset_id",
         "seq"
       ],
       "column_notes": {
-        "asset_id": "lower-case member name (program, copybook, dcl)",
-        "seq": "order of the item inside the asset",
-        "pic_type": "ALPHANUMERIC, NUMERIC, NUMERIC_EDITED, UNKNOWN (group)",
-        "bytes": "storage length in bytes",
-        "offset": "byte offset within the 01 record",
-        "copy_of": "copybook the item comes from, when expanded into a program"
+        "asset_id": "Lowercase program, copybook, or DCLGEN identifier (107 assets)",
+        "seq": "1-based field declaration sequence number within asset_id",
+        "level": "COBOL level number (01, 05, 10, 88, etc.)",
+        "name": "COBOL data item name",
+        "section": "DATA DIVISION section (WORKING-STORAGE, LINKAGE, FILE, or null for copybooks/DCLGENs)",
+        "pic": "Raw PIC clause",
+        "pic_type": "Normalized PIC category (4 values, e.g., ALPHANUMERIC, NUMERIC, UNKNOWN)",
+        "length": "Logical character/digit length",
+        "decimals": "Decimal places",
+        "signed": "BOOLEAN flag indicating signed numeric",
+        "usage": "COBOL USAGE clause (DISPLAY, COMP-3, etc.)",
+        "redefines": "Target field name if REDEFINES is present",
+        "occurs": "OCCURS repetition count if present",
+        "is_group": "BOOLEAN flag indicating a group item",
+        "parent": "Immediate parent group item name",
+        "bytes": "Storage size in bytes",
+        "offset": "Byte offset within the 01-level record"
       },
-      "reviewed": true,
-      "_evidence": {
-        "rows": 11301,
-        "types": {
-          "asset_id": "VARCHAR",
-          "seq": "BIGINT",
-          "level": "VARCHAR",
-          "name": "VARCHAR",
-          "section": "VARCHAR",
-          "pic": "VARCHAR",
-          "pic_type": "VARCHAR",
-          "length": "BIGINT",
-          "decimals": "BIGINT",
-          "signed": "BOOLEAN",
-          "usage": "VARCHAR",
-          "redefines": "VARCHAR",
-          "occurs": "BIGINT",
-          "is_group": "BOOLEAN",
-          "parent": "VARCHAR",
-          "path": "VARCHAR",
-          "bytes": "BIGINT",
-          "offset": "BIGINT",
-          "copy_of": "VARCHAR",
-          "value": "VARCHAR"
-        },
-        "distinct": {
-          "asset_id": 107,
-          "seq": 748,
-          "level": 16,
-          "name": 5533,
-          "section": 3,
-          "pic": 163,
-          "pic_type": 4,
-          "length": 91,
-          "decimals": 2,
-          "signed": 2,
-          "usage": 6,
-          "redefines": 447,
-          "occurs": 12,
-          "is_group": 2,
-          "parent": 559,
-          "path": 107,
-          "bytes": 197,
-          "offset": 1100,
-          "copy_of": 0,
-          "value": 408
-        },
-        "candidate_keys": [
-          [
-            "asset_id",
-            "seq"
-          ]
-        ],
-        "sample": [
-          {
-            "asset_id": "authfrds",
-            "seq": "1",
-            "level": "01",
-            "name": "DCLAUTHFRDS",
-            "section": null,
-            "pic": null,
-            "pic_type": "UNKNOWN",
-            "length": null,
-            "decimals": null,
-            "signed": false,
-            "usage": "DISPLAY",
-            "redefines": null,
-            "occurs": null,
-            "is_group": true,
-            "parent": null,
-            "path": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl",
-            "bytes": "204",
-            "offset": "0",
-            "copy_of": null,
-            "value": null
-          },
-          {
-            "asset_id": "authfrds",
-            "seq": "2",
-            "level": "10",
-            "name": "CARD-NUM",
-            "section": null,
-            "pic": "X(16)",
-            "pic_type": "ALPHANUMERIC",
-            "length": "16",
-            "decimals": "0",
-            "signed": false,
-            "usage": "DISPLAY",
-            "redefines": null,
-            "occurs": null,
-            "is_group": false,
-            "parent": "DCLAUTHFRDS",
-            "path": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl",
-            "bytes": "16",
-            "offset": "0",
-            "copy_of": null,
-            "value": null
-          },
-          {
-            "asset_id": "authfrds",
-            "seq": "3",
-            "level": "10",
-            "name": "AUTH-TS",
-            "section": null,
-            "pic": "X(26)",
-            "pic_type": "ALPHANUMERIC",
-            "length": "26",
-            "decimals": "0",
-            "signed": false,
-            "usage": "DISPLAY",
-            "redefines": null,
-            "occurs": null,
-            "is_group": false,
-            "parent": "DCLAUTHFRDS",
-            "path": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl",
-            "bytes": "26",
-            "offset": "16",
-            "copy_of": null,
-            "value": null
-          }
-        ]
-      }
+      "reviewed": true
     },
     {
       "filename": "sched_applications.csv",
-      "category": "",
-      "description": "Scheduler applications (OPC/TWS) from the CARDDEMO_SCHED_01 extract: one batch stream each, with frequency, run days, time window and trigger.",
+      "category": "Batch Processing",
+      "description": "Batch scheduler application groups extracted from OPC/TWS scheduler data with frequency, description, and calendar/trigger attributes.",
       "grain": "one row per app_id",
       "key_columns": [
         "app_id"
       ],
       "column_notes": {
-        "app_id": "scheduler application / stream name (e.g. CARDDLYBAT)",
-        "frequency": "DAILY, WEEKLY, MONTHLY, YEARLY, ADHOC, TRIGGER or CALENDAR",
-        "trigger_resource": "dataset or resource that triggers the application"
+        "app_id": "Scheduler application ID (13 applications, e.g., CARDDLYCLS, CARDDLYBAT)",
+        "frequency": "Normalized run frequency (7 values, e.g., DAILY)",
+        "frequency_raw": "Raw frequency string from scheduler export",
+        "description": "Application group description",
+        "calendar_name": "Scheduler calendar name when specified",
+        "trigger_type": "Trigger type when event-driven",
+        "trigger_resource": "Trigger resource when event-driven",
+        "source_ref": "Source scheduler file and line reference"
       },
-      "reviewed": true,
-      "_evidence": {
-        "rows": 13,
-        "types": {
-          "app_id": "VARCHAR",
-          "frequency": "VARCHAR",
-          "frequency_raw": "VARCHAR",
-          "description": "VARCHAR",
-          "calendar_name": "VARCHAR",
-          "run_days": "VARCHAR",
-          "window_start": "VARCHAR",
-          "window_end": "VARCHAR",
-          "timezone": "VARCHAR",
-          "trigger_type": "VARCHAR",
-          "trigger_resource": "VARCHAR",
-          "owner_group": "VARCHAR",
-          "source_ref": "VARCHAR"
-        },
-        "distinct": {
-          "app_id": 13,
-          "frequency": 7,
-          "frequency_raw": 7,
-          "description": 13,
-          "calendar_name": 2,
-          "run_days": 0,
-          "window_start": 0,
-          "window_end": 0,
-          "timezone": 0,
-          "trigger_type": 1,
-          "trigger_resource": 1,
-          "owner_group": 0,
-          "source_ref": 13
-        },
-        "candidate_keys": [
-          [
-            "app_id"
-          ],
-          [
-            "description"
-          ],
-          [
-            "source_ref"
-          ]
-        ],
-        "sample": [
-          {
-            "app_id": "CARDDLYCLS",
-            "frequency": "DAILY",
-            "frequency_raw": "DAILY",
-            "description": "Close CICS files",
-            "calendar_name": null,
-            "run_days": null,
-            "window_start": null,
-            "window_end": null,
-            "timezone": null,
-            "trigger_type": null,
-            "trigger_resource": null,
-            "owner_group": null,
-            "source_ref": "SchedulerData.txt#L3"
-          },
-          {
-            "app_id": "CARDDLYBAT",
-            "frequency": "DAILY",
-            "frequency_raw": "DAILY",
-            "description": "Nightly posting",
-            "calendar_name": null,
-            "run_days": null,
-            "window_start": null,
-            "window_end": null,
-            "timezone": null,
-            "trigger_type": null,
-            "trigger_resource": null,
-            "owner_group": null,
-            "source_ref": "SchedulerData.txt#L12"
-          },
-          {
-            "app_id": "CARDDLYRPT",
-            "frequency": "DAILY",
-            "frequency_raw": "DAILY",
-            "description": "Daily reports",
-            "calendar_name": null,
-            "run_days": null,
-            "window_start": null,
-            "window_end": null,
-            "timezone": null,
-            "trigger_type": null,
-            "trigger_resource": null,
-            "owner_group": null,
-            "source_ref": "SchedulerData.txt#L27"
-          }
-        ]
-      }
+      "reviewed": true
     },
     {
       "filename": "sched_dependencies.csv",
-      "category": "",
-      "description": "Scheduler job dependencies (predecessor -> successor), within and across applications.",
+      "category": "Batch Processing",
+      "description": "Directed predecessor-to-successor job dependencies extracted from OPC/TWS scheduler data.",
       "grain": "one row per dep_id",
       "key_columns": [
         "dep_id"
       ],
       "column_notes": {
-        "from_job": "predecessor job",
-        "to_job": "successor job",
-        "from_app": "predecessor application",
-        "to_app": "successor application",
-        "declared_in": "PRED, SUCC or BOTH: which listing section declared the dependency"
+        "dep_id": "Unique dependency identifier (D00001..D00043)",
+        "from_app": "Predecessor scheduler application ID",
+        "from_op": "Predecessor operation number",
+        "from_job": "Predecessor job name (*DUMMY* for anchor ops)",
+        "to_app": "Successor scheduler application ID",
+        "to_op": "Successor operation number",
+        "to_job": "Successor job name",
+        "declared_in": "Where the edge was declared (PRED, SUCC, or BOTH)",
+        "dep_type": "Dependency type (NORMAL)",
+        "dep_flag_raw": "Raw scheduler dependency flag",
+        "source_ref": "Source scheduler file and line reference(s)"
       },
-      "reviewed": true,
-      "_evidence": {
-        "rows": 43,
-        "types": {
-          "dep_id": "VARCHAR",
-          "from_app": "VARCHAR",
-          "from_op": "VARCHAR",
-          "from_job": "VARCHAR",
-          "to_app": "VARCHAR",
-          "to_op": "VARCHAR",
-          "to_job": "VARCHAR",
-          "declared_in": "VARCHAR",
-          "dep_type": "VARCHAR",
-          "condition_expr": "VARCHAR",
-          "dep_flag_raw": "VARCHAR",
-          "source_ref": "VARCHAR"
-        },
-        "distinct": {
-          "dep_id": 43,
-          "from_app": 12,
-          "from_op": 9,
-          "from_job": 26,
-          "to_app": 13,
-          "to_op": 8,
-          "to_job": 36,
-          "declared_in": 3,
-          "dep_type": 1,
-          "condition_expr": 0,
-          "dep_flag_raw": 1,
-          "source_ref": 42
-        },
-        "candidate_keys": [
-          [
-            "dep_id"
-          ]
-        ],
-        "sample": [
-          {
-            "dep_id": "D00001",
-            "from_app": "CARDDLYCLS",
-            "from_op": "001",
-            "from_job": "*DUMMY*",
-            "to_app": "CARDDLYCLS",
-            "to_op": "010",
-            "to_job": "CLOSEFIL",
-            "declared_in": "PRED",
-            "dep_type": "NORMAL",
-            "condition_expr": null,
-            "dep_flag_raw": "A",
-            "source_ref": "SchedulerData.txt#L6"
-          },
-          {
-            "dep_id": "D00002",
-            "from_app": "CARDDLYCLS",
-            "from_op": "010",
-            "from_job": "CLOSEFIL",
-            "to_app": "CARDDLYCLS",
-            "to_op": "020",
-            "to_job": "WAITSTEP",
-            "declared_in": "BOTH",
-            "dep_type": "NORMAL",
-            "condition_expr": null,
-            "dep_flag_raw": "A",
-            "source_ref": "SchedulerData.txt#L6;SchedulerData.txt#L7"
-          },
-          {
-            "dep_id": "D00003",
-            "from_app": "CARDDLYCLS",
-            "from_op": "020",
-            "from_job": "WAITSTEP",
-            "to_app": "CARDDLYBAT",
-            "to_op": "010",
-            "to_job": "ACCTFILE",
-            "declared_in": "BOTH",
-            "dep_type": "NORMAL",
-            "condition_expr": null,
-            "dep_flag_raw": "A",
-            "source_ref": "SchedulerData.txt#L7;SchedulerData.txt#L14"
-          }
-        ]
-      }
+      "reviewed": true
     },
     {
       "filename": "sched_exceptions.csv",
-      "category": "",
-      "description": "Scheduler extract exceptions: orphan lines, single-sided dependencies, missing jobs.",
+      "category": "Batch Processing",
+      "description": "Parser audit exceptions and informational notices raised while extracting OPC/TWS scheduler data.",
       "grain": "one row per exc_id",
       "key_columns": [
         "exc_id"
       ],
       "column_notes": {
-        "exc_type": "ORPHAN_LINE, SINGLE_SIDED_DEPENDENCY, MISSING_JOB",
-        "object_name": "job or dependency id the exception is about"
+        "exc_id": "Unique exception identifier (E00001..E00005)",
+        "severity": "Exception severity (2 distinct values, e.g., INFO)",
+        "exc_type": "Exception category (3 types, e.g., ORPHAN_LINE, SINGLE_SIDED_DEPENDENCY)",
+        "app_id": "Affected scheduler application ID",
+        "object_name": "Affected job or dependency ID",
+        "message": "Detailed audit message",
+        "source_ref": "Source scheduler file and line reference"
       },
-      "reviewed": true,
-      "_evidence": {
-        "rows": 5,
-        "types": {
-          "exc_id": "VARCHAR",
-          "severity": "VARCHAR",
-          "exc_type": "VARCHAR",
-          "app_id": "VARCHAR",
-          "object_name": "VARCHAR",
-          "message": "VARCHAR",
-          "source_ref": "VARCHAR"
-        },
-        "distinct": {
-          "exc_id": 5,
-          "severity": 2,
-          "exc_type": 3,
-          "app_id": 4,
-          "object_name": 5,
-          "message": 5,
-          "source_ref": 4
-        },
-        "candidate_keys": [
-          [
-            "exc_id"
-          ],
-          [
-            "object_name"
-          ],
-          [
-            "message"
-          ]
-        ],
-        "sample": [
-          {
-            "exc_id": "E00001",
-            "severity": "INFO",
-            "exc_type": "ORPHAN_LINE",
-            "app_id": "CARDDLYCLS",
-            "object_name": "CLOSEFIL",
-            "message": "Successor-only line 010 CLOSEFIL with no current operation in CARDDLYCLS",
-            "source_ref": "SchedulerData.txt#L5"
-          },
-          {
-            "exc_id": "E00002",
-            "severity": "INFO",
-            "exc_type": "SINGLE_SIDED_DEPENDENCY",
-            "app_id": "CARDMTHSTMT",
-            "object_name": "D00026",
-            "message": "TRANIDX -> CREASTMT declared only as PRED",
-            "source_ref": "SchedulerData.txt#L56"
-          },
-          {
-            "exc_id": "E00003",
-            "severity": "INFO",
-            "exc_type": "SINGLE_SIDED_DEPENDENCY",
-            "app_id": "CARDCALFYE",
-            "object_name": "D00040",
-            "message": "TRANIDX -> TRANFILE declared only as PRED",
-            "source_ref": "SchedulerData.txt#L85"
-          }
-        ]
-      }
+      "reviewed": true
     },
     {
       "filename": "sched_jobs.csv",
-      "category": "",
-      "description": "Scheduler operations: each job in each scheduler application, with operation number, workstation, anchor flags, JCL member and timing.",
-      "grain": "one row per job_key (app_id.op_no)",
+      "category": "Batch Processing",
+      "description": "Scheduled batch job operations extracted from OPC/TWS scheduler data, including workstation and start/end anchor flags.",
+      "grain": "one row per job_key",
       "key_columns": [
         "job_key"
       ],
       "column_notes": {
-        "job_key": "app_id.op_no",
-        "op_no": "operation number inside the application",
-        "job_name": "JCL job name; *DUMMY* = start/end anchor",
-        "is_anchor": "Y for START/END dummy operations",
-        "workstation": "OPC workstation (SYSA, NOEX ...)"
+        "job_key": "Composite key <app_id>.<op_no> (46 operations across 38 job names)",
+        "app_id": "Scheduler application ID",
+        "op_no": "Operation sequence number within app_id",
+        "job_name": "JCL job name (or *DUMMY* for anchor operations)",
+        "workstation": "Scheduler workstation (3 values, e.g., SYSA, NOEX)",
+        "is_anchor": "Y/N indicator for dummy anchor operations",
+        "anchor_type": "Anchor role (START/END) when is_anchor = Y",
+        "source_ref": "Source scheduler file and line reference(s)"
       },
-      "reviewed": true,
-      "_evidence": {
-        "rows": 46,
-        "types": {
-          "job_key": "VARCHAR",
-          "app_id": "VARCHAR",
-          "op_no": "VARCHAR",
-          "job_name": "VARCHAR",
-          "workstation": "VARCHAR",
-          "is_anchor": "VARCHAR",
-          "anchor_type": "VARCHAR",
-          "jcl_member": "VARCHAR",
-          "job_description": "VARCHAR",
-          "earliest_start": "VARCHAR",
-          "deadline": "VARCHAR",
-          "avg_duration_min": "VARCHAR",
-          "max_duration_min": "VARCHAR",
-          "calendar_override": "VARCHAR",
-          "source_ref": "VARCHAR"
-        },
-        "distinct": {
-          "job_key": 46,
-          "app_id": 13,
-          "op_no": 9,
-          "job_name": 38,
-          "workstation": 3,
-          "is_anchor": 2,
-          "anchor_type": 2,
-          "jcl_member": 0,
-          "job_description": 0,
-          "earliest_start": 0,
-          "deadline": 0,
-          "avg_duration_min": 0,
-          "max_duration_min": 0,
-          "calendar_override": 0,
-          "source_ref": 43
-        },
-        "candidate_keys": [
-          [
-            "job_key"
-          ]
-        ],
-        "sample": [
-          {
-            "job_key": "CARDDLYCLS.001",
-            "app_id": "CARDDLYCLS",
-            "op_no": "001",
-            "job_name": "*DUMMY*",
-            "workstation": "NOEX",
-            "is_anchor": "Y",
-            "anchor_type": "START",
-            "jcl_member": null,
-            "job_description": null,
-            "earliest_start": null,
-            "deadline": null,
-            "avg_duration_min": null,
-            "max_duration_min": null,
-            "calendar_override": null,
-            "source_ref": "SchedulerData.txt#L6"
-          },
-          {
-            "job_key": "CARDDLYCLS.010",
-            "app_id": "CARDDLYCLS",
-            "op_no": "010",
-            "job_name": "CLOSEFIL",
-            "workstation": "SYSA",
-            "is_anchor": "N",
-            "anchor_type": null,
-            "jcl_member": null,
-            "job_description": null,
-            "earliest_start": null,
-            "deadline": null,
-            "avg_duration_min": null,
-            "max_duration_min": null,
-            "calendar_override": null,
-            "source_ref": "SchedulerData.txt#L5;SchedulerData.txt#L6;SchedulerData.txt#L7"
-          },
-          {
-            "job_key": "CARDDLYCLS.020",
-            "app_id": "CARDDLYCLS",
-            "op_no": "020",
-            "job_name": "WAITSTEP",
-            "workstation": "SYSA",
-            "is_anchor": "N",
-            "anchor_type": null,
-            "jcl_member": null,
-            "job_description": null,
-            "earliest_start": null,
-            "deadline": null,
-            "avg_duration_min": null,
-            "max_duration_min": null,
-            "calendar_override": null,
-            "source_ref": "SchedulerData.txt#L6;SchedulerData.txt#L7;SchedulerData.txt#L14;SchedulerData.txt#L15;SchedulerData.txt#L16;SchedulerData.txt#L17"
-          }
-        ]
-      }
+      "reviewed": true
     },
     {
       "filename": "sched_run_manifest.csv",
-      "category": "",
-      "description": "Extract manifest of the scheduler pack: product, layout, line counts and coverage check.",
-      "grain": "one row per extract run",
+      "category": "Batch Processing",
+      "description": "Run manifest and line-coverage audit summary for the OPC/TWS scheduler extract.",
+      "grain": "one row per run_id",
       "key_columns": [
         "run_id"
       ],
       "column_notes": {
-        "scheduler_product": "OPC_TWS for CardDemo",
-        "line_coverage_check": "PASS when every source line was classified"
+        "run_id": "Scheduler extract run identifier (CARDDEMO_SCHED_01)",
+        "scheduler_product": "Source scheduler product (OPC_TWS)",
+        "layout_profile": "Parser layout profile applied",
+        "source_files": "Input scheduler export file(s)",
+        "application_count": "Number of extracted applications (13)",
+        "job_count": "Number of extracted job operations (46)",
+        "dependency_count": "Number of extracted dependencies (43)",
+        "exception_count": "Number of parser audit exceptions (5)",
+        "line_coverage_check": "Overall line-coverage verification status (PASS)"
       },
-      "reviewed": true,
-      "_evidence": {
-        "rows": 1,
-        "types": {
-          "schema_version": "DOUBLE",
-          "adapter_version": "DOUBLE",
-          "run_id": "VARCHAR",
-          "portfolio": "VARCHAR",
-          "scheduler_product": "VARCHAR",
-          "layout_profile": "VARCHAR",
-          "source_files": "VARCHAR",
-          "extract_timestamp": "VARCHAR",
-          "total_source_lines": "BIGINT",
-          "lines_header": "BIGINT",
-          "lines_separator": "BIGINT",
-          "lines_blank": "BIGINT",
-          "lines_section": "BIGINT",
-          "lines_data": "BIGINT",
-          "lines_message": "BIGINT",
-          "lines_unparseable": "BIGINT",
-          "application_count": "BIGINT",
-          "job_count": "BIGINT",
-          "anchor_count": "BIGINT",
-          "dependency_count": "BIGINT",
-          "resource_count": "BIGINT",
-          "exception_count": "BIGINT",
-          "line_coverage_check": "VARCHAR",
-          "optional_fields_populated": "VARCHAR"
-        },
-        "distinct": {
-          "schema_version": 1,
-          "adapter_version": 1,
-          "run_id": 1,
-          "portfolio": 1,
-          "scheduler_product": 1,
-          "layout_profile": 1,
-          "source_files": 1,
-          "extract_timestamp": 0,
-          "total_source_lines": 1,
-          "lines_header": 1,
-          "lines_separator": 1,
-          "lines_blank": 1,
-          "lines_section": 1,
-          "lines_data": 1,
-          "lines_message": 1,
-          "lines_unparseable": 1,
-          "application_count": 1,
-          "job_count": 1,
-          "anchor_count": 1,
-          "dependency_count": 1,
-          "resource_count": 1,
-          "exception_count": 1,
-          "line_coverage_check": 1,
-          "optional_fields_populated": 1
-        },
-        "candidate_keys": [
-          [
-            "schema_version"
-          ],
-          [
-            "adapter_version"
-          ],
-          [
-            "run_id"
-          ],
-          [
-            "portfolio"
-          ],
-          [
-            "scheduler_product"
-          ]
-        ],
-        "sample": [
-          {
-            "schema_version": 1,
-            "adapter_version": 1,
-            "run_id": "CARDDEMO_SCHED_01",
-            "portfolio": "CARDDEMO",
-            "scheduler_product": "OPC_TWS",
-            "layout_profile": "PRED_APP_SUCC_COLUMNAR_V1",
-            "source_files": "SchedulerData.txt",
-            "extract_timestamp": null,
-            "total_source_lines": "93",
-            "lines_header": "1",
-            "lines_separator": "28",
-            "lines_blank": "0",
-            "lines_section": "13",
-            "lines_data": "50",
-            "lines_message": "1",
-            "lines_unparseable": "0",
-            "application_count": "13",
-            "job_count": "46",
-            "anchor_count": "8",
-            "dependency_count": "43",
-            "resource_count": "0",
-            "exception_count": "5",
-            "line_coverage_check": "PASS",
-            "optional_fields_populated": "sched_run_manifest.portfolio;sched_applications.description;sched_applications.calendar_name;sched_applications.trigger_type;sched_applications.trigger_resource;sched_jobs.workstation;sched_jobs.anchor_type;sched_dependencies.dep_flag_raw;sched_exceptions.app_id;sched_exceptions.object_name"
-          }
-        ]
-      }
+      "reviewed": true
     }
   ]
 }
