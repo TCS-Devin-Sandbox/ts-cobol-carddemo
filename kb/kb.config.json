@@ -58,8 +58,8 @@
       "questions": [
         "What business capabilities and functions does this mainframe application support?",
         "Which jobs, programs, and transactions support <CAPABILITY>?",
-        "How do these programs, jobs, and transactions work together to execute <CAPABILITY>?",
-        "How does <CAPABILITY> interact with other business functions, applications, and data?",
+        "How do these jobs, programs, and transactions work together to execute <CAPABILITY>?",
+        "How does <CAPABILITY> interact with other business functions?",
         "Which business capabilities are most affected by the application's technical dependencies and modernization challenges?"
       ]
     },
