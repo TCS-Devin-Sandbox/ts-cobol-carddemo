@@ -91,12 +91,13 @@
       "filename": "field_refs.csv",
       "category": "Programs",
       "description": "Aggregated COBOL field references per program, access mode (read/write/passed), and defining asset.",
-      "grain": "one row per (asset_id, field, mode, defined_in, uses, via)",
+      "grain": "one row per (asset_id, field, mode, defined_in, via)",
       "key_columns": [
         "asset_id",
         "field",
         "mode",
-        "defined_in"
+        "defined_in",
+        "via"
       ],
       "column_notes": {
         "asset_id": "Lowercase referencing program identifier (46 distinct assets)",
