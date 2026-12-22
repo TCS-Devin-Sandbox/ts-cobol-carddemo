@@ -1,0 +1,23 @@
+{
+  "question": "What is the overall application landscape?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-22T10:44:06Z",
+  "dimension": 0,
+  "tables": "mf_inventory_summary,JobR1_job_summary,ProgramR1_program_summary,cicsxref,BusinessR2_Program_business_context,TechRiskR6_Program_modernization_inventory",
+  "sql": "SELECT 'INVENTORY' AS section, \"Component Type\" AS item, CAST(\"Component Name\" AS VARCHAR) AS count_val, CAST(\"Total LOC\" AS VARCHAR) AS total_loc, CAST(\"Uncommented LOC\" AS VARCHAR) AS exec_loc, CAST(\"Commented LOC\" AS VARCHAR) AS comment_loc FROM mf_inventory_summary",
+  "brd_file": "",
+  "user": "abhinav.chandra1@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/c641040532dc4ea2a10769a92c61829f",
+  "app": "CARDDEMO",
+  "customer": "TCS",
+  "portfolio": "CardDemo",
+  "logged_utc": "2026-12-22T10:44:17Z",
+  "id": "20261222T104417Z-88ab4baf",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-03T16:04:04Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 11.0,
+  "redacted": 0
+}
