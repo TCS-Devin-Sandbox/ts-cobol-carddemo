@@ -1,0 +1,23 @@
+{
+  "question": "Which programs, jobs, and transactions support Account Management?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-22T18:44:52Z",
+  "dimension": 2,
+  "tables": "BusinessR1_Job_business_context, BusinessR2_Program_business_context, ProgramR2_program_summary, JobR1_job_summary, sched_jobs, cicsxref",
+  "sql": "WITH j AS (SELECT business_process, business_function, count(DISTINCT Job_Name) AS jobs FROM BusinessR1_Job_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1, 2), p AS (SELECT business_process, business_function, count(DISTINCT Program_Name) AS programs FROM BusinessR2_Program_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1, 2) SELECT coalesce(j.business_process, p.business_process) AS business_process, coalesce(j.business_function, p.business_function) AS business_function, coalesce(j.jobs, 0) AS jobs, coalesce(p.programs, 0) AS programs FROM j FULL OUTER JOIN p ON j.business_process = p.business_process AND j.business_function = p.business_function ORDER BY 1, 2 LIMIT 300\nSELECT b.Program_Name AS program, b.Language AS language, b.business_process, b.business_function, p.cyclomatic_complexity, p.complexity_rating, p.business_rule_count, p.program_call_count, p.file_count FROM BusinessR2_Program_business_context b LEFT JOIN ProgramR2_program_summary p ON p.Program_Name = b.Program_Name WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' ORDER BY b.Program_Name LIMIT 300\nWITH s AS (SELECT job_name, string_agg(DISTINCT app_id, ', ') AS schedule FROM sched_jobs GROUP BY 1) SELECT b.Job_Name AS job, b.business_process, b.business_function, s.schedule, j.total_steps AS steps, j.application_program_count AS app_programs, j.jcl_complexity_rating AS complexity_rating, j.jcl_complexity_score AS complexity_score FROM BusinessR1_Job_business_context b LEFT JOIN JobR1_job_summary j ON j.Job_Name = b.Job_Name LEFT JOIN s ON s.job_name = b.Job_Name WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' ORDER BY b.Job_Name LIMIT 300\nSELECT c.Transaction AS transaction, c.Program AS program, c.\"Short Program description\" AS description, c.\"Maps & Mapset Used\" AS maps, c.\"VSAM File accessed & CRUD operation\" AS vsam_access, c.\"DB2 Tables accessed & CRUD operation\" AS db2_access FROM cicsxref c JOIN BusinessR2_Program_business_context b ON upper(b.Program_Name) = upper(c.Program) WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' ORDER BY c.Transaction, c.Program LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/ed095c7c0c6a457f8acd91891c9450fd",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-22T18:44:54Z",
+  "id": "20261222T184454Z-e02606f5",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 2.0,
+  "redacted": 0
+}
