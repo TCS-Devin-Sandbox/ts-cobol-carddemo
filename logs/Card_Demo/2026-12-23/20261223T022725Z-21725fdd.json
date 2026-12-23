@@ -1,0 +1,23 @@
+{
+  "question": "Do any impact analysis on Changing the acct ID from 11 bytes to 15 bytes.",
+  "route": "IMPACT",
+  "routes_tried": "IMPACT",
+  "status": "success",
+  "started_utc": "2026-12-23T02:27:01Z",
+  "dimension": 0,
+  "tables": "fields,field_refs,field_flows,kb_source_refs,DatafilesR1",
+  "sql": "python3 /opt/.devin/plugins_cache/cache/account-upload_user-mainframe-kb-142ad021/5135f5d9a109e92715e8e5097aba87c841953a8548219837cc265a00b94f60b5/engine/kb.py impact --kb /home/ubuntu/repos/ts-cobol-carddemo/kb --field ACCT-ID --in CVACT01Y --from 11 --to 15",
+  "brd_file": "/home/ubuntu/repos/ts-cobol-carddemo/kb/impact/ACCT-ID-15-20261223T022701Z",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/bfe1f4ace3a44989b0fa07fb94820ef4",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-23T02:27:25Z",
+  "id": "20261223T022725Z-21725fdd",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 24.0,
+  "redacted": 0
+}
