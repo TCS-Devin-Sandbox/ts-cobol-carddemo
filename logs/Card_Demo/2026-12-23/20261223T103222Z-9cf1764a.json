@@ -1,0 +1,23 @@
+{
+  "question": "What is the overall source code inventory of this mainframe application?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-23T10:31:51Z",
+  "dimension": 1,
+  "tables": "mf_inventory_report",
+  "sql": "SELECT \"Component Type\", COUNT(*) AS component_count, SUM(\"Total LOC\") AS total_loc, SUM(\"Uncommented LOC\") AS uncommented_loc, SUM(\"Commented LOC\") AS commented_loc FROM mf_inventory_report GROUP BY \"Component Type\" ORDER BY total_loc DESC LIMIT 300",
+  "brd_file": "",
+  "user": "gaddalapati.saikrishna@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a5e4fe614a5c441697a246e3157bf2a7",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-23T10:32:22Z",
+  "id": "20261223T103222Z-9cf1764a",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 31.0,
+  "redacted": 0
+}
