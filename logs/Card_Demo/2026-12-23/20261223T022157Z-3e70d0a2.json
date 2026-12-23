@@ -1,0 +1,23 @@
+{
+  "question": "Which jobs and transactions support the selected business processes and functions? (Account Management)",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-23T02:21:56Z",
+  "dimension": 2,
+  "tables": "BusinessR1_Job_business_context, JobR1_job_summary, sched_jobs, BusinessR2_Program_business_context, JobR2_Job_program, JobR3_Job_step_control, cicsxref, sched_dependencies",
+  "sql": "WITH s AS (SELECT job_name, string_agg(DISTINCT app_id, ', ' ORDER BY app_id) AS schedule FROM sched_jobs GROUP BY 1) SELECT b.Job_Name AS job, b.business_process, b.business_function, s.schedule, j.total_steps AS steps, j.application_program_count AS app_programs, j.jcl_complexity_rating AS complexity_rating, j.jcl_complexity_score AS complexity_score FROM BusinessR1_Job_business_context b LEFT JOIN JobR1_job_summary j ON j.Job_Name = b.Job_Name LEFT JOIN s ON s.job_name = b.Job_Name WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' ORDER BY b.Job_Name LIMIT 300\nWITH cap_jobs AS (SELECT DISTINCT Job_Name FROM BusinessR1_Job_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT' UNION SELECT DISTINCT r.Job_Name FROM JobR2_Job_program r JOIN BusinessR2_Program_business_context b ON upper(b.Program_Name) = upper(r.Program_Name) WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT'), ctrl AS (SELECT Job_Name, Step_Name, string_agg(DISTINCT conditions, ' | ') AS conditions, string_agg(DISTINCT parm, ' | ') AS parm FROM JobR3_Job_step_control GROUP BY 1, 2) SELECT r.Job_Name AS job, row_number() OVER (PARTITION BY r.Job_Name ORDER BY r.rowid) AS seq, r.Step_Name AS step, r.Proc_Name AS proc, r.Program_Name AS program, ctrl.conditions, ctrl.parm FROM JobR2_Job_program r JOIN cap_jobs cj ON cj.Job_Name = r.Job_Name LEFT JOIN ctrl ON ctrl.Job_Name = r.Job_Name AND ctrl.Step_Name = r.Step_Name ORDER BY r.Job_Name, r.rowid LIMIT 300\nSELECT c.Transaction AS transaction, c.Program AS program, b.business_process, b.business_function, c.\"Short Program description\" AS description, c.\"Maps & Mapset Used\" AS maps, c.\"VSAM File accessed & CRUD operation\" AS vsam_access, c.\"DB2 Tables accessed & CRUD operation\" AS db2_access FROM cicsxref c JOIN BusinessR2_Program_business_context b ON upper(b.Program_Name) = upper(c.Program) WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' ORDER BY c.Transaction, c.Program LIMIT 300\nWITH cap_jobs AS (SELECT DISTINCT Job_Name FROM BusinessR1_Job_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT'), pred AS (SELECT to_job, string_agg(DISTINCT from_job, ', ') AS predecessors FROM sched_dependencies WHERE from_job NOT LIKE '*%' GROUP BY 1), succ AS (SELECT from_job, string_agg(DISTINCT to_job, ', ') AS successors FROM sched_dependencies WHERE to_job NOT LIKE '*%' GROUP BY 1) SELECT j.app_id AS schedule, j.op_no, j.job_name AS job, pred.predecessors, succ.successors FROM sched_jobs j JOIN cap_jobs cj ON cj.Job_Name = j.job_name LEFT JOIN pred ON pred.to_job = j.job_name LEFT JOIN succ ON succ.from_job = j.job_name ORDER BY j.app_id, j.op_no LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/bfe1f4ace3a44989b0fa07fb94820ef4",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-23T02:21:57Z",
+  "id": "20261223T022157Z-3e70d0a2",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 1.0,
+  "redacted": 0
+}
