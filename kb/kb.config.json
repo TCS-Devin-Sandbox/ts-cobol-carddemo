@@ -8,6 +8,9 @@
   "source_roots": [
     "kb/source"
   ],
+  "impact": {
+    "fixture_roots": []
+  },
   "limits": {
     "max_rows_returned": 300,
     "max_rows_to_model": 40,
