@@ -1,0 +1,23 @@
+{
+  "question": "how many programs are therein cardemo?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-23T17:53:49Z",
+  "dimension": 0,
+  "tables": "mf_inventory_report,ProgramLevelDetails",
+  "sql": "SELECT 'mf_inventory_report' AS source_table, \"Component Type\" AS category, COUNT(DISTINCT \"Component Name\") AS count FROM mf_inventory_report GROUP BY \"Component Type\" UNION ALL SELECT 'ProgramLevelDetails' AS source_table, Language || ' (' || Program_Type || ')' AS category, COUNT(DISTINCT Program_Name) AS count FROM ProgramLevelDetails GROUP BY Language, Program_Type ORDER BY source_table, category LIMIT 300",
+  "brd_file": "",
+  "user": "aruna.vs@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/6440b8e7c9dd4416904d49c9d2f7afc9",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-23T17:54:20Z",
+  "id": "20261223T175420Z-23f1d774",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 31.0,
+  "redacted": 0
+}
