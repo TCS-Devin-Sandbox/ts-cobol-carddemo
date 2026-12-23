@@ -1,0 +1,23 @@
+{
+  "question": "What business processes and functions are associated with Account Management?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-23T02:19:42Z",
+  "dimension": 2,
+  "tables": "BusinessR1_Job_business_context, BusinessR2_Program_business_context, cicsxref",
+  "sql": "WITH j AS (SELECT business_process, string_agg(DISTINCT Job_Name, ', ' ORDER BY Job_Name) AS jobs, count(DISTINCT business_function) AS j_funcs FROM BusinessR1_Job_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1), p AS (SELECT business_process, string_agg(DISTINCT Program_Name, ', ' ORDER BY Program_Name) AS programs, count(DISTINCT business_function) AS p_funcs FROM BusinessR2_Program_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1), t AS (SELECT b.business_process, string_agg(DISTINCT c.Transaction, ', ' ORDER BY c.Transaction) AS transactions FROM cicsxref c JOIN BusinessR2_Program_business_context b ON upper(b.Program_Name) = upper(c.Program) WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1), f AS (SELECT business_process, count(DISTINCT business_function) AS functions FROM (SELECT business_process, business_function FROM BusinessR1_Job_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT' UNION SELECT business_process, business_function FROM BusinessR2_Program_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT') GROUP BY 1) SELECT coalesce(j.business_process, p.business_process) AS business_process, coalesce(f.functions, 0) AS functions, j.jobs, p.programs, t.transactions FROM j FULL OUTER JOIN p ON j.business_process = p.business_process LEFT JOIN t ON t.business_process = coalesce(j.business_process, p.business_process) LEFT JOIN f ON f.business_process = coalesce(j.business_process, p.business_process) ORDER BY 1 LIMIT 300\nWITH j AS (SELECT business_process, business_function, string_agg(DISTINCT Job_Name, ', ' ORDER BY Job_Name) AS jobs FROM BusinessR1_Job_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1, 2), p AS (SELECT business_process, business_function, string_agg(DISTINCT Program_Name, ', ' ORDER BY Program_Name) AS programs FROM BusinessR2_Program_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1, 2) SELECT coalesce(j.business_process, p.business_process) AS business_process, coalesce(j.business_function, p.business_function) AS business_function, j.jobs, p.programs FROM j FULL OUTER JOIN p ON j.business_process = p.business_process AND j.business_function = p.business_function ORDER BY 1, 2 LIMIT 300",
+  "brd_file": "",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/bfe1f4ace3a44989b0fa07fb94820ef4",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-23T02:19:42Z",
+  "id": "20261223T021942Z-e6dbf98c",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 0.0,
+  "redacted": 0
+}
