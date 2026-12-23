@@ -1,0 +1,22 @@
+{
+  "question": "Which programs are associated with the identified jobs and transactions, and how do they support the selected business processes and functions?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-23T03:18:39Z",
+  "dimension": 2,
+  "tables": "BusinessR2_Program_business_context, ProgramR2_program_summary, JobR2_Job_program, cicsxref, ProgramR4_Program_program_calls, DatafilesR4_Program_file_dependencies, BusinessR3_Program_business_rules",
+  "sql": "WITH pj AS (SELECT upper(Program_Name) AS p, string_agg(DISTINCT Job_Name, ', ' ORDER BY Job_Name) AS invoked_by_jobs FROM JobR2_Job_program GROUP BY 1), pt AS (SELECT upper(Program) AS p, string_agg(DISTINCT Transaction, ', ' ORDER BY Transaction) AS invoked_by_txns FROM cicsxref GROUP BY 1) SELECT b.Program_Name AS program, b.Language AS language, b.business_process, b.business_function, pj.invoked_by_jobs, pt.invoked_by_txns, p.cyclomatic_complexity, p.complexity_rating, p.business_rule_count, p.program_call_count, p.file_count FROM BusinessR2_Program_business_context b LEFT JOIN ProgramR2_program_summary p ON p.Program_Name = b.Program_Name LEFT JOIN pj ON pj.p = upper(b.Program_Name) LEFT JOIN pt ON pt.p = upper(b.Program_Name) WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' ORDER BY b.Program_Name LIMIT 300\nWITH cap_progs AS (SELECT DISTINCT Program_Name FROM BusinessR2_Program_business_context WHERE upper(business_capability) = 'ACCOUNT MANAGEMENT') SELECT c.Program_Name AS caller, bc.business_capability AS caller_capability, c.called_program AS callee, bt.business_capability AS callee_capability, c.call_type, c.static_dynamic, c.called_component_category AS category FROM ProgramR4_Program_program_calls c LEFT JOIN BusinessR2_Program_business_context bc ON bc.Program_Name = c.Program_Name LEFT JOIN BusinessR2_Program_business_context bt ON bt.Program_Name = c.called_program WHERE c.Program_Name IN (SELECT Program_Name FROM cap_progs) OR c.called_program IN (SELECT Program_Name FROM cap_progs) ORDER BY c.Program_Name, c.called_program LIMIT 300\nSELECT f.Program_Name AS program, f.logical_file_name, f.runtime_dd_name AS ddname, f.file_type, f.organization, string_agg(DISTINCT f.crud_operations, ', ') AS crud_operations FROM DatafilesR4_Program_file_dependencies f JOIN BusinessR2_Program_business_context b ON b.Program_Name = f.Program_Name WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1, 2, 3, 4, 5 ORDER BY 1, 2 LIMIT 300\nSELECT r.Program_Name AS program, r.rule_type, count(*) AS rule_count FROM BusinessR3_Program_business_rules r JOIN BusinessR2_Program_business_context b ON b.Program_Name = r.Program_Name WHERE upper(b.business_capability) = 'ACCOUNT MANAGEMENT' GROUP BY 1, 2 ORDER BY 1, 3 DESC LIMIT 300",
+  "user": "ml.pallavi@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/6c6de15b6626499d81b8d59422f986f0",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-23T03:18:40Z",
+  "id": "20261223T031840Z-7a13403a",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 1.0,
+  "redacted": 0
+}
