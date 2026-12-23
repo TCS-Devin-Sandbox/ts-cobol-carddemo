@@ -1,0 +1,23 @@
+{
+  "question": "How complete is the source code inventory, and are there missing, unresolved, or unrecognized components, and what is the impact?",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-23T10:31:51Z",
+  "dimension": 1,
+  "tables": "ProgramR2_program_summary,InventoryR4_job_unresolved_references,InventoryR6_Program_unresolved_references",
+  "sql": "SELECT ... FROM ProgramR2_program_summary UNION ALL InventoryR4_job_unresolved_references UNION ALL InventoryR6_Program_unresolved_references",
+  "brd_file": "",
+  "user": "gaddalapati.saikrishna@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a5e4fe614a5c441697a246e3157bf2a7",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-23T10:32:22Z",
+  "id": "20261223T103222Z-aa148bba",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 31.0,
+  "redacted": 0
+}
