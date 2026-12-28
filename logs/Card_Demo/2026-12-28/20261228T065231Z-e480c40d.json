@@ -1,0 +1,23 @@
+{
+  "question": "Impact of changing CUST-ID in CVCUS01Y to 20",
+  "route": "IMPACT",
+  "routes_tried": "IMPACT",
+  "status": "success",
+  "started_utc": "2026-12-28T06:52:14Z",
+  "dimension": 0,
+  "tables": "fields,field_refs,field_flows,kb_source_refs,DatafilesR1",
+  "sql": "python3 engine/kb.py impact --kb kb --field CUST-ID --in CVCUS01Y --to 20",
+  "brd_file": "/home/ubuntu/repos/ts-cobol-carddemo/kb/impact/CUST-ID-20-20261228T065214Z",
+  "user": "sujitha.guttapalli@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/5c47454c035544e9bd3906d4d5d8cb3d",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-28T06:52:31Z",
+  "id": "20261228T065231Z-e480c40d",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.4.0",
+  "time_total_s": 17.0,
+  "redacted": 0
+}
