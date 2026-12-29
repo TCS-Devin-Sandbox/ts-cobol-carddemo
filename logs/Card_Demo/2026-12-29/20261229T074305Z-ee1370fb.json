@@ -1,0 +1,23 @@
+{
+  "question": "How are the symbolic parameters taken care of",
+  "route": "SQL",
+  "routes_tried": "SQL",
+  "status": "success",
+  "started_utc": "2026-12-29T07:42:54Z",
+  "dimension": 0,
+  "tables": "OperationsR2_Job_symbolic_ref,InventoryR4_job_unresolved_references",
+  "sql": "SELECT 'SYMBOLIC_REF' AS source, Job_Name, ref_name, resolved_value, CAST(reference_count AS VARCHAR) AS ref_count, reference_locations, NULL AS resolution_reason FROM OperationsR2_Job_symbolic_ref UNION ALL SELECT 'UNRESOLVED' AS source, Job_Name, reference_expression AS ref_name, NULL AS resolved_value, '1' AS ref_count, reference_location AS reference_locations, resolution_reason FROM InventoryR4_job_unresolved_references ORDER BY source, Job_Name, ref_name LIMIT 300",
+  "brd_file": "",
+  "user": "gaddalapati.saikrishna@tcs.com",
+  "session_url": "https://tcs-demo.devinenterprise.com/sessions/a5e4fe614a5c441697a246e3157bf2a7",
+  "app": "Card_Demo",
+  "customer": "TCS",
+  "portfolio": "Retail Banking",
+  "logged_utc": "2026-12-29T07:43:05Z",
+  "id": "20261229T074305Z-ee1370fb",
+  "host": "devin-box",
+  "kb_built_utc": "2026-12-22T17:02:15Z",
+  "plugin_version": "1.6.2",
+  "time_total_s": 11.0,
+  "redacted": 0
+}
